@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122e30">
+  <meta name="description" content="Asistencia urgente integral para viviendas, comunidades y negocios. Fontanería, albañilería, electricidad y cerrajería coordinadas en una misma intervención. Proyecto piloto Nexo 24.">
+  <title>Nexo 24 · Asistencia urgente integral</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="servicios/servicios.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#inicio" aria-label="Nexo 24, inicio"><i aria-hidden="true"></i>Nexo<span>24</span></a>
+    <nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="casos-de-intervencion.html">Casos de intervención</a><a href="como-trabajamos.html">Cómo trabajamos</a></nav>
+    <a class="header-action" href="#aviso">Preparar aviso <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="contenido">
+  <section id="inicio" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="availability"><i aria-hidden="true"></i> Asistencia urgente 24 h</p>
+        <h1>Una urgencia.<br><em>Un solo equipo.</em></h1>
+        <p class="intro">Coordinamos fontanería, albañilería, electricidad y cerrajería para resolver la urgencia de tu vivienda, comunidad o negocio en una misma intervención.</p>
+        <div class="actions"><a class="button primary" href="#aviso">Describir mi urgencia <span aria-hidden="true">↗</span></a><a class="quiet" href="#servicios">Ver servicios <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="blueprint">
+        <div class="plano-edificio">
+          <canvas id="building" width="640" height="452" role="img" aria-label="Edificio en perspectiva con las tuberías, el muro, la instalación eléctrica y el cierre metálico señalados."></canvas>
+          <nav class="plano-oficios" aria-label="Especialidades en el dibujo del edificio">
+            <a class="plano-agua" href="servicios/fontaneria.html">Fontanería</a>
+            <a class="plano-muro" href="servicios/albanileria.html">Albañilería</a>
+            <a class="plano-luz" href="servicios/electricidad.html">Electricidad</a>
+            <a class="plano-cierre" href="servicios/cerrajeria.html">Cerrajería</a>
+          </nav>
+        </div>
+        <figcaption><span class="drawing-symbol" aria-hidden="true">⌖</span> Intervención integral <span class="rule"></span> Vista axonométrica</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="servicios" class="section wrap">
+    <div class="section-heading"><div><p class="eyebrow"><i></i> Especialidades</p><h2>Nuestros servicios<span>.</span></h2></div><p>Elige una especialidad para consultar los trabajos que cubre.</p></div>
+    <div class="service-grid">
+      <div class="service-unit">
+        <details class="service"><summary><span class="icon" data-icon="pipe" aria-hidden="true"></span><span class="plus" aria-hidden="true"></span><strong>Fontanería</strong><span class="summary">Fugas de agua, averías y roturas de tuberías.</span></summary><p>Localización de fugas, sustitución de tramos dañados y reparación de llaves de paso, grifería y cisternas.</p></details>
+        <a class="service-page" href="servicios/fontaneria.html" aria-label="Ver servicio de fontanería">Ver servicio <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="service-unit">
+        <details class="service"><summary><span class="icon" data-icon="wall" aria-hidden="true"></span><span class="plus" aria-hidden="true"></span><strong>Albañilería</strong><span class="summary">Apertura, reparación y remate de obra.</span></summary><p>Apertura y cierre de rozas, reparación de muros y reposición de revestimientos tras una avería.</p></details>
+        <a class="service-page" href="servicios/albanileria.html" aria-label="Ver servicio de albañilería">Ver servicio <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="service-unit">
+        <details class="service"><summary><span class="icon" data-icon="bolt" aria-hidden="true"></span><span class="plus" aria-hidden="true"></span><strong>Electricidad</strong><span class="summary">Fallos de suministro e instalaciones eléctricas.</span></summary><p>Diagnóstico de cortes internos, revisión de cuadros y reparación de circuitos o elementos dañados.</p></details>
+        <a class="service-page" href="servicios/electricidad.html" aria-label="Ver servicio de electricidad">Ver servicio <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="service-unit">
+        <details class="service"><summary><span class="icon" data-icon="key" aria-hidden="true"></span><span class="plus" aria-hidden="true"></span><strong>Cerrajería</strong><span class="summary">Aperturas, cerraduras y cierres metálicos.</span></summary><p>Aperturas autorizadas, cambio de bombines y cerraduras, reparación de persianas metálicas y aseguramiento de accesos tras un robo. Instalación de puertas blindadas, acorazadas y antiokupas.</p></details>
+        <a class="service-page" href="servicios/cerrajeria.html" aria-label="Ver servicio de cerrajería">Ver servicio <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="casos" class="cases"><div class="wrap section">
+    <p class="eyebrow"><i></i> Casos de intervención</p><h2>Cuando hacen falta varios oficios<span>.</span></h2>
+    <div class="case-layout"><div class="case-list">
+      <a href="#caso-1" data-case="1">Fuga en una comunidad<span aria-hidden="true">↗</span></a>
+      <a href="#caso-2" data-case="2">Robo en un comercio<span aria-hidden="true">↗</span></a>
+      <a href="#caso-3" data-case="3">Avería eléctrica<span aria-hidden="true">↗</span></a>
+      <a href="#caso-4" data-case="4">Daños en una vivienda<span aria-hidden="true">↗</span></a>
+    </div><div class="case-panels">
+      <article id="caso-1" class="case-panel"><h3>Fuga en una comunidad</h3><p>Una tubería pierde agua en un cuarto de instalaciones cerrado.</p><ol><li>Cerrajería abre el cuarto con autorización de la comunidad.</li><li>Fontanería localiza la fuga, repara la tubería y comprueba la estanqueidad.</li></ol></article>
+      <article id="caso-2" class="case-panel"><h3>Robo en un comercio</h3><p>Las guías del cierre metálico se han desprendido del muro durante un robo.</p><ol><li>Albañilería reconstruye la zona de anclaje.</li><li>Cerrajería monta las guías, repara o sustituye el cierre y verifica que el local queda asegurado.</li></ol></article>
+      <article id="caso-3" class="case-panel"><h3>Avería eléctrica</h3><p>Un circuito averiado discurre por el interior de un tabique.</p><ol><li>Electricidad identifica el tramo afectado y coordina el acceso con albañilería.</li><li>Tras la reparación y comprobación del circuito, albañilería cierra la roza y repone el acabado.</li></ol></article>
+      <article id="caso-4" class="case-panel"><h3>Daños en una vivienda</h3><p>Una fuga en una vivienda cerrada afecta al cableado y a los revestimientos.</p><ol><li>Cerrajería facilita el acceso autorizado. Electricidad comprueba la zona afectada y fontanería repara la fuga.</li><li>Una vez seca la zona, electricidad verifica la instalación y albañilería repone los revestimientos.</li></ol></article>
+    </div></div>
+    <a class="enlace-seccion" href="casos-de-intervencion.html">Ver los cuatro casos en detalle <span aria-hidden="true">→</span></a>
+  </div></section>
+  <section id="metodo" class="wrap section"><p class="eyebrow"><i></i> Cómo trabajamos</p><h2>Así coordinamos tu urgencia<span>.</span></h2>
+    <ol class="steps"><li><h3>Cuéntanos qué ocurre</h3><p>Identificamos el tipo de inmueble, la incidencia y las zonas afectadas.</p></li><li><h3>Reunimos al equipo</h3><p>Un único interlocutor organiza los oficios y el orden de los trabajos.</p></li><li><h3>Comprobamos la reparación</h3><p>Revisamos contigo el resultado y los remates pendientes, si los hubiera.</p></li></ol>
+    <a class="enlace-seccion" href="como-trabajamos.html">Conocer el proceso paso a paso <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="notice" id="aviso"><div class="wrap notice-grid">
+    <div><p class="eyebrow"><i></i> Prueba piloto</p><h2>Prepara tu aviso<span>.</span></h2><p>Describe la incidencia para crear un resumen que podrás copiar. En esta prueba los datos se quedan en tu navegador y el aviso no se envía.</p></div>
+    <form id="request-form"><fieldset><legend>Tipo de inmueble</legend><div class="options"><label><input type="radio" name="inmueble" value="Vivienda" checked><span>Vivienda</span></label><label><input type="radio" name="inmueble" value="Comunidad" ><span>Comunidad</span></label><label><input type="radio" name="inmueble" value="Negocio" ><span>Negocio</span></label></div></fieldset>
+      <label for="incidencia">¿Qué ha ocurrido?</label><textarea id="incidencia" name="incidencia" rows="3" maxlength="1500" placeholder="Ej. Hay una fuga en el cuarto de contadores y la puerta está cerrada." required></textarea>
+      <button class="button primary" id="prepare" type="submit" disabled>Generar resumen <span aria-hidden="true">↗</span></button>
+      <noscript><p>Activa JavaScript para generar el resumen.</p></noscript>
+      <div id="result" hidden><label for="resumen">Resumen del aviso</label><textarea id="resumen" rows="4" readonly></textarea><button type="button" class="copy" id="copy">Copiar resumen</button></div><p id="status" role="status"></p>
+    </form>
+  </div></section>
+</main><footer><div class="wrap"><a class="brand" href="#inicio" aria-label="Nexo 24, volver al inicio"><i aria-hidden="true"></i>Nexo<span>24</span></a><span>Asistencia integral · Proyecto piloto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body></html>
