@@ -29,45 +29,6 @@ for (const enlace of enlacesCasos) {
   });
 }
 
-// El piloto funciona localmente. El resumen solo vive en la página abierta.
-const formulario = document.querySelector("#request-form");
-const incidencia = document.querySelector("#incidencia");
-const resultado = document.querySelector("#result");
-const resumen = document.querySelector("#resumen");
-const estado = document.querySelector("#status");
-document.querySelector("#prepare").disabled = false;
-formulario.addEventListener("input", () => {
-  resultado.hidden = true;
-  resumen.value = "";
-  estado.textContent = "";
-  incidencia.setCustomValidity("");
-});
-formulario.addEventListener("submit", event => {
-  event.preventDefault();
-  const descripcion = incidencia.value.trim();
-  if (!descripcion) {
-    incidencia.setCustomValidity("Describe brevemente la incidencia.");
-    incidencia.reportValidity();
-    return;
-  }
-  const inmueble = new FormData(formulario).get("inmueble");
-  resumen.value = "Tipo de inmueble: " + inmueble + "\nIncidencia: " + descripcion;
-  resultado.hidden = false;
-  estado.textContent = "Resumen preparado. Puedes revisarlo y copiarlo.";
-  resumen.focus();
-});
-document.querySelector("#copy").addEventListener("click", async () => {
-  const texto = resumen.value;
-  try {
-    await navigator.clipboard.writeText(texto);
-    estado.textContent = "Resumen copiado.";
-  } catch {
-    resumen.focus();
-    resumen.select();
-    estado.textContent = "Texto seleccionado. Utiliza la opción Copiar de tu dispositivo.";
-  }
-});
-
 // Pictogramas vectoriales locales. Las coordenadas usan una cuadrícula de 24 unidades.
 const pictogramas = {
   pipe: "M3 4H11V7H3ZM5 7V11Q5 16 10 16H15V20H21V16H23V12H12Q9 12 9 10V7M14 12V16M15 20H22",
@@ -92,13 +53,17 @@ for (const elemento of document.querySelectorAll("[data-icon]")) {
 }
 
 // Dibujo axonométrico. X e Y recorren la planta y Z indica la altura.
+let anchoPlanoDibujado = 0;
 function dibujarEdificio() {
   const canvas = document.querySelector("#building");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const escala = Math.min(window.devicePixelRatio || 1, 3) * canvas.clientWidth / 640;
   if (!escala) return;
-  canvas.width = Math.round(640 * escala);
+  const ancho = Math.round(640 * escala);
+  if (ancho === anchoPlanoDibujado) return;
+  anchoPlanoDibujado = ancho;
+  canvas.width = ancho;
   canvas.height = Math.round(452 * escala);
   ctx.scale(canvas.width / 640, canvas.height / 452);
   ctx.lineJoin = "round";

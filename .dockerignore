@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!*.html
+!*.css
+!app.js
+!asistencia.js
+!empresa.mjs
+!servidor.mjs
+!empresa.ejemplo.json
+!servicios/
+!servicios/*.html
+!servicios/*.css
