@@ -83,8 +83,14 @@ footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-conte
   font: 18px/31px Arial, sans-serif;
 }
 .barra-contacto a:focus-visible {outline:3px solid white;box-shadow:0 0 0 7px var(--dark)}
-body:has(.barra-contacto) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
-body:has(.barra-contacto a + a) { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1 0 auto; min-width: 0; }
+footer { padding-bottom: env(safe-area-inset-bottom); }
+body:has(.barra-contacto) footer .pie-legal { padding-right: min(250px, 30vw); }
+@media (max-width: 760px) {
+  body:has(.barra-contacto) footer .pie-legal { padding-right: 0; padding-bottom: 82px; }
+}
+body:has(.barra-contacto a + a) footer .pie-legal { padding-bottom: 136px; }
 .brand .nombre-empresa {
   max-width: 16ch;
   color: inherit;
@@ -103,19 +109,56 @@ footer .contacto-empresa {
 }
 footer .contacto-empresa a { text-decoration: underline; overflow-wrap: anywhere; }
 footer .contacto-empresa a:last-child { margin-left: 0; color: inherit; font-size: inherit; }
-.galeria { padding-block: clamp(28px, 5vw, 66px); }
-.galeria h2 { margin: 0 0 16px; font-size: clamp(24px, 3vw, 38px); }
+.galeria { padding-block: clamp(32px, 5vw, 72px); }
+.galeria h2 { margin: 0 0 18px; font-size: clamp(26px, 3.2vw, 44px); }
 .galeria figure {
-  margin: 0; overflow: hidden; border: 1px solid #c1cfc7; border-radius: 8px;
-  background: #edf2eb; color: #28443e;
+  margin: 0; overflow: hidden; border-radius: 12px; background: #e5ece5;
 }
-.galeria img { display: block; width: 100%; height: clamp(220px, 45vw, 480px); object-fit: contain; }
-.galeria figcaption { padding: 18px 22px; line-height: 1.5; }
-.galeria .controles-galeria { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+.galeria.con-fotos {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(148px, 19vw, 248px);
+  grid-template-areas: "titulo controles" "foto miniaturas" "editor editor";
+  align-items: start; gap: 14px clamp(14px, 2vw, 26px);
+}
+.galeria.con-fotos h2 { grid-area: titulo; align-self: center; margin: 0; }
+.galeria.con-fotos figure {
+  grid-area: foto; background: radial-gradient(ellipse at center, #395151, #142c2d 80%);
+  box-shadow: 0 6px 20px #132f3017;
+}
+.galeria figure > img { display: block; width: 100%; height: clamp(310px, 38vw, 520px); object-fit: contain; }
+.galeria figcaption {
+  font: 500 1rem/1.5 var(--sans); text-transform: none; letter-spacing: normal;
+  padding: 16px 20px; color: var(--ink);
+}
+.galeria.con-fotos figcaption { background: var(--dark); border-top: 2px solid var(--copper); color: white; }
+.galeria .controles-galeria { grid-area: controles; display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.controles-galeria output { white-space: nowrap; font: 600 13px var(--mono); }
 .controles-galeria button {
-  padding: 10px 16px; min-height: 44px; border: 1px solid #244c45; border-radius: 5px;
-  color: #fff; background: #244c45; font: inherit; cursor: pointer;
+  width: 44px; height: 44px; flex: none; border: 1px solid #60817b; border-radius: 50%;
+  color: var(--dark); background: transparent; cursor: pointer; font-size: 0;
 }
-.editor-galeria { display: grid; gap: 8px; margin-top: 16px; }
+.controles-galeria button::before { content: "←"; font: 22px/1 var(--sans); }
+.controles-galeria [data-siguiente]::before { content: "→"; }
+.controles-galeria button:hover { color: white; background: var(--dark); }
+.miniaturas {
+  grid-area: miniaturas; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start; gap: 8px; max-height: 520px; overflow-y: auto; padding: 4px;
+}
+.miniaturas button {
+  position: relative; aspect-ratio: 1.4; padding: 0; overflow: hidden; border: 0;
+  border-radius: 6px; background: var(--dark); cursor: pointer;
+}
+.miniaturas img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: .8; }
+.miniaturas button:is(:hover, [aria-current]) img { opacity: 1; }
+.miniaturas button[aria-current] { outline: 3px solid #985632; outline-offset: 1px; }
+.miniaturas button:focus-visible { outline: 3px solid #12666f; outline-offset: 1px; }
+.editor-galeria { grid-area: editor; display: grid; gap: 8px; margin-top: 16px; }
+.galeria.con-fotos:has(.miniaturas[hidden]) { grid-template-columns: 1fr; grid-template-areas: "titulo" "foto" "editor"; }
+@media (max-width: 760px) {
+  .galeria.con-fotos { grid-template-columns: 1fr; grid-template-areas: "titulo" "foto" "controles" "miniaturas" "editor"; }
+  .galeria .controles-galeria { justify-content: center; }
+  .galeria figure > img { height: clamp(250px, 85vw, 420px); }
+  .miniaturas { display: flex; overflow-x: auto; }
+  .miniaturas button { flex: 0 0 70px; }
+}
 .editor-galeria input { max-width: 100%; }
 .galeria [hidden] { display: none; }
