@@ -19,7 +19,10 @@ const fotosPorPagina = {
   cobertura: [],
   fontaneria: [],
   albanileria: fotosAlbanileria,
-  electricidad: [],
+  electricidad: [
+    { archivo: "electricidad1.jpeg", descripcion: "Motor eléctrico con la carcasa abierta y la placa de control a la vista." },
+    { archivo: "electricidad-placa.jpeg", descripcion: "Detalle de la placa de control con su pantalla y sus conexiones eléctricas." }
+  ],
   cerrajeria: fotosCerrajeria,
   "aviso-legal": [],
   privacidad: [],
@@ -41,11 +44,38 @@ function iniciarGaleria(galeria) {
   const controles = galeria.querySelector(".controles-galeria");
   const cuenta = galeria.querySelector("output");
   const marco = galeria.querySelector("figure");
+  const miniaturas = document.createElement("div");
+  miniaturas.className = "miniaturas";
+  miniaturas.setAttribute("role", "group");
+  miniaturas.setAttribute("aria-label", "Elegir una fotografía");
+  controles.after(miniaturas);
   let actual = 0;
+
+  function prepararMiniaturas() {
+    miniaturas.hidden = fotos.length < 2;
+    galeria.classList.toggle("con-fotos", fotos.length > 0);
+    if (miniaturas.hidden) return;
+    for (let i = miniaturas.childElementCount; i < fotos.length; i++) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.setAttribute("aria-label", "Ver foto " + (i + 1) + ". " + fotos[i].descripcion);
+      const vista = document.createElement("img");
+      vista.loading = "lazy";
+      vista.alt = "";
+      vista.src = fotos[i].src;
+      boton.append(vista);
+      boton.addEventListener("click", () => mostrar(i));
+      miniaturas.append(boton);
+    }
+  }
 
   function mostrar(indice) {
     if (!fotos.length) return;
+    const anterior = miniaturas.children[actual];
+    if (anterior) anterior.removeAttribute("aria-current");
     actual = (indice + fotos.length) % fotos.length;
+    const seleccion = miniaturas.children[actual];
+    if (seleccion) seleccion.setAttribute("aria-current", "true");
     const foto = fotos[actual];
     imagen.hidden = false;
     imagen.alt = foto.descripcion;
@@ -83,9 +113,11 @@ function iniciarGaleria(galeria) {
       if (!nuevas.length) return;
       const primero = fotos.length;
       for (const f of nuevas) fotos.push({src: URL.createObjectURL(f), descripcion: f.name});
+      prepararMiniaturas();
       mostrar(primero);
       evento.target.value = "";
     });
   }
+  prepararMiniaturas();
   mostrar(0);
 }
