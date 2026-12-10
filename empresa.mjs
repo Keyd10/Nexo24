@@ -43,14 +43,20 @@ export function renderizar(plantilla, ruta, e, zona) {
     const href = canal === "telefono" ? "tel:" + num : "https://wa.me/" + num.slice(1) + "?text=Hola%2C%20necesito%20asistencia%20de%20Nexo%2024.";
     return '<a data-canal="'+canal+'" href="'+h(href)+'">'+texto+'</a>';
   };
-  const tel = contacto("telefono",e.telefono,"Llamar ahora");
+  const numeroVisible = (e.telefono || "").replace(/^\+34(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
+  const tel = e.telefono ? '<a class="llamar" data-canal="telefono" href="tel:'+h(e.telefono)+'">Llamar · '+h(numeroVisible)+'</a>' : "";
   const wa = contacto("whatsapp",e.whatsapp,"Escribir por WhatsApp");
   const canales = tel + wa;
-  if (canales) {
-    for (const lugar of ["cabecera","formulario"]) reemplazar("<!--canales-"+lugar+"-->", '<div class="canales">'+canales+'</div>');
-    reemplazar("<!--barra-movil-->",'<nav class="barra-contacto" aria-label="Contacto urgente">'+canales+'</nav>');
-    reemplazar("<!--canal-hero-->",wa || tel);
-  }
+  const formulario = '<a class="header-action" href="/index.html#aviso">Solicitar asistencia</a>';
+  const principal = tel || wa || formulario;
+  const llamadas = {
+    cabecera: canales ? '<div class="canales cabecera-llamada">'+canales+'</div>' : formulario,
+    movil: '<nav class="barra-contacto" aria-label="Contacto urgente">'+(canales || formulario)+'</nav>',
+    principal: tel && wa ? tel + wa : principal,
+    ayuda: principal
+  };
+  html = html.replace(/<!--llamada:(\w+)-->[\s\S]*?<!--\/llamada-->/g, (_, lugar) => llamadas[lugar]);
+  if (canales) reemplazar("<!--canales-formulario-->", '<div class="canales">'+canales+'</div>');
   html = html.replaceAll('<span data-etapa>Proyecto piloto</span>','<span>Asistencia integral</span>');
   html = html.replaceAll('Proyecto Nexo 24 para la Comunidad de Madrid.', 'Consulta la cobertura de Nexo 24.');
   const url = new URL(ruta,e.dominio).href;

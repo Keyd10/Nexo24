@@ -4,6 +4,8 @@ Web de asistencia integral para fontanería, albañilería, electricidad y cerra
 
 ## Abrir el proyecto
 
+El botón principal del piloto abre el marcador con el número de ejemplo **699 999 999**. Todas las especialidades comparten la misma central. En modo operativo el servidor sustituye los botones de ejemplo por los canales de la empresa. La búsqueda de averías es opcional.
+
 El HTML, los estilos y el dibujo funcionan abriendo `index.html` o usando GitHub Pages. Para ejecutar la versión con servidor, utiliza Node.js 22 o superior en la raíz del proyecto. No se necesitan paquetes externos.
 
 ```powershell

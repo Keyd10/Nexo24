@@ -23,10 +23,11 @@ async function escuchar(t,s){
 function post(url,f,origin=empresa.dominio){
   return fetch(url+"/api/avisos",{method:"POST",headers:{Origin:origin},body:f});
 }
-test("piloto estático y servidor sin canales ni entrega de datos",async t=>{
+test("piloto con teléfono de ejemplo y sin entrega de avisos",async t=>{
   const url=await escuchar(t,crearServidor({empresa:piloto}));
   const html=await (await fetch(url)).text();
-  assert.match(html,/Probar aviso/);assert.doesNotMatch(html,/href="(?:tel:|https:\/\/wa.me)/);
+  assert.match(html,/Probar aviso/);assert.match(html,/href="tel:\+34699999999"/);
+  assert.match(html,/Número de ejemplo/);assert.doesNotMatch(html,/https:\/\/wa.me/);
   assert.equal((await post(url,aviso())).status,503);
   assert.equal((await fetch(url+"/empresa.ejemplo.json")).status,404);
   assert.equal((await fetch(url+"/.git/config")).status,404);
@@ -75,4 +76,27 @@ test("eventos permitidos, páginas de zona y datos estructurados solo al activar
 });
 test("un piloto sin configuración real no puede habilitarse por error",()=>{
   assert.throws(()=>cargarEmpresa({NEXO_ACTIVA:"1"}),/Falta configurar/);
+});
+
+test("todas las páginas ofrecen la misma central y sustituyen el ejemplo al activar la empresa", async ()=>{
+  const paginas=["index","aviso-legal","privacidad","cookies","cobertura","casos-de-intervencion","como-trabajamos",
+    ...["fontaneria","albanileria","electricidad","cerrajeria"].map(s=>"servicios/"+s)];
+  for (const pagina of paginas) {
+    const ruta="/"+pagina+".html";
+    const plantilla=await readFile(new URL(".."+ruta,import.meta.url),"utf8");
+    const demo=renderizar(plantilla,ruta,piloto);
+    for (const lugar of ["cabecera","movil"]) {
+      const inicio=demo.indexOf("<!--llamada:"+lugar+"-->");
+      assert.notEqual(inicio,-1,ruta);
+      const bloque=demo.slice(inicio,demo.indexOf("<!--/llamada-->",inicio));
+      assert.match(bloque,/href="tel:\+34699999999"/);
+      assert.match(bloque,/Número de ejemplo/);
+    }
+    const real=renderizar(plantilla,ruta,empresa);
+    assert.match(real,/href="tel:\+34999999999"/);
+    assert.doesNotMatch(real,/699 999 999|34699999999|Número de ejemplo/);
+    const sinVoz=renderizar(plantilla,ruta,{...empresa,telefono:""});
+    assert.doesNotMatch(sinVoz,/href="tel:/);
+    assert.match(sinVoz,/https:\/\/wa.me/);
+  }
 });

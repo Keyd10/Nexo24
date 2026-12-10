@@ -28,3 +28,20 @@ footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-conte
 @media(max-width:480px){.campos-dobles{grid-template-columns:1fr}.actions{align-items:flex-start}.confianza .wrap {display:grid;grid-template-columns:1fr 1fr}.nav-row nav a{font-size:12px}}
 :focus-visible {outline:3px solid #14626b;outline-offset:3px}
 .hero :focus-visible,.header :focus-visible,footer :focus-visible {outline-color:#ffc398}
+
+.llamar, .canales a.llamar, .barra-contacto a.llamar {
+  display: inline-flex; flex-direction: column; justify-content: center;
+  min-height: 48px; padding: 9px 18px; border: 1px solid transparent;
+  border-radius: 6px; background: var(--copper); color: #172f30;
+  font-weight: 750; line-height: 1.25; text-decoration: none; white-space: nowrap;
+}
+.llamar small { font-size: 12px; font-weight: 550; }
+.llamar:hover, .canales a.llamar:hover, .barra-contacto a.llamar:hover { background: #ffb387; }
+.hero .llamar { font-size: clamp(18px, 2vw, 25px); padding: 14px 22px; }
+.buscador { max-width: 560px; margin-block: 0 25px; }
+.buscador label { display: block; font-weight: 650; margin-bottom: 8px; }
+.buscador input { width: 100%; padding: 13px 15px; border: 1px solid #718a7e; border-radius: 5px; background: white; color: var(--ink); font: inherit; }
+.buscador p:not(:empty) { margin-top: 8px; }
+.llamada-ayuda { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.llamada-ayuda p { font-weight: 600; }
+@media(max-width:760px){.barra-contacto a.llamar { align-items:center; }}

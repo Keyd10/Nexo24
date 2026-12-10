@@ -1,5 +1,34 @@
 "use strict";
 
+// Se puede buscar por el síntoma aunque el visitante desconozca el oficio.
+const buscador = document.querySelector("#buscador");
+if (buscador) {
+  const entrada = buscador.querySelector("input");
+  const estado = buscador.querySelector("[role=status]");
+  const sintomas = {
+    pipe: "agua inundación goteo grifo desagüe tubería rota pierde escape charco",
+    wall: "desperfecto muro roto grieta pared tabique techo ladrillo azulejo caído",
+    bolt: "sin luz apagón enchufe chispas cortocircuito diferencial saltan los plomos corriente",
+    key: "puerta cerrada llaves dentro he perdido las llaves bombín bloqueo persiana atascada robo"
+  };
+  const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const tarjetas = Array.from(document.querySelectorAll("#oficios .service-unit"), elemento => ({
+    elemento,
+    texto: normalizar(elemento.textContent + " " + sintomas[elemento.querySelector("[data-icon]").dataset.icon])
+  }));
+  const comunes = new Set(["que","con","del","por","una","los","las","hay","tengo","esta","sin"]);
+  buscador.hidden = false;
+  entrada.addEventListener("input", () => {
+    const palabras = (normalizar(entrada.value).match(/[a-z0-9]+/g) || []).filter(p => p.length > 2 && !comunes.has(p));
+    let total = 0;
+    for (const tarjeta of tarjetas) {
+      tarjeta.elemento.hidden = !palabras.every(p => tarjeta.texto.includes(p));
+      if (!tarjeta.elemento.hidden) total++;
+    }
+    estado.textContent = !palabras.length ? "" : total ? "Servicios relacionados: " + total : "No encontramos esa avería. Puedes explicarla por teléfono.";
+  });
+}
+
 // Los casos siguen siendo legibles como artículos si JavaScript está desactivado.
 const enlacesCasos = [...document.querySelectorAll("[data-case]")];
 const casos = [...document.querySelectorAll(".case-panel")];
