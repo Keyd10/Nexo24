@@ -4,30 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122e30">
-  <meta name="description" content="Asistencia urgente integral para viviendas, comunidades y negocios. Fontanería, albañilería, electricidad y cerrajería coordinadas en una misma intervención. Proyecto piloto Nexo 24.">
-  <title>Nexo 24 · Asistencia urgente integral</title>
+  <meta name="description" content="Asistencia urgente integral para viviendas, comunidades y negocios. Fontanería, albañilería, electricidad y cerrajería coordinadas en una misma intervención. Proyecto Nexo 24 para la Comunidad de Madrid.">
+  <title>Urgencias 24 horas en la Comunidad de Madrid · Nexo 24</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="servicios/servicios.css">
   <script defer src="app.js"></script>
+  <link rel="stylesheet" href="asistencia.css">
+  <script defer src="asistencia.js"></script>
+  <!--seo-local-->
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <div class="wrap nav-row">
     <a class="brand" href="#inicio" aria-label="Nexo 24, inicio"><i aria-hidden="true"></i>Nexo<span>24</span></a>
-    <nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="casos-de-intervencion.html">Casos de intervención</a><a href="como-trabajamos.html">Cómo trabajamos</a></nav>
-    <a class="header-action" href="#aviso">Preparar aviso <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="casos-de-intervencion.html">Casos de intervención</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="cobertura.html">Cobertura</a></nav>
+    <!--llamada:cabecera--><div class="canales cabecera-llamada"><a class="llamar" href="tel:+34699999999"><span>Llamar · 699 999 999</span><small>Número de ejemplo</small></a></div><!--/llamada-->
   </div>
 </header>
 <main id="contenido">
   <section id="inicio" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="availability"><i aria-hidden="true"></i> Asistencia urgente 24 h</p>
-        <h1>Una urgencia.<br><em>Un solo equipo.</em></h1>
-        <p class="intro">Coordinamos fontanería, albañilería, electricidad y cerrajería para resolver la urgencia de tu vivienda, comunidad o negocio en una misma intervención.</p>
-        <div class="actions"><a class="button primary" href="#aviso">Describir mi urgencia <span aria-hidden="true">↗</span></a><a class="quiet" href="#servicios">Ver servicios <span aria-hidden="true">↓</span></a></div>
+        <p class="availability"><i aria-hidden="true"></i> <span data-etapa>Proyecto piloto</span> · Urgencias 24 h en Madrid</p>
+        <h1>¿Una avería en casa?<br><em>Llámanos.</em></h1>
+        <p class="intro">Cuéntanos qué pasa en tu vivienda, comunidad o negocio. La persona que atiende la llamada coordina a los profesionales que hagan falta.</p>
+        <div class="actions"><!--llamada:principal--><a class="llamar" href="tel:+34699999999"><span>Llamar · 699 999 999</span><small>Número de ejemplo</small></a><!--/llamada--><a class="quiet" href="#servicios">Buscar mi urgencia <span aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="blueprint">
         <div class="plano-edificio">
@@ -43,9 +46,15 @@
       </figure>
     </div>
   </section>
+  <aside class="confianza"><div class="wrap"><span>Un solo interlocutor</span><span>Gremios coordinados</span><span>Condiciones acordadas antes de actuar</span><a href="cobertura.html">Consultar cobertura →</a></div></aside>
   <section id="servicios" class="section wrap">
-    <div class="section-heading"><div><p class="eyebrow"><i></i> Especialidades</p><h2>Nuestros servicios<span>.</span></h2></div><p>Elige una especialidad para consultar los trabajos que cubre.</p></div>
-    <div class="service-grid">
+    <div class="section-heading"><div><p class="eyebrow"><i></i> Especialidades</p><h2>Nuestros servicios<span>.</span></h2></div><p>Puedes buscar por lo que te ocurre o llamar directamente para que te orientemos.</p></div>
+    <div id="buscador" class="buscador" hidden>
+      <label for="buscar-incidencia">¿Qué te ocurre?</label>
+      <input type="search" id="buscar-incidencia" placeholder="Ej. fuga de agua, sin luz, puerta cerrada" aria-controls="oficios">
+      <p role="status" id="coincidencias"></p>
+    </div>
+    <div class="service-grid" id="oficios">
       <div class="service-unit">
         <details class="service"><summary><span class="icon" data-icon="pipe" aria-hidden="true"></span><span class="plus" aria-hidden="true"></span><strong>Fontanería</strong><span class="summary">Fugas de agua, averías y roturas de tuberías.</span></summary><p>Localización de fugas, sustitución de tramos dañados y reparación de llaves de paso, grifería y cisternas.</p></details>
         <a class="service-page" href="servicios/fontaneria.html" aria-label="Ver servicio de fontanería">Ver servicio <span aria-hidden="true">↗</span></a>
@@ -63,6 +72,7 @@
         <a class="service-page" href="servicios/cerrajeria.html" aria-label="Ver servicio de cerrajería">Ver servicio <span aria-hidden="true">↗</span></a>
       </div>
     </div>
+    <div class="llamada-ayuda"><p>¿Tienes dudas sobre quién debe intervenir?</p><!--llamada:ayuda--><a class="llamar" href="tel:+34699999999"><span>Llamar · 699 999 999</span><small>Número de ejemplo</small></a><!--/llamada--></div>
   </section>
   <section id="casos" class="cases"><div class="wrap section">
     <p class="eyebrow"><i></i> Casos de intervención</p><h2>Cuando hacen falta varios oficios<span>.</span></h2>
@@ -80,17 +90,35 @@
     <a class="enlace-seccion" href="casos-de-intervencion.html">Ver los cuatro casos en detalle <span aria-hidden="true">→</span></a>
   </div></section>
   <section id="metodo" class="wrap section"><p class="eyebrow"><i></i> Cómo trabajamos</p><h2>Así coordinamos tu urgencia<span>.</span></h2>
-    <ol class="steps"><li><h3>Cuéntanos qué ocurre</h3><p>Identificamos el tipo de inmueble, la incidencia y las zonas afectadas.</p></li><li><h3>Reunimos al equipo</h3><p>Un único interlocutor organiza los oficios y el orden de los trabajos.</p></li><li><h3>Comprobamos la reparación</h3><p>Revisamos contigo el resultado y los remates pendientes, si los hubiera.</p></li></ol>
+    <ol class="steps"><li><h3>Atendemos tu llamada</h3><p>Nos cuentas la avería e identificamos el tipo de inmueble, la incidencia y las zonas afectadas.</p></li><li><h3>Reunimos al equipo</h3><p>Un único interlocutor organiza los oficios y el orden de los trabajos.</p></li><li><h3>Comprobamos la reparación</h3><p>Revisamos contigo el resultado y los remates pendientes, si los hubiera.</p></li></ol>
     <a class="enlace-seccion" href="como-trabajamos.html">Conocer el proceso paso a paso <span aria-hidden="true">→</span></a>
   </section>
   <section class="notice" id="aviso"><div class="wrap notice-grid">
-    <div><p class="eyebrow"><i></i> Prueba piloto</p><h2>Prepara tu aviso<span>.</span></h2><p>Describe la incidencia para crear un resumen que podrás copiar. En esta prueba los datos se quedan en tu navegador y el aviso no se envía.</p></div>
-    <form id="request-form"><fieldset><legend>Tipo de inmueble</legend><div class="options"><label><input type="radio" name="inmueble" value="Vivienda" checked><span>Vivienda</span></label><label><input type="radio" name="inmueble" value="Comunidad" ><span>Comunidad</span></label><label><input type="radio" name="inmueble" value="Negocio" ><span>Negocio</span></label></div></fieldset>
-      <label for="incidencia">¿Qué ha ocurrido?</label><textarea id="incidencia" name="incidencia" rows="3" maxlength="1500" placeholder="Ej. Hay una fuga en el cuarto de contadores y la puerta está cerrada." required></textarea>
-      <button class="button primary" id="prepare" type="submit" disabled>Generar resumen <span aria-hidden="true">↗</span></button>
-      <noscript><p>Activa JavaScript para generar el resumen.</p></noscript>
-      <div id="result" hidden><label for="resumen">Resumen del aviso</label><textarea id="resumen" rows="4" readonly></textarea><button type="button" class="copy" id="copy">Copiar resumen</button></div><p id="status" role="status"></p>
+    <div><p class="eyebrow"><i></i> Solicitud de asistencia</p><h2>Cuéntanos qué ocurre<span>.</span></h2>
+      <p data-explicacion>Prueba el formulario con datos ficticios. El modo demostración funciona en tu navegador y no avisa a ningún profesional.</p>
+      <!--canales-formulario-->
+    </div>
+    <form id="request-form" method="post" enctype="multipart/form-data">
+      <fieldset id="campos" disabled><legend>Datos del aviso</legend>
+        <div class="campos-dobles">
+          <label>Inmueble<select name="inmueble"><option>Vivienda</option><option>Comunidad</option><option>Negocio</option></select></label>
+          <label>Prioridad<select name="prioridad"><option>Urgente</option><option>Hoy</option><option>Programable</option></select></label>
+          <label>Teléfono de contacto<input name="telefono" type="tel" autocomplete="tel" maxlength="24" required></label>
+          <label>Municipio o barrio<input name="zona" maxlength="90" required></label>
+        </div>
+        <label for="incidencia">¿Qué ha ocurrido?</label>
+        <textarea id="incidencia" name="incidencia" rows="3" maxlength="1500" required placeholder="Ej. Fuga de agua en el cuarto de contadores cerrado."></textarea>
+        <label for="fotos">Fotos de la avería (opcional)</label>
+        <input id="fotos" name="fotos" type="file" accept="image/jpeg,image/png" multiple aria-describedby="ayuda-fotos">
+        <small id="ayuda-fotos">Hasta dos imágenes JPG o PNG de 2 MB cada una. Evita caras y documentos.</small>
+        <div class="ubicacion"><button type="button" class="copy" id="localizar" hidden>Añadir mi ubicación</button> <button type="button" class="copy" id="quitar" hidden>Quitar ubicación</button><small id="geo-estado" role="status"></small></div>
+        <p class="info-datos" data-privacidad>Utiliza datos de ejemplo. <a href="privacidad.html">Cómo se usan los datos</a>.</p>
+        <button class="button primary" id="enviar" type="submit">Probar aviso <span aria-hidden="true">↗</span></button>
+      </fieldset>
+      <noscript>Activa JavaScript para usar este formulario.</noscript>
+      <p id="status" role="status" tabindex="-1"></p>
     </form>
   </div></section>
-</main><footer><div class="wrap"><a class="brand" href="#inicio" aria-label="Nexo 24, volver al inicio"><i aria-hidden="true"></i>Nexo<span>24</span></a><span>Asistencia integral · Proyecto piloto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</main><footer><div class="wrap"><a class="brand" href="#inicio" aria-label="Nexo 24, volver al inicio"><i aria-hidden="true"></i>Nexo<span>24</span></a><span>Asistencia integral · <span data-etapa>Proyecto piloto</span></span><a href="#inicio">Volver arriba ↑</a></div><nav class="wrap pie-legal" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav></footer>
+<!--llamada:movil--><nav class="barra-contacto" aria-label="Llamada directa"><a class="llamar" href="tel:+34699999999"><span>Llamar · 699 999 999</span><small>Número de ejemplo</small></a></nav><!--/llamada-->
 </body></html>

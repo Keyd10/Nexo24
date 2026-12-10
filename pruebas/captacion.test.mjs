@@ -1,0 +1,102 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {randomUUID} from "node:crypto";
+import http from "node:http";
+import {readFile} from "node:fs/promises";
+import {crearServidor} from "../servidor.mjs";
+import {cargarEmpresa,renderizar} from "../empresa.mjs";
+
+const piloto = cargarEmpresa({});
+const empresa = {...piloto, activa:true,envio:true,medicion:true,titular:"Titular de prueba",nif:"PRUEBA",domicilio:"Domicilio de prueba",
+  correo:"prueba@example.invalid",dominio:"https://example.invalid",telefono:"+34999999999",whatsapp:"+34999999999",
+  zonas:[{nombre:"Municipio de prueba",detalle:"Cobertura simulada para esta prueba.",slug:"municipio-de-prueba"}]};
+function aviso(){
+  const f=new FormData();
+  for(const [k,v] of Object.entries({referencia:randomUUID(),inmueble:"Vivienda",prioridad:"Hoy",telefono:"600000000",zona:"Prueba",incidencia:"Descripción ficticia"})) f.set(k,v);
+  return f;
+}
+async function escuchar(t,s){
+  await new Promise((ok,no)=>{s.once("error",no);s.listen(0,"127.0.0.1",ok);});
+  t.after(()=>new Promise(ok=>{s.close(ok);s.closeAllConnections();}));
+  return "http://127.0.0.1:"+s.address().port;
+}
+function post(url,f,origin=empresa.dominio){
+  return fetch(url+"/api/avisos",{method:"POST",headers:{Origin:origin},body:f});
+}
+test("piloto con teléfono de ejemplo y sin entrega de avisos",async t=>{
+  const url=await escuchar(t,crearServidor({empresa:piloto}));
+  const html=await (await fetch(url)).text();
+  assert.match(html,/Probar aviso/);assert.match(html,/href="tel:\+34699999999"/);
+  assert.match(html,/Número de ejemplo/);assert.doesNotMatch(html,/https:\/\/wa.me/);
+  assert.equal((await post(url,aviso())).status,503);
+  assert.equal((await fetch(url+"/empresa.ejemplo.json")).status,404);
+  assert.equal((await fetch(url+"/.git/config")).status,404);
+  assert.equal((await fetch(url+"/zonas/municipio-de-prueba.html")).status,404);
+});
+test("envío HTTP con foto, prioridad y ubicación, acuse y deduplicación",async t=>{
+  const entregados=[],eventos=[];
+  const receptor=http.createServer(async(req,res)=>{
+    const chunks=[];for await(const chunk of req)chunks.push(chunk);
+    entregados.push([req.headers,JSON.parse(Buffer.concat(chunks).toString())]);res.writeHead(204);res.end();
+  });
+  const destino=await escuchar(t,receptor);
+  const url=await escuchar(t,crearServidor({empresa,webhook:destino,registrar:s=>eventos.push(JSON.parse(s))}));
+  const f=aviso();f.append("fotos",new Blob([Buffer.from("89504e470d0a1a0a00000000","hex")],{type:"image/png"}),"mi-foto.png");
+  f.set("ubicacion",JSON.stringify({lat:40,lng:-3}));
+  const r=await post(url,f);assert.equal(r.status,201);assert.equal((await r.json()).referencia,f.get("referencia"));
+  assert.equal((await post(url,f)).status,200);assert.equal(entregados.length,1);
+  const [headers,payload]=entregados[0];
+  assert.equal(headers["idempotency-key"],payload.referencia);assert.deepEqual(payload.ubicacion,{lat:40,lng:-3});
+  assert.equal(payload.fotos[0].nombre,"foto-1.png");assert.equal(payload.prioridad,"Hoy");
+  assert.deepEqual(eventos.map(x=>Object.keys(x)),[["dia","evento"]]);
+});
+test("validación del origen, datos y tamaño; webhook fallido y reintento",async t=>{
+  let recibe=false;
+  const url=await escuchar(t,crearServidor({empresa,webhook:"https://example.invalid",enviar:async()=>new Response(null,{status:recibe?204:500}),registrar:()=>{}}));
+  const f=aviso();assert.equal((await post(url,f,"https://otro.invalid")).status,403);
+  f.set("telefono","invalido");assert.equal((await post(url,f)).status,422);f.set("telefono","600000000");
+  f.set("ubicacion",'{"lat":95,"lng":12}');assert.equal((await post(url,f)).status,422);f.delete("ubicacion");
+  f.append("fotos",new Blob(["texto"],{type:"image/jpeg"}),"x.jpg");assert.equal((await post(url,f)).status,422);f.delete("fotos");
+  f.append("fotos",new Blob([new Uint8Array(2*1024*1024+1)],{type:"image/png"}),"x.png");assert.equal((await post(url,f)).status,422);f.delete("fotos");
+  assert.equal((await post(url,f)).status,502);recibe=true;assert.equal((await post(url,f)).status,201);
+});
+test("eventos permitidos, páginas de zona y datos estructurados solo al activar",async t=>{
+  const eventos=[];
+  const url=await escuchar(t,crearServidor({empresa,registrar:s=>eventos.push(JSON.parse(s))}));
+  const visitas=await fetch(url+"/api/eventos",{method:"POST",headers:{Origin:empresa.dominio},body:'{"evento":"whatsapp","telefono":"omitir"}'});
+  assert.equal(visitas.status,200);assert.deepEqual(Object.keys(eventos[0]),["dia","evento"]);
+  const zona=await (await fetch(url+"/zonas/municipio-de-prueba.html")).text();
+  assert.match(zona,/<h1>Asistencia urgente en Municipio de prueba<\/h1>/);
+  assert.match(zona,/application\/ld\+json/);
+  const html=await (await fetch(url)).text();assert.match(html,/Enviar aviso/);assert.match(html,/href="tel:/);
+  assert.match(html,/class="barra-contacto"/);assert.match(html,/https:\/\/wa.me/);
+  const legal=await (await fetch(url+"/aviso-legal.html")).text();assert.match(legal,/Titular de prueba/);
+  const plantilla=await readFile(new URL("../index.html",import.meta.url),"utf8");
+  assert.doesNotMatch(renderizar(plantilla,"/",piloto),/application\/ld\+json/);
+});
+test("un piloto sin configuración real no puede habilitarse por error",()=>{
+  assert.throws(()=>cargarEmpresa({NEXO_ACTIVA:"1"}),/Falta configurar/);
+});
+
+test("todas las páginas ofrecen la misma central y sustituyen el ejemplo al activar la empresa", async ()=>{
+  const paginas=["index","aviso-legal","privacidad","cookies","cobertura","casos-de-intervencion","como-trabajamos",
+    ...["fontaneria","albanileria","electricidad","cerrajeria"].map(s=>"servicios/"+s)];
+  for (const pagina of paginas) {
+    const ruta="/"+pagina+".html";
+    const plantilla=await readFile(new URL(".."+ruta,import.meta.url),"utf8");
+    const demo=renderizar(plantilla,ruta,piloto);
+    for (const lugar of ["cabecera","movil"]) {
+      const inicio=demo.indexOf("<!--llamada:"+lugar+"-->");
+      assert.notEqual(inicio,-1,ruta);
+      const bloque=demo.slice(inicio,demo.indexOf("<!--/llamada-->",inicio));
+      assert.match(bloque,/href="tel:\+34699999999"/);
+      assert.match(bloque,/Número de ejemplo/);
+    }
+    const real=renderizar(plantilla,ruta,empresa);
+    assert.match(real,/href="tel:\+34999999999"/);
+    assert.doesNotMatch(real,/699 999 999|34699999999|Número de ejemplo/);
+    const sinVoz=renderizar(plantilla,ruta,{...empresa,telefono:""});
+    assert.doesNotMatch(sinVoz,/href="tel:/);
+    assert.match(sinVoz,/https:\/\/wa.me/);
+  }
+});

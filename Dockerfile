@@ -1,0 +1,8 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY --chown=node:node *.html *.css *.js *.mjs empresa.ejemplo.json ./
+COPY --chown=node:node servicios/ ./servicios/
+ENV HOST=0.0.0.0 PORT=8080
+EXPOSE 8080
+USER node
+CMD ["node", "servidor.mjs"]
