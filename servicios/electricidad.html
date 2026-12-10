@@ -9,10 +9,10 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../estilos.css">
   <link rel="stylesheet" href="servicios.css">
-  <link rel="stylesheet" href="../asistencia.css">
-  <script defer src="../asistencia.js"></script>
+  <link rel="stylesheet" href="../asistencia.css?v=hd-galeria-2">
+  <script defer src="../asistencia.js?v=hd-galeria-2"></script>
   <!--seo-local-->
-  <script defer src="../galerias.js"></script>
+  <script defer src="../galerias.js?v=hd-galeria-2"></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -49,6 +49,13 @@
         </div>
       </div>
     </section>
+    <section class="wrap galeria" data-galeria="electricidad" aria-labelledby="titulo-galeria">
+    <h2 id="titulo-galeria">Fotos de electricidad</h2>
+    <figure><img src="../media/fotos/electricidad1.jpeg" alt="Motor con la carcasa abierta"><figcaption>Motor con la carcasa abierta y placa de control a la vista.</figcaption></figure>
+    <noscript><figure><img src="../media/fotos/electricidad-placa.jpeg" alt="Detalle de la placa de control"><figcaption>Detalle de la placa de control y sus conexiones.</figcaption></figure></noscript>
+    <div class="controles-galeria" hidden><button type="button" data-anterior aria-label="Foto anterior">← Anterior</button><output aria-live="polite"></output><button type="button" data-siguiente aria-label="Foto siguiente">Siguiente →</button></div>
+    <label class="editor-galeria" hidden>Probar fotos en este dispositivo <input type="file" accept="image/*" multiple><small>Vista previa local. Las fotos se descartan al cerrar o recargar.</small></label>
+  </section>
     <section class="section wrap" aria-labelledby="trabajos">
       <p class="eyebrow"><i aria-hidden="true"></i> Electricidad</p>
       <h2 id="trabajos">Trabajos que cubrimos<span>.</span></h2>
@@ -81,12 +88,7 @@
         </div>
       </div>
     </nav>
-  <section class="wrap galeria" data-galeria="electricidad" aria-labelledby="titulo-galeria">
-    <h2 id="titulo-galeria">Fotos de electricidad</h2>
-    <figure><img hidden alt="" loading="lazy"><figcaption>Aún no hay fotos publicadas en esta galería.</figcaption></figure>
-    <div class="controles-galeria" hidden><button type="button" data-anterior aria-label="Foto anterior">← Anterior</button><output aria-live="polite"></output><button type="button" data-siguiente aria-label="Foto siguiente">Siguiente →</button></div>
-    <label class="editor-galeria" hidden>Probar fotos en este dispositivo <input type="file" accept="image/*" multiple><small>Vista previa local. Las fotos se descartan al cerrar o recargar.</small></label>
-  </section>
+  
 </main>
   <footer>
     <div class="wrap">
@@ -95,7 +97,7 @@
       <a href="#inicio">Volver arriba ↑</a>
     </div>
   <!--contacto-pie--><address class="wrap contacto-empresa"><strong>H&amp;D GLOBAL SERVICES S.L.</strong><span>NIF B21804851</span><span>Paseo de la Castellana, 91, 4.º-1, 28046 Madrid</span><a href="tel:+34615937615">615 937 615</a><a href="mailto:hyd.globalservice@gmail.com">hyd.globalservice@gmail.com</a></address><!--/contacto-pie-->
-<nav class="wrap pie-legal" aria-label="Información legal"><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a></nav></footer>
-<!--llamada:movil--><nav class="barra-contacto" aria-label="Llamada directa"><a class="llamar" href="tel:+34615937615"><span>Llamar · 615 937 615</span></a></nav><!--/llamada-->
+<div class="pie-fijo"><div class="wrap pie-fila"><nav class="wrap pie-legal" aria-label="Información legal"><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a></nav>
+<!--llamada:movil--><nav class="barra-contacto" aria-label="Llamada directa"><a class="llamar" href="tel:+34615937615"><span>Llamar · 615 937 615</span></a></nav><!--/llamada--></div></div></footer>
 </body>
 </html>

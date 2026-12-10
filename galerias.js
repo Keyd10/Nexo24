@@ -12,17 +12,19 @@ const fotosCerrajeria = [
   { archivo: "cierre-comercial.jpeg", descripcion: "Escaparate y acceso de un local comercial con un refuerzo diagonal." }
 ];
 
+const fotosElectricidad = [
+  { archivo: "electricidad1.jpeg", descripcion: "Motor eléctrico con la carcasa abierta y la placa de control a la vista." },
+  { archivo: "electricidad-placa.jpeg", descripcion: "Detalle de la placa de control con su pantalla y sus conexiones eléctricas." }
+];
 const fotosPorPagina = {
-  index: [...fotosAlbanileria, ...fotosCerrajeria],
+  index: [fotosAlbanileria[2], ...fotosElectricidad, ...fotosCerrajeria,
+    ...fotosAlbanileria.filter((_, indice) => indice !== 2)],
   "como-trabajamos": [],
   "casos-de-intervencion": [],
   cobertura: [],
   fontaneria: [],
   albanileria: fotosAlbanileria,
-  electricidad: [
-    { archivo: "electricidad1.jpeg", descripcion: "Motor eléctrico con la carcasa abierta y la placa de control a la vista." },
-    { archivo: "electricidad-placa.jpeg", descripcion: "Detalle de la placa de control con su pantalla y sus conexiones eléctricas." }
-  ],
+  electricidad: fotosElectricidad,
   cerrajeria: fotosCerrajeria,
   "aviso-legal": [],
   privacidad: [],
@@ -44,6 +46,17 @@ function iniciarGaleria(galeria) {
   const controles = galeria.querySelector(".controles-galeria");
   const cuenta = galeria.querySelector("output");
   const marco = galeria.querySelector("figure");
+  const siguiente = document.createElement("button");
+  siguiente.type = "button";
+  siguiente.className = "anticipo";
+  const vistaSiguiente = document.createElement("img");
+  vistaSiguiente.alt = "";
+  vistaSiguiente.loading = "lazy";
+  const etiqueta = document.createElement("span");
+  etiqueta.textContent = "Ver siguiente →";
+  siguiente.append(vistaSiguiente, etiqueta);
+  marco.after(siguiente);
+  siguiente.addEventListener("click", () => mostrar(actual + 1));
   const miniaturas = document.createElement("div");
   miniaturas.className = "miniaturas";
   miniaturas.setAttribute("role", "group");
@@ -52,6 +65,7 @@ function iniciarGaleria(galeria) {
   let actual = 0;
 
   function prepararMiniaturas() {
+    siguiente.hidden = fotos.length < 2;
     miniaturas.hidden = fotos.length < 2;
     galeria.classList.toggle("con-fotos", fotos.length > 0);
     if (miniaturas.hidden) return;
@@ -77,9 +91,15 @@ function iniciarGaleria(galeria) {
     const seleccion = miniaturas.children[actual];
     if (seleccion) seleccion.setAttribute("aria-current", "true");
     const foto = fotos[actual];
+    if (fotos.length > 1) {
+      const proxima = fotos[(actual + 1) % fotos.length];
+      vistaSiguiente.src = proxima.src;
+      siguiente.setAttribute("aria-label", "Ver siguiente foto. " + proxima.descripcion);
+    }
     imagen.hidden = false;
     imagen.alt = foto.descripcion;
     imagen.src = foto.src;
+    marco.style.setProperty("--fondo-foto", 'url("' + encodeURI(foto.src) + '")');
     pie.textContent = foto.descripcion;
     cuenta.textContent = (actual + 1) + " de " + fotos.length;
     controles.hidden = fotos.length < 2;

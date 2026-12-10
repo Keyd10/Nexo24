@@ -2,6 +2,12 @@
 
 const configuracion = JSON.parse(document.getElementById("config-publica")?.textContent || "{}");
 const aviso = document.querySelector("#request-form");
+const pieFijo = document.querySelector(".pie-fijo");
+if (pieFijo && "ResizeObserver" in window) {
+  const ajustarPie = () => document.documentElement.style.setProperty("--alto-pie", pieFijo.offsetHeight + "px");
+  ajustarPie();
+  new ResizeObserver(ajustarPie).observe(pieFijo);
+}
 
 for (const enlace of document.querySelectorAll("[data-canal]")) {
   enlace.addEventListener("click", () => {
