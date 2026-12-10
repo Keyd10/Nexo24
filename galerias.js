@@ -19,7 +19,10 @@ const fotosPorPagina = {
   cobertura: [],
   fontaneria: [],
   albanileria: fotosAlbanileria,
-  electricidad: [],
+  electricidad: [
+    { archivo: "electricidad1.jpeg", descripcion: "Motor eléctrico con la carcasa abierta y la placa de control a la vista." },
+    { archivo: "electricidad-placa.jpeg", descripcion: "Detalle de la placa de control con su pantalla y sus conexiones eléctricas." }
+  ],
   cerrajeria: fotosCerrajeria,
   "aviso-legal": [],
   privacidad: [],
