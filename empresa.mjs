@@ -45,6 +45,10 @@ export function renderizar(plantilla, ruta, e, zona) {
   };
   const numeroVisible = (e.telefono || "").replace(/^\+34(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
   const tel = e.telefono ? '<a class="llamar" data-canal="telefono" href="tel:'+h(e.telefono)+'">Llamar · '+h(numeroVisible)+'</a>' : "";
+  const pie = [h(e.titular), "NIF " + h(e.nif), h(e.domicilio)].map(texto => "<span>"+texto+"</span>").join("");
+  const correo = '<a href="mailto:'+h(e.correo)+'">'+h(e.correo)+'</a>';
+  reemplazar(/<!--contacto-pie-->[\s\S]*?<!--\/contacto-pie-->/,
+    '<address class="wrap contacto-empresa">'+pie+contacto("telefono",e.telefono,h(numeroVisible))+correo+'</address>');
   const wa = contacto("whatsapp",e.whatsapp,"Escribir por WhatsApp");
   const canales = tel + wa;
   const formulario = '<a class="header-action" href="/index.html#aviso">Solicitar asistencia</a>';

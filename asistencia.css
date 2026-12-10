@@ -52,14 +52,8 @@ footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-conte
   flex-direction: column-reverse;
   align-items: flex-end;
   gap: 6px;
-  transition: transform 220ms ease-out, opacity 180ms ease-out;
 }
-.barra-contacto.en-reposo:not(:focus-within) {
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(14px);
-  pointer-events: none;
-}
+
 .barra-contacto a, .barra-contacto a.llamar {
   position: relative;
   border: 1px solid #264644;
@@ -91,7 +85,29 @@ footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-conte
 .barra-contacto a:focus-visible {outline:3px solid white;box-shadow:0 0 0 7px var(--dark)}
 body:has(.barra-contacto) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 body:has(.barra-contacto a + a) { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
-@media (prefers-reduced-motion: reduce) {
-  .barra-contacto { transition: none; }
-  .barra-contacto.en-reposo:not(:focus-within) { transform: none; }
+.brand .logo-hd {
+  width: auto; height: clamp(40px, 5vw, 52px); margin-right: 10px;
+  background: white; border-radius: 3px;
 }
+footer .contacto-empresa {
+  align-items: baseline; flex-wrap: wrap; justify-content: flex-start;
+  gap: 8px 20px; padding-block: 0 20px; font-size: 15px; font-style: normal;
+}
+footer .contacto-empresa a { text-decoration: underline; overflow-wrap: anywhere; }
+footer .contacto-empresa a:last-child { margin-left: 0; color: inherit; font-size: inherit; }
+.galeria { padding-block: clamp(28px, 5vw, 66px); }
+.galeria h2 { margin: 0 0 16px; font-size: clamp(24px, 3vw, 38px); }
+.galeria figure {
+  margin: 0; overflow: hidden; border: 1px solid #c1cfc7; border-radius: 8px;
+  background: #edf2eb; color: #28443e;
+}
+.galeria img { display: block; width: 100%; height: clamp(220px, 45vw, 480px); object-fit: contain; }
+.galeria figcaption { padding: 18px 22px; line-height: 1.5; }
+.galeria .controles-galeria { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+.controles-galeria button {
+  padding: 10px 16px; min-height: 44px; border: 1px solid #244c45; border-radius: 5px;
+  color: #fff; background: #244c45; font: inherit; cursor: pointer;
+}
+.editor-galeria { display: grid; gap: 8px; margin-top: 16px; }
+.editor-galeria input { max-width: 100%; }
+.galeria [hidden] { display: none; }

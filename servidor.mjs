@@ -4,9 +4,9 @@ import {pathToFileURL} from "node:url";
 import {cargarEmpresa, oficios, renderizar} from "./empresa.mjs";
 
 const raiz = new URL("./",import.meta.url);
-const tipos = {html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8"};
+const tipos = {html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",avif:"image/avif"};
 const publicos = new Set(["index.html","como-trabajamos.html","casos-de-intervencion.html","aviso-legal.html",
-  "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js",
+  "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js","galerias.js","media/logo-hd.png",
   ...Object.keys(oficios).map(s=>"servicios/"+s+".html")]);
 const maxFoto = 2*1024*1024;
 const minuto = 60000;
@@ -116,9 +116,13 @@ export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.NEXO_
       if(!["GET","HEAD"].includes(req.method)) throw fallo(405,"Método no admitido.");
       const zona=empresa.activa && empresa.zonas.find(z=>ruta==="/zonas/"+z.slug+".html");
       const nombre=zona?"cobertura.html":ruta==="/"?"index.html":ruta.slice(1);
-      if(!publicos.has(nombre)) throw fallo(404,"Página no encontrada.");
+      const fotoPublica = /^media\/fotos\/[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png|webp|avif)$/.test(nombre);
+      if(!publicos.has(nombre) && !fotoPublica) throw fallo(404,"Página no encontrada.");
       const ext=nombre.split(".").pop();
-      let contenido=await readFile(new URL(nombre,raiz));
+      let contenido=await readFile(new URL(nombre,raiz)).catch(error => {
+        if(error.code === "ENOENT") throw fallo(404,"Recurso inexistente.");
+        throw error;
+      });
       if(ext==="html") contenido=Buffer.from(renderizar(contenido.toString(),ruta,empresa,zona));
       res.writeHead(200,{"Content-Type":tipos[ext],"Cache-Control":"no-cache","Content-Length":contenido.length});
       res.end(req.method==="HEAD"?undefined:contenido);
