@@ -3,6 +3,16 @@
 const configuracion = JSON.parse(document.getElementById("config-publica")?.textContent || "{}");
 const aviso = document.querySelector("#request-form");
 
+// El acceso flotante toma el relevo cuando el contacto de la cabecera sale de la pantalla.
+const contactoFlotante = document.querySelector(".barra-contacto");
+const contactoCabecera = document.querySelector(".header .canales a, .header .header-action");
+if (contactoFlotante && contactoCabecera && "IntersectionObserver" in window) {
+  const observador = new IntersectionObserver(([entrada]) => {
+    contactoFlotante.classList.toggle("en-reposo", entrada.isIntersecting);
+  });
+  observador.observe(contactoCabecera);
+}
+
 for (const enlace of document.querySelectorAll("[data-canal]")) {
   enlace.addEventListener("click", () => {
     if (enlace.dataset.canal === "whatsapp" && aviso) {
