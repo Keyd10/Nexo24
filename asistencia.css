@@ -85,6 +85,14 @@ footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-conte
 .barra-contacto a:focus-visible {outline:3px solid white;box-shadow:0 0 0 7px var(--dark)}
 body:has(.barra-contacto) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 body:has(.barra-contacto a + a) { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+.brand .nombre-empresa {
+  max-width: 16ch;
+  color: inherit;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .015em;
+}
 .brand .logo-hd {
   width: auto; height: clamp(40px, 5vw, 52px); margin-right: 10px;
   background: white; border-radius: 3px;

@@ -1,4 +1,4 @@
-# Nexo 24
+# H&D GLOBAL SERVICES S.L.
 
 Web de asistencia integral para fontanería, albañilería, electricidad y cerrajería. La Comunidad de Madrid es el ámbito **previsto** del piloto. El formulario se puede probar con datos ficticios. El modo demostración no envía avisos.
 
@@ -27,7 +27,7 @@ El proyecto incluye un Dockerfile para alojamientos con contenedores. Configura 
 
 El servidor transmite un POST JSON con `referencia`, `inmueble`, `prioridad`, `telefono`, `zona`, `incidencia`, `fotos` y, si el visitante lo solicita, `ubicacion`. Cada foto viaja como `{tipo,nombre,base64}` (hasta dos imágenes JPG o PNG de 2 MiB cada una). El teléfono y el token del receptor no se usan como etiquetas de medición. El navegador no recibe el destino ni el secreto del webhook.
 
-El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de contestar 2xx. Debe deduplicar usando `Idempotency-Key` y aceptar reintentos de la misma referencia, incluso después de reinicios. Devuelve error si la entrega falla. Nexo 24 espera hasta 12 segundos por los encabezados de respuesta. Una respuesta incierta permite reintentar sin cambiar la referencia mientras no se edite el formulario. La caché local de recibos dura 24 horas y es por proceso. El receptor gestiona la conservación permanente, el acceso a adjuntos, el envío a correo/CRM y su política de eliminación. Evita registrar cuerpos o tokens en el proxy y en el receptor. En instalaciones detrás de un proxy compartido aplica allí los límites por cliente.
+El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de contestar 2xx. Debe deduplicar usando `Idempotency-Key` y aceptar reintentos de la misma referencia, incluso después de reinicios. Devuelve error si la entrega falla. H&D GLOBAL SERVICES S.L. espera hasta 12 segundos por los encabezados de respuesta. Una respuesta incierta permite reintentar sin cambiar la referencia mientras no se edite el formulario. La caché local de recibos dura 24 horas y es por proceso. El receptor gestiona la conservación permanente, el acceso a adjuntos, el envío a correo/CRM y su política de eliminación. Evita registrar cuerpos o tokens en el proxy y en el receptor. En instalaciones detrás de un proxy compartido aplica allí los límites por cliente.
 
 ## Medición y privacidad
 

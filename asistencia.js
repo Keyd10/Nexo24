@@ -7,7 +7,7 @@ for (const enlace of document.querySelectorAll("[data-canal]")) {
   enlace.addEventListener("click", () => {
     if (enlace.dataset.canal === "whatsapp" && aviso) {
       const datos = new FormData(aviso);
-      const texto = ["Hola, necesito asistencia de Nexo 24.", datos.get("inmueble"), datos.get("prioridad"),
+      const texto = ["Hola, necesito asistencia de H&D GLOBAL SERVICES S.L.", datos.get("inmueble"), datos.get("prioridad"),
         datos.get("zona"), datos.get("incidencia")].filter(Boolean).join(" · ");
       const url = new URL(enlace.href);
       url.searchParams.set("text", texto);

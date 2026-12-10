@@ -40,7 +40,7 @@ export function renderizar(plantilla, ruta, e, zona) {
   const reemplazar = (origen, cambio) => { html = html.replace(origen, () => cambio); };
   const contacto = (canal, num, texto) => {
     if (!num) return "";
-    const href = canal === "telefono" ? "tel:" + num : "https://wa.me/" + num.slice(1) + "?text=Hola%2C%20necesito%20asistencia%20de%20Nexo%2024.";
+    const href = canal === "telefono" ? "tel:" + num : "https://wa.me/" + num.slice(1) + "?text=Hola%2C%20necesito%20asistencia%20de%20H%26D%20GLOBAL%20SERVICES%20S.L.";
     return '<a data-canal="'+canal+'" href="'+h(href)+'">'+texto+'</a>';
   };
   const numeroVisible = (e.telefono || "").replace(/^\+34(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
@@ -62,11 +62,11 @@ export function renderizar(plantilla, ruta, e, zona) {
   html = html.replace(/<!--llamada:(\w+)-->[\s\S]*?<!--\/llamada-->/g, (_, lugar) => llamadas[lugar]);
   if (canales) reemplazar("<!--canales-formulario-->", '<div class="canales">'+canales+'</div>');
   html = html.replaceAll('<span data-etapa>Proyecto piloto</span>','<span>Asistencia integral</span>');
-  html = html.replaceAll('Proyecto Nexo 24 para la Comunidad de Madrid.', 'Consulta la cobertura de Nexo 24.');
+  html = html.replaceAll('Proyecto H&amp;D GLOBAL SERVICES S.L. para la Comunidad de Madrid.', 'Consulta la cobertura de H&amp;D GLOBAL SERVICES S.L.');
   const url = new URL(ruta,e.dominio).href;
   const datos = {
     "@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":e.dominio+"/#empresa",
-    name:"Nexo 24",legalName:e.titular,url:e.dominio,address:{"@type":"PostalAddress",streetAddress:e.domicilio,addressCountry:"ES"},
+    name:e.titular,legalName:e.titular,url:e.dominio,address:{"@type":"PostalAddress",streetAddress:e.domicilio,addressCountry:"ES"},
     email:e.correo,areaServed:e.zonas.map(z=>({"@type":"AdministrativeArea",name:z.nombre})), ...(e.telefono ? {telephone:e.telefono} : {})
   };
   reemplazar("<!--seo-local-->", '<link rel="canonical" href="'+h(url)+'"><script type="application/ld+json">'+jsonHTML(datos)+'</script><script type="application/json" id="config-publica">'+jsonHTML({envio:e.envio,medicion:e.medicion})+'</script>');
@@ -84,7 +84,7 @@ export function renderizar(plantilla, ruta, e, zona) {
     const titulo="Asistencia urgente en "+zona.nombre;
     // La plantilla de cobertura tiene enlaces relativos al directorio raíz.
     reemplazar("<head>",'<head><base href="/">');
-    reemplazar(/<title>.*?<\/title>/,"<title>"+h(titulo)+" · Nexo 24</title>");
+    reemplazar(/<title>.*?<\/title>/,"<title>"+h(titulo)+" · H&amp;D GLOBAL SERVICES S.L.</title>");
     reemplazar(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+h(zona.detalle)+'">');
     reemplazar(/<h1>.*?<\/h1>[\s\S]*?<\/article>/,'<h1>'+h(titulo)+'</h1><p>'+h(zona.detalle)+'</p><h2>Servicios en '+h(zona.nombre)+'</h2><ul>'+Object.entries(oficios).map(([id,t])=>'<li><a href="/servicios/'+id+'.html">'+t+'</a></li>').join("")+'</ul><p><a class="button primary" href="/index.html#aviso">Solicitar asistencia</a></p></article>');
   }
