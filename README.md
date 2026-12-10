@@ -4,7 +4,7 @@ Web de asistencia integral para fontanería, albañilería, electricidad y cerra
 
 ## Abrir el proyecto
 
-El botón principal del piloto abre el marcador con el número de ejemplo **699 999 999**. Todas las especialidades comparten la misma central. En modo operativo el servidor sustituye los botones de ejemplo por los canales de la empresa. La búsqueda de averías es opcional.
+La llamada directa y el botón flotante abren el marcador con **615 937 615**, contacto de H&D GLOBAL SERVICES S.L. Todos los oficios comparten ese teléfono. El formulario del piloto sigue siendo de demostración.
 
 El HTML, los estilos y el dibujo funcionan abriendo `index.html` o usando GitHub Pages. Para ejecutar la versión con servidor, utiliza Node.js 22 o superior en la raíz del proyecto. No se necesitan paquetes externos.
 
@@ -32,3 +32,18 @@ El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de co
 ## Medición y privacidad
 
 Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en la salida estándar con solo día y tipo del evento: `telefono`, `whatsapp` y `aviso_recibido`. El último se registra al confirmar el webhook. Los clics miden intención de contacto; una conversación o llamada atendida se comprueba en el canal correspondiente. El piloto no instala cookies, herramientas publicitarias ni etiquetas de terceros. La ubicación es opcional, solo se solicita mediante un botón en el formulario operativo y puede retirarse antes del envío. Revisa también los registros y las políticas propios del proveedor de alojamiento, WhatsApp y el receptor.
+
+## Publicar fotos en una galería
+
+1. Guarda las fotos en `media/fotos/`. Usa nombres en minúsculas, sin espacios ni acentos, con guiones y extensión jpg, jpeg, png, webp o avif.
+2. En `galerias.js` busca la lista con el nombre de la página. Por ejemplo, sustituye `fontaneria: [],` por lo siguiente (usa fotos que existan en la carpeta):
+
+   ```js
+   fontaneria: [
+     { archivo: "fuga-antes.webp", descripcion: "Tubería antes de la reparación" },
+     { archivo: "fuga-despues.webp", descripcion: "Tubería reparada" }
+   ],
+   ```
+
+3. Guarda y publica el archivo y las fotos en el mismo commit. El orden de la lista es el orden del carrusel. Cada página tiene su lista. Las páginas de municipio usan la de cobertura.
+4. Para probar fotos antes de publicarlas, abre cualquier página con `?editar=1` al final (por ejemplo `servicios/fontaneria.html?editar=1#titulo-galeria`). El selector permite previsualizar varias fotos en tu navegador. No las sube ni las conserva al recargar.

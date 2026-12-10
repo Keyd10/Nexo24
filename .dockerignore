@@ -10,3 +10,6 @@
 !servicios/
 !servicios/*.html
 !servicios/*.css
+!galerias.js
+!media/
+!media/**
