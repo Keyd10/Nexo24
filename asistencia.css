@@ -22,9 +22,8 @@
 .documento .retorno {font-size:14px}
 footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-content:flex-start}
 .pie-legal a {color:#d6e0db;font-size:14px}
-.barra-contacto {display:none}
 @media(min-width:761px){.header:has(.canales) .header-action {display:none}}
-@media(max-width:760px){.header .canales {display:none}.barra-contacto {position:fixed;display:flex;justify-content:center;bottom:0;left:0;right:0;z-index:6;background:var(--dark);padding:8px 8px max(8px,env(safe-area-inset-bottom));color:white}.barra-contacto a {flex:1;text-align:center}.barra-contacto a:first-child{background:var(--copper);color:var(--dark)}body:has(.barra-contacto){padding-bottom:80px}.nav-row nav{gap:10px;flex-wrap:wrap}}
+@media(max-width:760px){.header .canales {display:none}.nav-row nav{gap:10px;flex-wrap:wrap}}
 @media(max-width:480px){.campos-dobles{grid-template-columns:1fr}.actions{align-items:flex-start}.confianza .wrap {display:grid;grid-template-columns:1fr 1fr}.nav-row nav a{font-size:12px}}
 :focus-visible {outline:3px solid #14626b;outline-offset:3px}
 .hero :focus-visible,.header :focus-visible,footer :focus-visible {outline-color:#ffc398}
@@ -44,4 +43,55 @@ footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-conte
 .buscador p:not(:empty) { margin-top: 8px; }
 .llamada-ayuda { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .llamada-ayuda p { font-weight: 600; }
-@media(max-width:760px){.barra-contacto a.llamar { align-items:center; }}
+.barra-contacto {
+  position: fixed;
+  z-index: 8;
+  right: max(clamp(12px, 2vw, 28px), env(safe-area-inset-right));
+  bottom: max(clamp(12px, 2vw, 24px), env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 6px;
+  transition: transform 220ms ease-out, opacity 180ms ease-out;
+}
+.barra-contacto.en-reposo:not(:focus-within) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+.barra-contacto a, .barra-contacto a.llamar {
+  position: relative;
+  border: 1px solid #264644;
+  border-radius: 999px;
+  background: var(--dark);
+  color: white;
+  box-shadow: 0 4px 14px #102f3033;
+}
+.barra-contacto a.llamar {
+  min-height: 54px;
+  padding: 8px 19px 8px 52px;
+  background: var(--copper);
+  color: #172f30;
+}
+.barra-contacto a.llamar::before {
+  content: "☎" / "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  font: 18px/31px Arial, sans-serif;
+}
+.barra-contacto a:focus-visible {outline:3px solid white;box-shadow:0 0 0 7px var(--dark)}
+body:has(.barra-contacto) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+body:has(.barra-contacto a + a) { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) {
+  .barra-contacto { transition: none; }
+  .barra-contacto.en-reposo:not(:focus-within) { transform: none; }
+}
