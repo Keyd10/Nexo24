@@ -1,13 +1,26 @@
 // Las rutas parten de media/fotos/. Consulta el ejemplo de publicación en README.md.
+const fotosAlbanileria = [
+  { archivo: "albanileria1.jpeg", descripcion: "Suelo de la estancia con materiales y herramientas durante los trabajos." },
+  { archivo: "albanileria2.jpeg", descripcion: "Pilar central y paredes de la estancia durante la intervención." },
+  { archivo: "albanileria3.jpeg", descripcion: "Vista general del interior acabado, con suelo claro y paredes oscuras." },
+  { archivo: "albanileria4.jpeg", descripcion: "Detalle del pavimento y de la iluminación de pared en la entrada." },
+  { archivo: "albanileria5.jpeg", descripcion: "Paso entre pilares hacia la zona de acceso." }
+];
+const fotosCerrajeria = [
+  { archivo: "caja-fuerte.jpeg", descripcion: "Frontal de una caja fuerte con teclado electrónico." },
+  { archivo: "cerradura1.jpeg", descripcion: "Vista interior del mecanismo de cierre de una caja fuerte." },
+  { archivo: "cierre-comercial.jpeg", descripcion: "Escaparate y acceso de un local comercial con un refuerzo diagonal." }
+];
+
 const fotosPorPagina = {
-  index: [],
+  index: [...fotosAlbanileria, ...fotosCerrajeria],
   "como-trabajamos": [],
   "casos-de-intervencion": [],
   cobertura: [],
   fontaneria: [],
-  albanileria: [],
+  albanileria: fotosAlbanileria,
   electricidad: [],
-  cerrajeria: [],
+  cerrajeria: fotosCerrajeria,
   "aviso-legal": [],
   privacidad: [],
   cookies: []

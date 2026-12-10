@@ -136,5 +136,5 @@ export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.NEXO_
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const port=Number(process.env.PORT || 8080);
-  crearServidor().listen(port,process.env.HOST || "127.0.0.1",()=>console.info("Nexo 24 escuchando en el puerto "+port));
+  crearServidor().listen(port,process.env.HOST || "127.0.0.1",()=>console.info("H&D GLOBAL SERVICES S.L. escuchando en el puerto "+port));
 }
