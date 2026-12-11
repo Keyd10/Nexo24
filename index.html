@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122e30">
-  <meta name="description" content="Asistencia urgente integral para viviendas, comunidades y negocios. Fontanería, albañilería, electricidad y cerrajería coordinadas en una misma intervención. Proyecto H&amp;D GLOBAL SERVICES S.L. para la Comunidad de Madrid.">
+  <meta name="description" content="Asistencia urgente integral para viviendas, comunidades y negocios. Fontanería, albañilería, electricidad y cerrajería coordinadas en una misma intervención. Consulta la cobertura en la Comunidad de Madrid.">
   <title>Urgencias 24 horas en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilos.css">
@@ -28,7 +28,7 @@
   <section id="inicio" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="availability"><i aria-hidden="true"></i> <span data-etapa>Proyecto piloto</span> · Urgencias 24 h en Madrid</p>
+        <p class="availability"><i aria-hidden="true"></i> Urgencias 24 h en Madrid</p>
         <h1>¿Una avería en casa?<br><em>Llámanos.</em></h1>
         <p class="intro">Cuéntanos qué pasa en tu vivienda, comunidad o negocio. La persona que atiende la llamada coordina a los profesionales que hagan falta.</p>
         <div class="actions"><!--llamada:principal--><a class="llamar" href="tel:+34615937615"><span>Llamar · 615 937 615</span></a><!--/llamada--><a class="quiet" href="#servicios">Buscar mi urgencia <span aria-hidden="true">↓</span></a></div>
@@ -79,7 +79,7 @@
     <h2 id="titulo-galeria">Galería de intervenciones</h2>
     <figure><img hidden alt="" loading="lazy"><figcaption>Aún no hay fotos publicadas en esta galería.</figcaption></figure>
     <div class="controles-galeria" hidden><button type="button" data-anterior aria-label="Foto anterior">← Anterior</button><output aria-live="polite"></output><button type="button" data-siguiente aria-label="Foto siguiente">Siguiente →</button></div>
-    <label class="editor-galeria" hidden>Probar fotos en este dispositivo <input type="file" accept="image/*" multiple><small>Vista previa local. Las fotos se descartan al cerrar o recargar.</small></label>
+    <label class="editor-galeria" hidden>Previsualizar fotos en este dispositivo <input type="file" accept="image/*" multiple><small>Vista previa local. Las fotos se descartan al cerrar o recargar.</small></label>
   </section>
 <section id="casos" class="cases"><div class="wrap section">
     <p class="eyebrow"><i></i> Casos de intervención</p><h2>Cuando hacen falta varios oficios<span>.</span></h2>
@@ -102,32 +102,12 @@
   </section>
   <section class="notice" id="aviso"><div class="wrap notice-grid">
     <div><p class="eyebrow"><i></i> Solicitud de asistencia</p><h2>Cuéntanos qué ocurre<span>.</span></h2>
-      <p data-explicacion>Prueba el formulario con datos ficticios. El modo demostración funciona en tu navegador y no avisa a ningún profesional.</p>
-      <!--canales-formulario-->
+      <p data-explicacion>Indícanos el municipio y qué ha ocurrido. Para una urgencia, llama directamente al equipo.</p>
     </div>
-    <form id="request-form" method="post" enctype="multipart/form-data">
-      <fieldset id="campos" disabled><legend>Datos del aviso</legend>
-        <div class="campos-dobles">
-          <label>Inmueble<select name="inmueble"><option>Vivienda</option><option>Comunidad</option><option>Negocio</option></select></label>
-          <label>Prioridad<select name="prioridad"><option>Urgente</option><option>Hoy</option><option>Programable</option></select></label>
-          <label>Teléfono de contacto<input name="telefono" type="tel" autocomplete="tel" maxlength="24" required></label>
-          <label>Municipio o barrio<input name="zona" maxlength="90" required></label>
-        </div>
-        <label for="incidencia">¿Qué ha ocurrido?</label>
-        <textarea id="incidencia" name="incidencia" rows="3" maxlength="1500" required placeholder="Ej. Fuga de agua en el cuarto de contadores cerrado."></textarea>
-        <label for="fotos">Fotos de la avería (opcional)</label>
-        <input id="fotos" name="fotos" type="file" accept="image/jpeg,image/png" multiple aria-describedby="ayuda-fotos">
-        <small id="ayuda-fotos">Hasta dos imágenes JPG o PNG de 2 MB cada una. Evita caras y documentos.</small>
-        <div class="ubicacion"><button type="button" class="copy" id="localizar" hidden>Añadir mi ubicación</button> <button type="button" class="copy" id="quitar" hidden>Quitar ubicación</button><small id="geo-estado" role="status"></small></div>
-        <p class="info-datos" data-privacidad>Utiliza datos de ejemplo. <a href="privacidad.html">Cómo se usan los datos</a>.</p>
-        <button class="button primary" id="enviar" type="submit">Probar aviso <span aria-hidden="true">↗</span></button>
-      </fieldset>
-      <noscript>Activa JavaScript para usar este formulario.</noscript>
-      <p id="status" role="status" tabindex="-1"></p>
-    </form>
+    <!--contacto-aviso--><div class="canales"><a class="llamar" href="tel:+34615937615">Llamar · 615 937 615</a><a href="mailto:hyd.globalservice@gmail.com">Escribir por correo</a></div><!--/contacto-aviso-->
   </div></section>
 
-</main><footer><div class="wrap"><a class="brand" href="#inicio" aria-label="H&amp;D GLOBAL SERVICES S.L., volver al inicio"><img class="logo-hd" src="media/logo-hd.png" width="235" height="120" alt=""><span class="nombre-empresa">H&amp;D GLOBAL SERVICES S.L.</span></a><span>Asistencia integral · <span data-etapa>Proyecto piloto</span></span><a href="#inicio">Volver arriba ↑</a></div><!--contacto-pie--><address class="wrap contacto-empresa"><strong>H&amp;D GLOBAL SERVICES S.L.</strong><span>NIF B21804851</span><span>Paseo de la Castellana, 91, 4.º-1, 28046 Madrid</span><a href="tel:+34615937615">615 937 615</a><a href="mailto:hyd.globalservice@gmail.com">hyd.globalservice@gmail.com</a></address><!--/contacto-pie-->
+</main><footer><div class="wrap"><a class="brand" href="#inicio" aria-label="H&amp;D GLOBAL SERVICES S.L., volver al inicio"><img class="logo-hd" src="media/logo-hd.png" width="235" height="120" alt=""><span class="nombre-empresa">H&amp;D GLOBAL SERVICES S.L.</span></a><span>Asistencia integral</span><a href="#inicio">Volver arriba ↑</a></div><!--contacto-pie--><address class="wrap contacto-empresa"><strong>H&amp;D GLOBAL SERVICES S.L.</strong><span>NIF B21804851</span><span>Paseo de la Castellana, 91, 4.º-1, 28046 Madrid</span><a href="tel:+34615937615">615 937 615</a><a href="mailto:hyd.globalservice@gmail.com">hyd.globalservice@gmail.com</a></address><!--/contacto-pie-->
 <div class="pie-fijo"><div class="wrap pie-fila"><nav class="wrap pie-legal" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav>
 <!--llamada:movil--><nav class="barra-contacto" aria-label="Llamada directa"><a class="llamar" href="tel:+34615937615"><span>Llamar · 615 937 615</span></a></nav><!--/llamada--></div></div></footer>
 </body></html>

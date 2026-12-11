@@ -26,7 +26,7 @@ for (const enlace of document.querySelectorAll("[data-canal]")) {
   });
 }
 
-if (aviso) iniciarFormulario(aviso);
+if (aviso && configuracion.envio) iniciarFormulario(aviso);
 
 function iniciarFormulario(formulario) {
   const campos = formulario.querySelector("fieldset");
@@ -93,10 +93,6 @@ function iniciarFormulario(formulario) {
       campo.setCustomValidity(campo.value.trim() ? "" : "Completa este campo.");
     }
     if (!formulario.reportValidity()) return;
-    if (!configuracion.envio) {
-      informar("Prueba completada. El formulario es válido. No se ha enviado ningún aviso.");
-      return;
-    }
     const datos = new FormData(formulario);
     if (!fotos.files.length) datos.delete("fotos");
     if (ubicacion) datos.set("ubicacion", JSON.stringify(ubicacion));
