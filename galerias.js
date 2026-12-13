@@ -148,4 +148,5 @@ function iniciarGaleria(galeria) {
   }
   prepararMiniaturas();
   mostrar(0);
+  if (fotos.length) galeria.querySelector("[data-fotos-estaticas]")?.remove();
 }
