@@ -1,5 +1,7 @@
 import {readFileSync} from "node:fs";
 
+const formularioAviso = readFileSync(new URL("./formulario.inc", import.meta.url), "utf8");
+
 export const oficios = {fontaneria:"Fontanería", albanileria:"Albañilería", electricidad:"Electricidad", cerrajeria:"Cerrajería"};
 export const escapar = valor => String(valor ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
@@ -60,9 +62,7 @@ export function renderizar(plantilla, ruta, e, zona) {
     ayuda: principal
   };
   html = html.replace(/<!--llamada:(\w+)-->[\s\S]*?<!--\/llamada-->/g, (_, lugar) => llamadas[lugar]);
-  if (canales) reemplazar("<!--canales-formulario-->", '<div class="canales">'+canales+'</div>');
-  html = html.replaceAll('<span data-etapa>Proyecto piloto</span>','<span>Asistencia integral</span>');
-  html = html.replaceAll('Proyecto H&amp;D GLOBAL SERVICES S.L. para la Comunidad de Madrid.', 'Consulta la cobertura de H&amp;D GLOBAL SERVICES S.L.');
+  reemplazar(/<!--contacto-aviso-->[\s\S]*?<!--\/contacto-aviso-->/, (canales ? '<div class="canales">'+canales+correo+'</div>' : "") + (e.envio ? formularioAviso : ""));
   const url = new URL(ruta,e.dominio).href;
   const datos = {
     "@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":e.dominio+"/#empresa",
@@ -72,13 +72,12 @@ export function renderizar(plantilla, ruta, e, zona) {
   reemplazar("<!--seo-local-->", '<link rel="canonical" href="'+h(url)+'"><script type="application/ld+json">'+jsonHTML(datos)+'</script><script type="application/json" id="config-publica">'+jsonHTML({envio:e.envio,medicion:e.medicion})+'</script>');
   const titular='<p><strong>'+h(e.titular)+'</strong><br>NIF: '+h(e.nif)+'<br>'+h(e.domicilio)+'<br>'+h(e.correo)+'</p>';
   reemplazar("<!--titular-->", titular+(e.registro?'<p>'+h(e.registro)+'</p>':''));
-  reemplazar(/<p data-alcance>.*?<\/p>/,'<p>Las condiciones y el alcance de cada servicio se acuerdan antes de intervenir. Los casos publicados son ejemplos ilustrativos.</p>');
   const privacidad = '<h2>Responsable del tratamiento</h2>'+titular+'<h2>Finalidad y base jurídica</h2><p>Utilizamos los datos que nos facilitas para valorar y atender tu solicitud de asistencia y adoptar medidas precontractuales a petición tuya. El teléfono permite responderte y el municipio permite comprobar la cobertura.</p><h2>Destinatarios y transferencias</h2><p>'+h(e.destinatarios)+'</p><p>'+h(e.transferencias)+'</p><h2>Conservación y derechos</h2><p>'+h(e.conservacion)+'</p><p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda mediante '+h(e.correo)+'. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>';
   reemplazar("<!--privacidad-real-->",privacidad);
   reemplazar("<!--medicion-->",'<p>'+(e.medicion?'Se contabilizan clics en llamada y WhatsApp y avisos confirmados, sin cookies ni datos de contacto en los eventos.':'La medición de conversiones está desactivada.')+'</p>');
-  html=html.replace(/<p data-piloto>.*?<\/p>/g,"");
+  html=html.replace(/<p data-estatico>.*?<\/p>/g,"");
   const localidades=e.zonas.map(z=>'<li><a href="/zonas/'+h(z.slug)+'.html">'+h(z.nombre)+'</a></li>').join("");
-  reemplazar(/<p>La Comunidad de Madrid es el ámbito previsto.*?<!--zonas-->/,'<p>Municipios con atención confirmada por el equipo.</p><ul>'+localidades+'</ul>');
+  reemplazar(/<p data-zonas>.*?<!--zonas-->/,'<p>Municipios con atención confirmada por el equipo.</p><ul>'+localidades+'</ul>');
   reemplazar("<!--solvencia-->",[e.respuesta && '<h2>Tiempo orientativo</h2><p>'+h(e.respuesta)+'</p>',e.seguroRC && '<h2>Seguro de responsabilidad civil</h2><p>'+h(e.seguroRC)+'</p>'].filter(Boolean).join(""));
   if (zona) {
     const titulo="Asistencia urgente en "+zona.nombre;
@@ -91,7 +90,7 @@ export function renderizar(plantilla, ruta, e, zona) {
   if (e.envio) {
     reemplazar(/<p data-explicacion>.*?<\/p>/,'<p>Indica qué ocurre y dónde. Al recibir el aviso, el equipo podrá llamarte para confirmar disponibilidad y condiciones.</p>');
     reemplazar(/<p class="info-datos" data-privacidad>.*?<\/p>/,'<p class="info-datos">'+h(e.titular)+' utilizará los datos para atender esta solicitud. Consulta los destinatarios, conservación y derechos en la <a href="privacidad.html">política de privacidad</a>.</p>');
-    reemplazar("Probar aviso <span","Enviar aviso <span");
+    reemplazar("<!--datos-opcionales-->", "<h2>Datos opcionales</h2><p>Puedes adjuntar fotos y compartir tu ubicación para localizar la incidencia.</p>");
   }
   return html;
 }

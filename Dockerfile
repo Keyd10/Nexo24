@@ -1,6 +1,6 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY --chown=node:node *.html *.css *.js *.mjs empresa.ejemplo.json ./
+COPY --chown=node:node *.html *.css *.js *.mjs empresa.ejemplo.json formulario.inc ./
 COPY --chown=node:node servicios/ ./servicios/
 COPY --chown=node:node media/ ./media/
 ENV HOST=0.0.0.0 PORT=8080

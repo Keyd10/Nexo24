@@ -26,7 +26,7 @@ function post(url,f,origin=empresa.dominio){
 test("piloto con teléfono de la empresa y sin entrega de avisos",async t=>{
   const url=await escuchar(t,crearServidor({empresa:piloto}));
   const html=await (await fetch(url)).text();
-  assert.match(html,/Probar aviso/);assert.match(html,/href="tel:\+34615937615"/);
+  assert.doesNotMatch(html,/<form id="request-form"/);assert.match(html,/mailto:hyd.globalservice@gmail.com/);assert.match(html,/href="tel:\+34615937615"/);
   assert.doesNotMatch(html,/Número de ejemplo/);assert.doesNotMatch(html,/https:\/\/wa.me/);
   assert.equal((await post(url,aviso())).status,503);
   assert.equal((await fetch(url+"/empresa.ejemplo.json")).status,404);
@@ -92,6 +92,7 @@ test("todas las páginas ofrecen la misma central y actualizan el contacto al ac
       assert.match(bloque,/href="tel:\+34615937615"/);
       assert.doesNotMatch(bloque,/Número de ejemplo/);
     }
+    assert.doesNotMatch(demo, /piloto|demostración|datos ficticios|probar aviso/i);
     assert.match(demo, /class="logo-hd"/);
     assert.ok(demo.includes('data-galeria="'+pagina.split("/").pop()+'"'),ruta);
     assert.match(demo, /mailto:hyd.globalservice@gmail.com/);

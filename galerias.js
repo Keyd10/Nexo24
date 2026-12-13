@@ -6,7 +6,15 @@ const fotosAlbanileria = [
   { archivo: "albanileria4.jpeg", descripcion: "Detalle del pavimento y de la iluminación de pared en la entrada." },
   { archivo: "albanileria5.jpeg", descripcion: "Paso entre pilares hacia la zona de acceso." }
 ];
+const fotosFontaneria = [
+  { archivo: "fontaneria1.jpeg", descripcion: "Termo eléctrico de agua caliente instalado en la pared." },
+  { archivo: "fontaneria2.jpeg", descripcion: "Detalle de los latiguillos y las conexiones de agua bajo el termo." }
+];
 const fotosCerrajeria = [
+  { archivo: "cerrajeria7.jpeg", descripcion: "Canto de una puerta de entrada con cerradura de varios puntos." },
+  { archivo: "cerrajeria4.jpeg", descripcion: "Detalle de la placa del tirador desprendida de una puerta de madera." },
+  { archivo: "cerrajeria5.jpeg", descripcion: "Puerta metálica con daños en la zona de la cerradura." },
+  { archivo: "cerrajeria6.jpeg", descripcion: "Vista de cerca de la chapa deformada junto al bombín." },
   { archivo: "caja-fuerte.jpeg", descripcion: "Frontal de una caja fuerte con teclado electrónico." },
   { archivo: "cerradura1.jpeg", descripcion: "Vista interior del mecanismo de cierre de una caja fuerte." },
   { archivo: "cierre-comercial.jpeg", descripcion: "Escaparate y acceso de un local comercial con un refuerzo diagonal." }
@@ -17,12 +25,12 @@ const fotosElectricidad = [
   { archivo: "electricidad-placa.jpeg", descripcion: "Detalle de la placa de control con su pantalla y sus conexiones eléctricas." }
 ];
 const fotosPorPagina = {
-  index: [fotosAlbanileria[2], ...fotosElectricidad, ...fotosCerrajeria,
+  index: [fotosAlbanileria[2], ...fotosFontaneria, ...fotosElectricidad, ...fotosCerrajeria,
     ...fotosAlbanileria.filter((_, indice) => indice !== 2)],
   "como-trabajamos": [],
   "casos-de-intervencion": [],
   cobertura: [],
-  fontaneria: [],
+  fontaneria: fotosFontaneria,
   albanileria: fotosAlbanileria,
   electricidad: fotosElectricidad,
   cerrajeria: fotosCerrajeria,
