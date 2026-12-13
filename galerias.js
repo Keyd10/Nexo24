@@ -34,6 +34,11 @@ const fotosPorPagina = {
   albanileria: fotosAlbanileria,
   electricidad: fotosElectricidad,
   cerrajeria: fotosCerrajeria,
+  poceria: [],
+  carpinteria: [],
+  puertas: [],
+  pladur: [],
+  piscinas: [],
   "aviso-legal": [],
   privacidad: [],
   cookies: []
@@ -134,6 +139,7 @@ function iniciarGaleria(galeria) {
   }, {passive:true});
   // En vista de edición se pueden probar imágenes locales antes de publicarlas.
   if (new URLSearchParams(location.search).has("editar")) {
+    galeria.hidden = false;
     const editor = galeria.querySelector(".editor-galeria");
     editor.hidden = false;
     editor.querySelector("input").addEventListener("change", evento => {
@@ -148,5 +154,6 @@ function iniciarGaleria(galeria) {
   }
   prepararMiniaturas();
   mostrar(0);
+  if (fotos.length) galeria.hidden = false;
   if (fotos.length) galeria.querySelector("[data-fotos-estaticas]")?.remove();
 }

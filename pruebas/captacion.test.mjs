@@ -4,7 +4,7 @@ import {randomUUID} from "node:crypto";
 import http from "node:http";
 import {readFile} from "node:fs/promises";
 import {crearServidor} from "../servidor.mjs";
-import {cargarEmpresa,renderizar} from "../empresa.mjs";
+import {cargarEmpresa,oficios,renderizar} from "../empresa.mjs";
 
 const piloto = cargarEmpresa({});
 const empresa = {...piloto, activa:true,envio:true,medicion:true,titular:"Titular de prueba",nif:"PRUEBA",domicilio:"Domicilio de prueba",
@@ -80,7 +80,7 @@ test("un piloto sin configuración real no puede habilitarse por error",()=>{
 
 test("todas las páginas ofrecen la misma central y actualizan el contacto al activar la empresa", async ()=>{
   const paginas=["index","aviso-legal","privacidad","cookies","cobertura","casos-de-intervencion","como-trabajamos",
-    ...["fontaneria","albanileria","electricidad","cerrajeria"].map(s=>"servicios/"+s)];
+    ...Object.keys(oficios).map(s=>"servicios/"+s)];
   for (const pagina of paginas) {
     const ruta="/"+pagina+".html";
     const plantilla=await readFile(new URL(".."+ruta,import.meta.url),"utf8");

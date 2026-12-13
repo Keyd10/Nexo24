@@ -1,6 +1,6 @@
 # H&D GLOBAL SERVICES S.L.
 
-Web de asistencia integral para fontanería, albañilería, electricidad y cerrajería. La web publicada en GitHub Pages permite contactar por teléfono o correo y consultar cobertura en Madrid.
+Web de asistencia urgente para fontanería, electricidad, albañilería, cerrajería, pocería, carpintería, instalación de puertas, pladur y piscinas. La web publicada en GitHub Pages permite contactar por teléfono o correo y consultar cobertura en Madrid.
 
 ## Abrir el proyecto
 
@@ -36,10 +36,10 @@ Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en 
 ## Publicar fotos en una galería
 
 1. Guarda las fotos en `media/fotos/`. Usa nombres en minúsculas, sin espacios ni acentos, con guiones y extensión jpg, jpeg, png, webp o avif.
-2. En `galerias.js` busca la lista con el nombre de la página. Por ejemplo, sustituye `fontaneria: [],` por lo siguiente (usa fotos que existan en la carpeta):
+2. En `galerias.js` busca la lista con el nombre de la página. Por ejemplo, sustituye `poceria: [],` por lo siguiente (usa fotos que existan en la carpeta):
 
    ```js
-   fontaneria: [
+   poceria: [
      { archivo: "fuga-antes.webp", descripcion: "Tubería antes de la reparación" },
      { archivo: "fuga-despues.webp", descripcion: "Tubería reparada" }
    ],
