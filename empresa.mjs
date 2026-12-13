@@ -2,7 +2,17 @@ import {readFileSync} from "node:fs";
 
 const formularioAviso = readFileSync(new URL("./formulario.inc", import.meta.url), "utf8");
 
-export const oficios = {fontaneria:"Fontanería", albanileria:"Albañilería", electricidad:"Electricidad", cerrajeria:"Cerrajería"};
+export const oficios = {
+  "fontaneria": "Fontanería",
+  "electricidad": "Electricidad",
+  "albanileria": "Albañilería",
+  "cerrajeria": "Cerrajería",
+  "poceria": "Pocería",
+  "carpinteria": "Carpintería",
+  "puertas": "Instalación de puertas",
+  "pladur": "Pladur",
+  "piscinas": "Piscinas"
+};
 export const escapar = valor => String(valor ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
 const jsonHTML = valor => JSON.stringify(valor).replaceAll("<","\\u003c");

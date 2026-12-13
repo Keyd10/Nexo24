@@ -86,6 +86,24 @@
 .plano-muro { left: 2.5%; top: 66.37%; }
 .plano-luz { right: 2.5%; top: 33.85%; }
 .plano-cierre { right: 2.5%; top: 78.76%; }
+.plano-pladur { left: 2.5%; top: 47.57%; }
+.plano-poceria { left: 2.5%; top: 84.96%; }
+.plano-carpinteria { right: 2.5%; top: 18.36%; }
+.plano-puertas { right: 2.5%; top: 52.88%; }
+.plano-piscinas { right: 2.5%; top: 92.70%; }
+.ficha-grid h1 { overflow-wrap: break-word; }
+@media (min-width: 761px) {
+  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .service-unit { display: flex; flex-direction: column; }
+  .service-page { margin-top: auto; }
+  .service summary { min-height: 158px; }
+}
+@media (max-width: 520px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service summary { min-height: 0; padding: 18px 42px 18px 72px; }
+  .service summary .icon { position: absolute; left: 15px; top: 16px; }
+  .service strong { margin-top: 0; }
+}
 .enlace-seccion { display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; padding-block: 4px; border-bottom: 1px solid currentColor; font-weight: 650; }
 .enlace-seccion:hover, .otros-oficios a:hover { color: #865029; }
 .nav-row nav [aria-current="page"] { color: var(--copper); }

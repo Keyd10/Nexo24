@@ -9,20 +9,27 @@ if (buscador) {
     pipe: "agua inundación goteo grifo desagüe tubería rota pierde escape charco",
     wall: "desperfecto muro roto grieta pared tabique techo ladrillo azulejo caído",
     bolt: "sin luz apagón enchufe chispas cortocircuito diferencial saltan los plomos corriente",
-    key: "puerta cerrada llaves dentro he perdido las llaves bombín bloqueo persiana atascada robo"
+    key: "puerta cerrada llaves dentro he perdido las llaves bombín bloqueo persiana atascada robo cerradura rota puerta forzada",
+    drain: "pocero atasco arqueta atascada alcantarilla saneamiento desagüe desborda mal olor tubería atascada",
+    wood: "carpintero carpinteros ventana rota marco hinchado puerta descolgada cierra",
+    door: "instalar montaje puerta blindada acorazada anti okupas antiokupa seguridad cambio",
+    panel: "pladur yeso escayola gotera techo roto humedad tabique agujero",
+    pool: "piscina pierde agua fuga depuradora funciona rota averiada bomba filtro filtración"
   };
   const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const tarjetas = Array.from(document.querySelectorAll("#oficios .service-unit"), elemento => ({
     elemento,
     texto: normalizar(elemento.textContent + " " + sintomas[elemento.querySelector("[data-icon]").dataset.icon])
   }));
-  const comunes = new Set(["que","con","del","por","una","los","las","hay","tengo","esta","sin"]);
+  const comunes = new Set(["que","con","del","por","una","los","las","hay","tengo","esta","sin","necesito","urgente","urgencia","para","quiero"]);
   buscador.hidden = false;
   entrada.addEventListener("input", () => {
     const palabras = (normalizar(entrada.value).match(/[a-z0-9]+/g) || []).filter(p => p.length > 2 && !comunes.has(p));
+    const coincidencias = tarjetas.map(tarjeta => palabras.filter(p => tarjeta.texto.includes(p)).length);
+    const maximo = Math.max(0, ...coincidencias);
     let total = 0;
-    for (const tarjeta of tarjetas) {
-      tarjeta.elemento.hidden = !palabras.every(p => tarjeta.texto.includes(p));
+    for (const [indice, tarjeta] of tarjetas.entries()) {
+      tarjeta.elemento.hidden = palabras.length > 0 && (!maximo || coincidencias[indice] < maximo);
       if (!tarjeta.elemento.hidden) total++;
     }
     estado.textContent = !palabras.length ? "" : total ? "Servicios relacionados: " + total : "No encontramos esa avería. Puedes explicarla por teléfono.";
@@ -60,6 +67,8 @@ for (const enlace of enlacesCasos) {
 
 // Pictogramas vectoriales locales. Las coordenadas usan una cuadrícula de 24 unidades.
 const pictogramas = {
+  panel: "M3 3H21V21H3ZM12 3V21M9 7H9.2M15 7H15.2M9 17H9.2M15 17H15.2",
+  pool: "M6 15V5a3 3 0 0 1 6 0M15 15V5a3 3 0 0 1 6 0M6 8H15M6 12H15M2 17Q5 15 8 17T14 17T22 17M2 21Q5 19 8 21T14 21T22 21",
   pipe: "M3 4H11V7H3ZM5 7V11Q5 16 10 16H15V20H21V16H23V12H12Q9 12 9 10V7M14 12V16M15 20H22",
   bolt: "M14 2L5 14H11L10 22L20 9H13Z",
   drain: "M3 6H21M5 6V10H19V6M3 13Q5 11 8 13T14 13T21 13M3 17Q5 15 8 17T14 17T21 17M3 21Q5 19 8 21T14 21T21 21M9 7V9M14 7V9",
@@ -176,6 +185,13 @@ function dibujarEdificio() {
   }
   linea([[16,104,94],[16,104,98]],naranja,1.2);
   linea([[24,104,98],[24,104,102]],naranja,1.2);
+  // Piscina y arqueta en la zona exterior.
+  cara([[194,88,0],[259,88,0],[259,141,0],[194,141,0]],"#688d83");
+  cara([[199,93,0],[254,93,0],[254,136,0],[199,136,0]],"#275e64");
+  for (const y of [100,111,122]) linea([[205,y,0],[248,y,0]],"#91c8be",1.3);
+  cara([[12,109,1],[29,109,1],[29,124,1],[12,124,1]],"#193537",naranja);
+  for (const x of [16,20,24]) linea([[x,111,1],[x,122,1]],naranja);
+  linea([[59,104,4],[59,104,38],[92,104,38],[92,104,4]],naranja,1.6);
   // Las líneas terminan bajo los enlaces HTML del plano, accesibles con teclado.
   function llamada(ancla,codo,extremo) {
     const p=proyectar(ancla);
@@ -184,9 +200,14 @@ function dibujarEdificio() {
     ctx.beginPath();ctx.arc(...p,7.3,0,Math.PI*2);ctx.strokeStyle="#ffad7599";ctx.lineWidth=.85;ctx.stroke();
   }
   llamada([1,104,144],[114,132],[16,132]);
+  llamada([10,104,122],[117,215],[16,215]);
   llamada([20,104,98],[118,300],[16,300]);
+  llamada([20,116,1],[116,384],[16,384]);
+  llamada([174,20,146],[506,83],[624,83]);
   llamada([175,45,128],[509,153],[624,153]);
+  llamada([90,104,28],[442,239],[624,239]);
   llamada([165,104,40],[445,356],[624,356]);
+  llamada([228,111,0],[521,419],[624,419]);
   // Ejes de referencia de la vista.
   trazo([[53,399],[53,376]],"#9ab2a4");trazo([[53,399],[73,408]],"#9ab2a4");trazo([[53,399],[39,408]],"#9ab2a4");
   ctx.font="9px Consolas, monospace";ctx.textAlign="center";ctx.fillStyle="#b0c5b5";
