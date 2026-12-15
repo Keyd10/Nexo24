@@ -39,6 +39,7 @@ const fotosPorPagina = {
   puertas: [],
   pladur: [],
   piscinas: [],
+  jardineria: [],
   "aviso-legal": [],
   privacidad: [],
   cookies: []

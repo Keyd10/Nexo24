@@ -11,7 +11,8 @@ export const oficios = {
   "carpinteria": "Carpintería",
   "puertas": "Instalación de puertas",
   "pladur": "Pladur",
-  "piscinas": "Piscinas"
+  "piscinas": "Piscinas",
+  "jardineria": "Jardinería"
 };
 export const escapar = valor => String(valor ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
