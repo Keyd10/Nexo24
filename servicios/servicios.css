@@ -82,6 +82,7 @@
   text-transform: uppercase;
 }
 .plano-oficios a:hover, .plano-oficios a:focus-visible { background: var(--copper); color: var(--ink); }
+.plano-jardin { left: 2.5%; top: 11.73%; }
 .plano-agua { left: 2.5%; top: 29.20%; }
 .plano-muro { left: 2.5%; top: 66.37%; }
 .plano-luz { right: 2.5%; top: 33.85%; }
@@ -92,11 +93,16 @@
 .plano-puertas { right: 2.5%; top: 52.88%; }
 .plano-piscinas { right: 2.5%; top: 92.70%; }
 .ficha-grid h1 { overflow-wrap: break-word; }
-@media (min-width: 761px) {
-  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (min-width: 521px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .service-unit { display: flex; flex-direction: column; }
   .service-page { margin-top: auto; }
   .service summary { min-height: 158px; }
+}
+@media (min-width: 1200px) {
+  .service-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .service summary { padding: 18px; }
+  .service strong { font-size: 20px; }
 }
 @media (max-width: 520px) {
   .service-grid { grid-template-columns: 1fr; }

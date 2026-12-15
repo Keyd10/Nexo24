@@ -1,6 +1,6 @@
 # H&D GLOBAL SERVICES S.L.
 
-Web de asistencia urgente para fontanería, electricidad, albañilería, cerrajería, pocería, carpintería, instalación de puertas, pladur y piscinas. La web publicada en GitHub Pages permite contactar por teléfono o correo y consultar cobertura en Madrid.
+Web de asistencia urgente para fontanería, electricidad, albañilería, cerrajería, pocería, carpintería, instalación de puertas, pladur, piscinas y jardinería. La web publicada en GitHub Pages permite contactar por teléfono o correo y consultar cobertura en Madrid.
 
 ## Abrir el proyecto
 

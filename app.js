@@ -14,7 +14,8 @@ if (buscador) {
     wood: "carpintero carpinteros ventana rota marco hinchado puerta descolgada cierra",
     door: "instalar montaje puerta blindada acorazada anti okupas antiokupa seguridad cambio",
     panel: "pladur yeso escayola gotera techo roto humedad tabique agujero",
-    pool: "piscina pierde agua fuga depuradora funciona rota averiada bomba filtro filtración"
+    pool: "piscina pierde agua fuga depuradora funciona rota averiada bomba filtro filtración",
+    garden: "jardín jardines jardinero jardineros riego automático roto aspersor goteo césped poda podar setos arbustos rama caída ramas caídas árbol mantenimiento"
   };
   const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const tarjetas = Array.from(document.querySelectorAll("#oficios .service-unit"), elemento => ({
@@ -67,6 +68,7 @@ for (const enlace of enlacesCasos) {
 
 // Pictogramas vectoriales locales. Las coordenadas usan una cuadrícula de 24 unidades.
 const pictogramas = {
+  garden: "M12 21V13Q12 4 22 3Q22 13 12 13M12 17Q2 17 2 7Q12 7 12 17M6 21H18",
   panel: "M3 3H21V21H3ZM12 3V21M9 7H9.2M15 7H15.2M9 17H9.2M15 17H15.2",
   pool: "M6 15V5a3 3 0 0 1 6 0M15 15V5a3 3 0 0 1 6 0M6 8H15M6 12H15M2 17Q5 15 8 17T14 17T22 17M2 21Q5 19 8 21T14 21T22 21",
   pipe: "M3 4H11V7H3ZM5 7V11Q5 16 10 16H15V20H21V16H23V12H12Q9 12 9 10V7M14 12V16M15 20H22",
@@ -135,6 +137,21 @@ function dibujarEdificio() {
   for(let x=-10;x<190;x+=12) linea([[x,103,0],[x,128,0]],"#7d9888",.65);
   for(let y=-10;y<128;y+=12) linea([[173,y,.2],[192,y,.2]],"#7d9888",.65);
 
+  // Árbol del jardín, detrás de la fachada izquierda.
+  const copa = [-55,27,150];
+  const [cx,cy] = proyectar(copa);
+  linea([[-55,27,0],copa],borde,2);
+  for (const [dx,dy,radio] of [[-13,11,15],[12,10,16],[0,-7,19]]) {
+    ctx.beginPath();
+    ctx.ellipse(cx+dx,cy+dy,radio,radio*1.35,0,0,Math.PI*2);
+    ctx.fillStyle = "#426f5c";
+    ctx.fill();
+    ctx.strokeStyle = borde;
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+  }
+  trazo([[cx-16,cy+9],[cx,cy+29],[cx+14,cy+13]],borde);
+  trazo([[cx,cy+30],[cx,cy-16]],borde);
   bloque(0,0,0,174,103,167,muro);
   function ventana(eje,inicio,base,ancho,alto) {
     const punto=(u,z,offset=0)=>eje==="frente"?[u,103+offset,z]:[174+offset,u,z];
@@ -199,6 +216,7 @@ function dibujarEdificio() {
     ctx.beginPath();ctx.arc(...p,3.8,0,Math.PI*2);ctx.fillStyle="#ffab70";ctx.fill();
     ctx.beginPath();ctx.arc(...p,7.3,0,Math.PI*2);ctx.strokeStyle="#ffad7599";ctx.lineWidth=.85;ctx.stroke();
   }
+  llamada(copa,[127,53],[16,53]);
   llamada([1,104,144],[114,132],[16,132]);
   llamada([10,104,122],[117,215],[16,215]);
   llamada([20,104,98],[118,300],[16,300]);
