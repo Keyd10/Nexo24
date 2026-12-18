@@ -15,7 +15,8 @@ if (buscador) {
     door: "instalar montaje puerta blindada acorazada anti okupas antiokupa seguridad cambio",
     panel: "pladur yeso escayola gotera techo roto humedad tabique agujero",
     pool: "piscina pierde agua fuga depuradora funciona rota averiada bomba filtro filtración",
-    garden: "jardín jardines jardinero jardineros riego automático roto aspersor goteo césped poda podar setos arbustos rama caída ramas caídas árbol mantenimiento"
+    garden: "jardín jardines jardinero jardineros riego automático roto aspersor goteo césped poda podar setos arbustos rama caída ramas caídas árbol mantenimiento viento temporal tormenta valla",
+    clean: "limpiar casas viviendas okupas ocupas okupación desalojadas desalojo vaciado basura suciedad enseres residuos síndrome diógenes pozos inundados inundación garajes trasteros barro lodo"
   };
   const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const tarjetas = Array.from(document.querySelectorAll("#oficios .service-unit"), elemento => ({
@@ -68,6 +69,7 @@ for (const enlace of enlacesCasos) {
 
 // Pictogramas vectoriales locales. Las coordenadas usan una cuadrícula de 24 unidades.
 const pictogramas = {
+  clean: "M9 4Q9 12 2 13Q9 14 9 22Q10 14 17 13Q10 12 9 4ZM18 2V8M15 5H21M19 16V22M16 19H22",
   garden: "M12 21V13Q12 4 22 3Q22 13 12 13M12 17Q2 17 2 7Q12 7 12 17M6 21H18",
   panel: "M3 3H21V21H3ZM12 3V21M9 7H9.2M15 7H15.2M9 17H9.2M15 17H15.2",
   pool: "M6 15V5a3 3 0 0 1 6 0M15 15V5a3 3 0 0 1 6 0M6 8H15M6 12H15M2 17Q5 15 8 17T14 17T22 17M2 21Q5 19 8 21T14 21T22 21",
@@ -217,9 +219,10 @@ function dibujarEdificio() {
     ctx.beginPath();ctx.arc(...p,7.3,0,Math.PI*2);ctx.strokeStyle="#ffad7599";ctx.lineWidth=.85;ctx.stroke();
   }
   llamada(copa,[127,53],[16,53]);
-  llamada([1,104,144],[114,132],[16,132]);
-  llamada([10,104,122],[117,215],[16,215]);
-  llamada([20,104,98],[118,300],[16,300]);
+  llamada([1,104,144],[114,119],[16,119]);
+  llamada([10,104,122],[117,185],[16,185]);
+  llamada([20,104,98],[118,251],[16,251]);
+  llamada([24,104,22],[118,317],[16,317]);
   llamada([20,116,1],[116,384],[16,384]);
   llamada([174,20,146],[506,83],[624,83]);
   llamada([175,45,128],[509,153],[624,153]);
