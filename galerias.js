@@ -4,14 +4,26 @@ const fotosAlbanileria = [
   { archivo: "albanileria2.jpeg", descripcion: "Pilar central y paredes de la estancia durante la intervención." },
   { archivo: "albanileria3.jpeg", descripcion: "Vista general del interior acabado, con suelo claro y paredes oscuras." },
   { archivo: "albanileria4.jpeg", descripcion: "Detalle del pavimento y de la iluminación de pared en la entrada." },
-  { archivo: "albanileria5.jpeg", descripcion: "Paso entre pilares hacia la zona de acceso." }
+  { archivo: "albanileria5.jpeg", descripcion: "Paso entre pilares hacia la zona de acceso." },
+  { archivo: "albanileria6.jpeg", descripcion: "Estancia con el revestimiento de las paredes retirado y el suelo despejado." },
+  { archivo: "albanileria7.jpeg", descripcion: "Habitación con el suelo en obras y una ventana al fondo." },
+  { archivo: "albanileria8.jpeg", descripcion: "Vista desde el hueco de la puerta hacia el salón en obras y la terraza." },
+  { archivo: "albanileria9.jpeg", descripcion: "Detalle del ladrillo visto y las tomas de agua tras retirar el revestimiento." }
 ];
 const fotosFontaneria = [
   { archivo: "fontaneria1.jpeg", descripcion: "Termo eléctrico de agua caliente instalado en la pared." },
-  { archivo: "fontaneria2.jpeg", descripcion: "Detalle de los latiguillos y las conexiones de agua bajo el termo." }
+  { archivo: "fontaneria2.jpeg", descripcion: "Detalle de los latiguillos y las conexiones de agua bajo el termo." },
+  { archivo: "fontaneria3.jpeg", descripcion: "Conexiones flexibles en el extremo de un termo horizontal." },
+  { archivo: "fontaneria4.jpeg", descripcion: "Vista del termo horizontal a través de la abertura del falso techo." },
+  { archivo: "fontaneria5.jpeg", descripcion: "Tuberías de agua con codos y uniones junto al techo." },
+  { archivo: "fontaneria6.jpeg", descripcion: "Termo de agua apoyado sobre su base de embalaje." },
+  { archivo: "fontaneria7.jpeg", descripcion: "Termo en posición horizontal con sus tomas de agua a la vista." },
+  { archivo: "fontaneria8.jpeg", descripcion: "Termo instalado en el hueco junto a un conducto metálico." },
+  { archivo: "fontaneria9.jpeg", descripcion: "Detalle de las conexiones de agua en el espacio bajo el depósito." }
 ];
 const fotosCerrajeria = [
   { archivo: "cerrajeria7.jpeg", descripcion: "Canto de una puerta de entrada con cerradura de varios puntos." },
+  { archivo: "cerrajeria8.jpeg", descripcion: "Detalle del marco metálico y los alojamientos del cierre en la entrada." },
   { archivo: "cerrajeria4.jpeg", descripcion: "Detalle de la placa del tirador desprendida de una puerta de madera." },
   { archivo: "cerrajeria5.jpeg", descripcion: "Puerta metálica con daños en la zona de la cerradura." },
   { archivo: "cerrajeria6.jpeg", descripcion: "Vista de cerca de la chapa deformada junto al bombín." },
@@ -24,9 +36,14 @@ const fotosElectricidad = [
   { archivo: "electricidad1.jpeg", descripcion: "Motor eléctrico con la carcasa abierta y la placa de control a la vista." },
   { archivo: "electricidad-placa.jpeg", descripcion: "Detalle de la placa de control con su pantalla y sus conexiones eléctricas." }
 ];
+const fotosJardineria = [
+  { archivo: "jardineria1.jpeg", descripcion: "Césped junto al camino de un jardín durante la siega." },
+  { archivo: "jardineria2.jpeg", descripcion: "Ramas cortadas en la zona de paso de un jardín junto al porche." },
+  { archivo: "jardineria3.jpeg", descripcion: "Ramas y hojas recogidas junto a una terraza de baldosas." }
+];
 const fotosPorPagina = {
-  index: [fotosAlbanileria[2], ...fotosFontaneria, ...fotosElectricidad, ...fotosCerrajeria,
-    ...fotosAlbanileria.filter((_, indice) => indice !== 2)],
+  index: [...new Set([fotosAlbanileria[2], fotosJardineria[0], fotosFontaneria[4], fotosCerrajeria[1], fotosElectricidad[0],
+    ...fotosAlbanileria, ...fotosJardineria, ...fotosFontaneria, ...fotosCerrajeria, ...fotosElectricidad])],
   "como-trabajamos": [],
   "casos-de-intervencion": [],
   cobertura: [],
@@ -39,7 +56,8 @@ const fotosPorPagina = {
   puertas: [],
   pladur: [],
   piscinas: [],
-  jardineria: [],
+  jardineria: fotosJardineria,
+  limpieza: [],
   "aviso-legal": [],
   privacidad: [],
   cookies: []
