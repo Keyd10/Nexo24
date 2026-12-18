@@ -39,7 +39,13 @@ const fotosElectricidad = [
 const fotosJardineria = [
   { archivo: "jardineria1.jpeg", descripcion: "Césped junto al camino de un jardín durante la siega." },
   { archivo: "jardineria2.jpeg", descripcion: "Ramas cortadas en la zona de paso de un jardín junto al porche." },
-  { archivo: "jardineria3.jpeg", descripcion: "Ramas y hojas recogidas junto a una terraza de baldosas." }
+  { archivo: "jardineria3.jpeg", descripcion: "Ramas y hojas recogidas junto a una terraza de baldosas." },
+  { archivo: "jardineria4.jpeg", descripcion: "Vista general del jardín y de la estructura de la pérgola sobre la zona de descanso." },
+  { archivo: "jardineria5.jpeg", descripcion: "Técnico soldando el soporte de un poste junto a la tarima del jardín." },
+  { archivo: "jardineria6.jpeg", descripcion: "Vista superior del anclaje metálico sobre la base de hormigón." },
+  { archivo: "jardineria7.jpeg", descripcion: "Ajuste del soporte metálico al pie de uno de los postes de la pérgola." },
+  { archivo: "jardineria8.jpeg", descripcion: "Trabajo en el hueco de la tarima junto al muro de piedra del jardín." },
+  { archivo: "jardineria9.jpeg", descripcion: "Detalle del poste con el refuerzo metálico instalado junto a la tarima." }
 ];
 const fotosPorPagina = {
   index: [...new Set([fotosAlbanileria[2], fotosJardineria[0], fotosFontaneria[4], fotosCerrajeria[1], fotosElectricidad[0],
