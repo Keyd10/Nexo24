@@ -26,7 +26,12 @@ function post(url,f,origin=empresa.dominio){
 test("piloto con teléfono de la empresa y sin entrega de avisos",async t=>{
   const url=await escuchar(t,crearServidor({empresa:piloto}));
   const html=await (await fetch(url)).text();
-  assert.doesNotMatch(html,/<form id="request-form"/);assert.match(html,/mailto:hyd.globalservice@gmail.com/);assert.match(html,/href="tel:\+34615937615"/);
+  assert.doesNotMatch(html,/<form id="request-form"/);assert.match(html,/mailto:hyd.globalservice@gmail.com/);
+  assert.match(html,/href="tel:\+34603326111"/);
+  assert.match(html,/href="tel:\+34603331984"/);
+  assert.match(html,/id="sobre-nosotros"/);
+  assert.match(html,/https:\/\/www.instagram.com\/reel\/DhFutAEAgsY\//);
+  assert.doesNotMatch(html,/<iframe\b/);
   assert.doesNotMatch(html,/Número de ejemplo/);assert.doesNotMatch(html,/https:\/\/wa.me/);
   assert.equal((await post(url,aviso())).status,503);
   assert.equal((await fetch(url+"/empresa.ejemplo.json")).status,404);
@@ -89,16 +94,21 @@ test("todas las páginas ofrecen la misma central y actualizan el contacto al ac
       const inicio=demo.indexOf("<!--llamada:"+lugar+"-->");
       assert.notEqual(inicio,-1,ruta);
       const bloque=demo.slice(inicio,demo.indexOf("<!--/llamada-->",inicio));
-      assert.match(bloque,/href="tel:\+34615937615"/);
+      assert.match(bloque,/href="tel:\+34603326111"/);
+      assert.match(bloque,/href="tel:\+34603331984"/);
       assert.doesNotMatch(bloque,/Número de ejemplo/);
     }
-    assert.doesNotMatch(demo, /piloto|demostración|datos ficticios|probar aviso/i);
+    assert.match(demo, /href="[^"]*#sobre-nosotros">Sobre nosotros<\/a>/);
+    assert.doesNotMatch(demo, /piloto|demostración|datos ficticios|probar aviso|615 937 615|34615937615/i);
     assert.match(demo, /class="logo-hd"/);
     assert.ok(demo.includes('data-galeria="'+pagina.split("/").pop()+'"'),ruta);
     assert.match(demo, /mailto:hyd.globalservice@gmail.com/);
     const real=renderizar(plantilla,ruta,empresa);
     assert.match(real,/href="tel:\+34999999999"/);
-    assert.doesNotMatch(real,/615 937 615|34615937615|Número de ejemplo/);
+    assert.doesNotMatch(real,/603 326 111|34603326111|603 331 984|34603331984|Número de ejemplo/);
+    const doble=renderizar(plantilla,ruta,{...empresa,telefono2:"+34988888888"});
+    assert.match(doble,/href="tel:\+34999999999"/);
+    assert.match(doble,/href="tel:\+34988888888"/);
     const sinVoz=renderizar(plantilla,ruta,{...empresa,telefono:""});
     assert.doesNotMatch(sinVoz,/href="tel:/);
     assert.match(sinVoz,/https:\/\/wa.me/);

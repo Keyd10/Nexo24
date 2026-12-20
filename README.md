@@ -4,7 +4,9 @@ Web de asistencia urgente para fontanería, electricidad, albañilería, cerraje
 
 ## Abrir el proyecto
 
-La llamada directa y el botón flotante abren el marcador con **615 937 615**, contacto de H&D GLOBAL SERVICES S.L. Todos los oficios comparten ese teléfono.
+Las dos líneas de H&D GLOBAL SERVICES S.L. son **603 326 111** y **603 331 984**. Todas las páginas incluyen enlaces de llamada. Al activar el servidor se configuran mediante los campos `telefono` y `telefono2` del archivo de empresa.
+
+La sección «Sobre nosotros» de la portada carga el vídeo de Instagram únicamente al pulsar su portada. El enlace externo permite abrirlo directamente si la inserción está restringida.
 
 El HTML, los estilos y el dibujo funcionan abriendo `index.html` o usando GitHub Pages. Para ejecutar la versión con servidor, utiliza Node.js 22 o superior en la raíz del proyecto. No se necesitan paquetes externos.
 
@@ -31,7 +33,7 @@ El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de co
 
 ## Medición y privacidad
 
-Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en la salida estándar con solo día y tipo del evento: `telefono`, `whatsapp` y `aviso_recibido`. El último se registra al confirmar el webhook. Los clics miden intención de contacto; una conversación o llamada atendida se comprueba en el canal correspondiente. La web no instala cookies, herramientas publicitarias ni etiquetas de terceros. La ubicación es opcional, solo se solicita mediante un botón en el formulario operativo y puede retirarse antes del envío. Revisa también los registros y las políticas propios del proveedor de alojamiento, WhatsApp y el receptor.
+Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en la salida estándar con solo día y tipo del evento: `telefono`, `whatsapp` y `aviso_recibido`. El último se registra al confirmar el webhook. Los clics miden intención de contacto; una conversación o llamada atendida se comprueba en el canal correspondiente. La web no instala cookies propias. Instagram solo se carga si el visitante abre el vídeo. La ubicación es opcional, solo se solicita mediante un botón en el formulario operativo y puede retirarse antes del envío. Revisa también los registros y las políticas propios del proveedor de alojamiento, WhatsApp y el receptor.
 
 ## Publicar fotos en una galería
 
