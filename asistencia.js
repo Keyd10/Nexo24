@@ -3,6 +3,21 @@
 const configuracion = JSON.parse(document.getElementById("config-publica")?.textContent || "{}");
 const aviso = document.querySelector("#request-form");
 const pieFijo = document.querySelector(".pie-fijo");
+// Solo se establece conexión con Instagram cuando se solicita el vídeo.
+const portada = document.querySelector(".reel-portada");
+if (portada) {
+  portada.addEventListener("click", evento => {
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+    evento.preventDefault();
+    const video = document.createElement("iframe");
+    video.title = "HYD Global Services en Instagram";
+    video.src = new URL("embed/", portada.href).href;
+    video.allow = "fullscreen; picture-in-picture";
+    video.referrerPolicy = "no-referrer";
+    portada.replaceWith(video);
+    video.focus();
+  });
+}
 if (pieFijo && "ResizeObserver" in window) {
   const ajustarPie = () => document.documentElement.style.setProperty("--alto-pie", pieFijo.offsetHeight + "px");
   ajustarPie();

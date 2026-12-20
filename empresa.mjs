@@ -25,13 +25,13 @@ export function cargarEmpresa(env = process.env) {
   e.activa = env.NEXO_ACTIVA === "1";
   e.envio = e.activa && Boolean(env.NEXO_WEBHOOK);
   e.medicion = e.activa && e.analitica === true;
-  if (!e.activa) return {...e, zonas:[], telefono:"", whatsapp:""};
+  if (!e.activa) return {...e, zonas:[], telefono:"", telefono2:"", whatsapp:""};
   for (const campo of ["titular","nif","domicilio","correo","dominio","destinatarios","conservacion","transferencias"]) {
     if (typeof e[campo] !== "string" || !e[campo].trim()) throw Error("Falta configurar " + campo);
   }
   if (!/^\S+@\S+\.\S+$/.test(e.correo)) throw Error("Correo de contacto inválido");
-  for (const campo of ["telefono","whatsapp"]) if (e[campo] && !/^\+[1-9]\d{6,14}$/.test(e[campo])) throw Error("Número internacional inválido: " + campo);
-  if (!e.envio && !e.telefono && !e.whatsapp) throw Error("Falta un canal de atención");
+  for (const campo of ["telefono","telefono2","whatsapp"]) if (e[campo] && !/^\+[1-9]\d{6,14}$/.test(e[campo])) throw Error("Número internacional inválido: " + campo);
+  if (!e.envio && !e.telefono && !e.telefono2 && !e.whatsapp) throw Error("Falta un canal de atención");
   const url = new URL(e.dominio);
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash || url.pathname !== "/") throw Error("Se requiere el origen HTTPS del sitio");
   e.dominio = url.origin;
@@ -57,12 +57,14 @@ export function renderizar(plantilla, ruta, e, zona) {
     const href = canal === "telefono" ? "tel:" + num : "https://wa.me/" + num.slice(1) + "?text=Hola%2C%20necesito%20asistencia%20de%20H%26D%20GLOBAL%20SERVICES%20S.L.";
     return '<a data-canal="'+canal+'" href="'+h(href)+'">'+texto+'</a>';
   };
-  const numeroVisible = (e.telefono || "").replace(/^\+34(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");
-  const tel = e.telefono ? '<a class="llamar" data-canal="telefono" href="tel:'+h(e.telefono)+'">Llamar · '+h(numeroVisible)+'</a>' : "";
+  const telefonos = [...new Set([e.telefono,e.telefono2].filter(Boolean))];
+  const numeroVisible = num => h(num.replace(/^\+34(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3"));
+  const tel = telefonos.map(num => '<a class="llamar" data-canal="telefono" aria-label="Llamar al '+numeroVisible(num)+'" href="tel:'+h(num)+'">'+numeroVisible(num)+'</a>').join("");
+  const telefonosTexto = telefonos.map(num => contacto("telefono",num,numeroVisible(num))).join(" ");
   const pie = [h(e.titular), "NIF " + h(e.nif), h(e.domicilio)].map(texto => "<span>"+texto+"</span>").join("");
   const correo = '<a href="mailto:'+h(e.correo)+'">'+h(e.correo)+'</a>';
   reemplazar(/<!--contacto-pie-->[\s\S]*?<!--\/contacto-pie-->/,
-    '<address class="wrap contacto-empresa">'+pie+contacto("telefono",e.telefono,h(numeroVisible))+correo+'</address>');
+    '<address class="wrap contacto-empresa">'+pie+telefonosTexto+correo+'</address>');
   const wa = contacto("whatsapp",e.whatsapp,"Escribir por WhatsApp");
   const canales = tel + wa;
   const formulario = '<a class="header-action" href="/index.html#aviso">Solicitar asistencia</a>';
@@ -79,10 +81,10 @@ export function renderizar(plantilla, ruta, e, zona) {
   const datos = {
     "@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":e.dominio+"/#empresa",
     name:e.titular,legalName:e.titular,url:e.dominio,address:{"@type":"PostalAddress",streetAddress:e.domicilio,addressCountry:"ES"},
-    email:e.correo,areaServed:e.zonas.map(z=>({"@type":"AdministrativeArea",name:z.nombre})), ...(e.telefono ? {telephone:e.telefono} : {})
+    email:e.correo,areaServed:e.zonas.map(z=>({"@type":"AdministrativeArea",name:z.nombre})), ...(telefonos.length ? {telephone:telefonos.length===1 ? telefonos[0] : telefonos} : {})
   };
   reemplazar("<!--seo-local-->", '<link rel="canonical" href="'+h(url)+'"><script type="application/ld+json">'+jsonHTML(datos)+'</script><script type="application/json" id="config-publica">'+jsonHTML({envio:e.envio,medicion:e.medicion})+'</script>');
-  const titular='<p><strong>'+h(e.titular)+'</strong><br>NIF: '+h(e.nif)+'<br>'+h(e.domicilio)+'<br>'+h(e.correo)+'</p>';
+  const titular='<p><strong>'+h(e.titular)+'</strong><br>NIF: '+h(e.nif)+'<br>'+h(e.domicilio)+'<br>'+(telefonosTexto ? telefonosTexto+'<br>' : '')+correo+'</p>';
   reemplazar("<!--titular-->", titular+(e.registro?'<p>'+h(e.registro)+'</p>':''));
   const privacidad = '<h2>Responsable del tratamiento</h2>'+titular+'<h2>Finalidad y base jurídica</h2><p>Utilizamos los datos que nos facilitas para valorar y atender tu solicitud de asistencia y adoptar medidas precontractuales a petición tuya. El teléfono permite responderte y el municipio permite comprobar la cobertura.</p><h2>Destinatarios y transferencias</h2><p>'+h(e.destinatarios)+'</p><p>'+h(e.transferencias)+'</p><h2>Conservación y derechos</h2><p>'+h(e.conservacion)+'</p><p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda mediante '+h(e.correo)+'. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>';
   reemplazar("<!--privacidad-real-->",privacidad);
