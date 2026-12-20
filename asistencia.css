@@ -240,3 +240,49 @@ footer .contacto-empresa a:last-child { margin-left: 0; color: inherit; font-siz
   .miniaturas button { flex-basis: 60px; height: 46px; }
 }
 .galeria [hidden] { display: none; }
+
+/* La primera línea flota encima del pie, aunque la barra cambie de altura. */
+.pie-fijo .barra-contacto a.llamar:first-child {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(100% + 14px);
+  min-height: 56px;
+  padding: 10px 20px 10px 54px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: .01em;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 18px #102f3052;
+}
+.pie-fijo .barra-contacto a.llamar:first-child::before {
+  left: 10px;
+  width: 34px;
+  height: 34px;
+  font-size: 19px;
+  line-height: 34px;
+}
+.pie-fijo .barra-contacto a.llamar + a.llamar {
+  flex-direction: row;
+  align-items: center;
+}
+.pie-fijo .barra-contacto a.llamar + a.llamar::after {
+  content: "· Línea 2";
+  font-size: 13px;
+}
+footer { padding-bottom: calc(var(--alto-pie, 124px) + 78px); }
+html { scroll-padding-bottom: calc(var(--alto-pie, 124px) + 78px); }
+@media (max-width: 520px) {
+  .pie-fijo .barra-contacto a.llamar:first-child {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(100% + 10px);
+    min-height: 48px;
+    padding: 8px 14px 8px 46px;
+    font-size: 16px;
+  }
+  .pie-fijo .barra-contacto a.llamar:first-child::before {
+    left: 8px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+  }
+}
