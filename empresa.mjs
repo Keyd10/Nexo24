@@ -80,6 +80,7 @@ export function renderizar(plantilla, ruta, e, zona) {
   if (wa) reemplazar("<!--privacidad-whatsapp-->", "<h2>WhatsApp</h2><p>Si eliges escribir por WhatsApp, se abrirá el servicio externo y se aplicará su política de privacidad.</p>");
   reemplazar("<!--medicion-->",'<p>'+(e.medicion?'Se contabilizan clics en llamadas, correo y WhatsApp y avisos confirmados, sin cookies ni datos de contacto en los eventos.':'La medición de conversiones está desactivada.')+'</p>');
   html=html.replace(/<p data-estatico>.*?<\/p>/g,"");
+  if (!e.zonas.some(z => z.nombre === "Comunidad de Madrid")) reemplazar(/<!--directorio-->[\s\S]*?<!--\/directorio-->/, "");
   const localidades=e.zonas.map(z=>'<li><a href="/zonas/'+h(z.slug)+'.html">'+h(z.nombre)+'</a></li>').join("");
   reemplazar(/<p data-zonas>.*?<!--zonas-->/,'<p>Zonas de atención las 24 horas.</p><ul>'+localidades+'</ul>');
   reemplazar("<!--solvencia-->",[e.respuesta && '<h2>Tiempo orientativo</h2><p>'+h(e.respuesta)+'</p>',e.seguroRC && '<h2>Seguro de responsabilidad civil</h2><p>'+h(e.seguroRC)+'</p>'].filter(Boolean).join(""));

@@ -94,3 +94,29 @@ En GitHub Pages el proyecto está en una subcarpeta. Para registrar el mapa en S
 4. Para probar fotos antes de publicarlas, abre cualquier página con `?editar=1` al final (por ejemplo `servicios/fontaneria.html?editar=1#titulo-galeria`). El selector permite previsualizar varias fotos en tu navegador. No las sube ni las conserva al recargar.
 
 Las 37 fotos iniciales tienen una copia WebP para la vista principal y una miniatura para el selector. Los JPEG originales se conservan. Puedes añadir el campo opcional `miniatura: "foto-mini.webp"` junto a `archivo` para evitar descargar una imagen grande por cada botón. Si añades fotos a una sección vacía, actualiza también la primera figura del HTML y retira el atributo `hidden` de la sección para que la portada esté disponible sin JavaScript. Después regenera los metadatos.
+
+## Guía breve para el equipo de atención
+
+Al recibir una consulta, pregunta por el municipio y la incidencia. Pide la dirección exacta cuando haya que coordinar una visita. Explica que los 30 minutos son orientativos y confirma con el técnico el tiempo para ese aviso. No pidas documentos, claves de acceso ni imágenes de personas para valorar una avería.
+
+### Conservación mínima de datos
+
+La web estática no borra mensajes de Gmail o WhatsApp ni registros de los teléfonos. El equipo debe aplicar el criterio descrito en la política de privacidad en todos los canales. Antes de empezar, asignad a una persona la revisión de los avisos y acordad con la gestoría qué documentos deben conservarse y durante cuánto tiempo.
+
+1. Al resolver una consulta sin encargo, retira de uso sus mensajes, fotos, anotaciones y teléfonos. Si procede un bloqueo legal, separa los datos y restringe su acceso antes de suprimir las copias de uso diario.
+2. En un trabajo contratado, comparte con cada técnico solo los datos que necesita. Al cerrar el parte, revisa qué fotos y mensajes ya no son necesarios y retíralos de los canales de uso diario.
+3. Revisa las copias descargadas en los móviles, los dispositivos vinculados, las papeleras, las copias de seguridad y las copias de los técnicos. Archivar una conversación no la elimina. No prometas borrar las copias ajenas a la empresa.
+4. Si hay una factura, garantía o reclamación, separa la documentación que deba mantenerse, anota el motivo y su fecha de revisión. No guardes toda la conversación por defecto. Destruye los datos bloqueados cuando finalice el plazo aplicable.
+5. Canaliza las solicitudes de derechos a la persona responsable. Registra la fecha y tramita la solicitud sin difundir los datos por grupos. Revisa los proveedores, transferencias y accesos con la empresa antes de la entrega.
+
+Consulta la [guía de información de la AEPD](https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion) y el [artículo 32 de la LOPDGDD](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a32).
+
+### Cobertura y mantenimiento
+
+La lista de cobertura procede del [directorio de la Comunidad de Madrid](https://www.comunidad.madrid/administracion-local/municipios-comunidad-madrid). Se edita en `cobertura.html`, dentro de `#municipios`. El buscador lee esta lista localmente y solo usa nombres del directorio en el enlace de WhatsApp. No incluye una dirección ni toma la ubicación del dispositivo. Si cambia el alcance del servicio, actualiza la lista, la portada, las fichas y `empresa.ejemplo.json`. Ejecuta `npm run seo` y `npm test` después de modificarlos.
+
+### Preparar una entrega estática sin modificar el repositorio
+
+Ejecuta `npm run preparar` para crear una copia para la URL actual o `npm run preparar -- https://dominio-confirmado.example/` con el dominio definitivo, incluyendo la barra final. La consola indica una carpeta nueva dentro de `dist/`. Cada ejecución genera otra carpeta y conserva las anteriores. Solo se empaquetan las páginas, los recursos públicos y las fotos de las galerías. No se incluyen los archivos privados, el servidor ni las pruebas.
+
+Antes de publicarla en otro alojamiento, revisa los textos sobre proveedores y registros de conexión, la inscripción mercantil, HTTPS y la página de error. Configura el alojamiento para servir `404.html` con estado 404. Comprueba los dos teléfonos, el correo y la recepción de un WhatsApp acordado con el equipo. Publica el contenido de la carpeta generada y conserva la entrega anterior por si necesitas volver atrás. El comando de preparación no publica ni contrata servicios.

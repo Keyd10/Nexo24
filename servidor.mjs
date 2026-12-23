@@ -7,7 +7,7 @@ import {cargarEmpresa, oficios, renderizar} from "./empresa.mjs";
 const raiz = new URL("./",import.meta.url);
 const tipos = {svg:"image/svg+xml",xml:"application/xml; charset=utf-8",txt:"text/plain; charset=utf-8",html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",avif:"image/avif"};
 const publicos = new Set(["sitemap.xml","robots.txt","index.html","como-trabajamos.html","casos-de-intervencion.html","aviso-legal.html",
-  "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js","galerias.js","media/logo-hd.png","media/icono-hd.svg","buscador.js",
+  "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js","galerias.js","media/logo-hd.png","media/icono-hd.svg","buscador.js","municipios.js",
   ...Object.keys(oficios).map(s=>"servicios/"+s+".html")]);
 const maxFoto = 2*1024*1024;
 const minuto = 60000;
