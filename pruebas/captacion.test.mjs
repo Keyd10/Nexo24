@@ -24,7 +24,7 @@ async function escuchar(t,s){
 function post(url,f,origin=empresa.dominio){
   return fetch(url+"/api/avisos",{method:"POST",headers:{Origin:origin},body:f});
 }
-test("piloto con teléfono de la empresa y sin entrega de avisos",async t=>{
+test("GitHub Pages ofrece contacto directo sin recogida de avisos",async t=>{
   const url=await escuchar(t,crearServidor({empresa:piloto}));
   const html=await (await fetch(url)).text();
   assert.doesNotMatch(html,/<form id="request-form"/);assert.match(html,/mailto:hyd.globalservice@gmail.com/);
@@ -33,7 +33,7 @@ test("piloto con teléfono de la empresa y sin entrega de avisos",async t=>{
   assert.match(html,/id="sobre-nosotros"/);
   assert.match(html,/https:\/\/www.instagram.com\/reel\/DhFutAEAgsY\//);
   assert.doesNotMatch(html,/<iframe\b/);
-  assert.doesNotMatch(html,/Número de ejemplo/);assert.doesNotMatch(html,/https:\/\/wa.me/);
+  assert.doesNotMatch(html,/Número de ejemplo/);assert.match(html,/https:\/\/wa\.me\/34603326111\?text=/);
   assert.equal((await post(url,aviso())).status,503);
   assert.equal((await fetch(url+"/empresa.ejemplo.json")).status,404);
   assert.equal((await fetch(url+"/.git/config")).status,404);
@@ -117,6 +117,9 @@ test("el sitemap y las fichas para compartir coinciden con las páginas pública
       const datos=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
       assert.equal(datos.serviceType,oficios[pagina.split("/")[1]]);
       assert.equal(datos.url,url);
+      assert.equal(datos.areaServed[0].name,"Comunidad de Madrid");
+      assert.equal(datos.hoursAvailable.opens,"00:00");
+      assert.equal(datos.hoursAvailable.closes,"23:59");
     }
   }
   assert.equal(descripciones.size,paginas.length);
@@ -162,6 +165,15 @@ test("todas las páginas ofrecen la misma central y actualizan el contacto al ac
       assert.match(bloque,/href="tel:\+34603326111"/);
       assert.match(bloque,/href="tel:\+34603331984"/);
       assert.doesNotMatch(bloque,/Número de ejemplo/);
+      if (lugar === "movil") {
+        const chat = new URL(bloque.match(/href="(https:\/\/wa\.me\/[^"]+)"/)[1]);
+        assert.equal(chat.pathname,"/34603326111");
+        const oficio = oficios[pagina.split("/")[1]];
+        if (oficio) {
+          assert.ok(chat.searchParams.get("text").includes(oficio.toLowerCase()), ruta);
+          assert.match(demo,/class="actions".*wa\.me/);
+        }
+      }
     }
     assert.match(demo, /href="[^"]*#sobre-nosotros">Sobre nosotros<\/a>/);
     assert.doesNotMatch(demo, /piloto|demostración|datos ficticios|probar aviso|615 937 615|34615937615/i);
@@ -179,4 +191,29 @@ test("todas las páginas ofrecen la misma central y actualizan el contacto al ac
     if (pagina==="index") assert.match(sinVoz,/href="tel:112"/);
     assert.match(sinVoz,/https:\/\/wa.me/);
   }
+});
+
+test("WhatsApp, cobertura y seguro sin formulario público ni importes pendientes", async ()=>{
+  for (const nombre of [...paginas,"404"]) {
+    const html=await readFile(new URL("../"+nombre+".html",import.meta.url),"utf8");
+    const chats=[...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)];
+    assert.ok(chats.length,nombre);
+    for(const [,enlace] of chats) {
+      const url=new URL(enlace);
+      assert.equal(url.pathname,"/34603326111",nombre);
+      assert.ok(url.searchParams.get("text").startsWith("Hola, necesito asistencia"),nombre);
+    }
+    assert.doesNotMatch(html,/request-form|Preparar aviso|600[. ]?001/);
+    if(nombre==="index" || nombre==="cobertura") {
+      assert.match(html,/30 minutos/);
+      assert.match(html,/seguro de responsabilidad civil/i);
+      assert.match(html,/todos los municipios de la Comunidad de Madrid/i);
+    }
+    if(nombre.startsWith("servicios/")) assert.match(html,/24 h en toda la Comunidad de Madrid/);
+  }
+  const plantilla=await readFile(new URL("../index.html",import.meta.url),"utf8");
+  const sinChat=renderizar(plantilla,"/index.html",{...empresa,envio:false,whatsapp:""});
+  assert.doesNotMatch(sinChat,/wa\.me|request-form|WhatsApp/);
+  const conServidor=renderizar(plantilla,"/index.html",empresa);
+  assert.equal(conServidor.match(/id="request-form"/g).length,1);
 });
