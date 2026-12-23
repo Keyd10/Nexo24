@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122e30">
-  <meta name="description" content="Atendemos las 24 horas en toda la Comunidad de Madrid. Llegada estimada en 30 minutos según ubicación, tráfico y disponibilidad. Seguro de responsabilidad civil.">
+  <meta name="description" content="Busca tu municipio entre los 179 de la Comunidad de Madrid. Asistencia 24 h en 11 especialidades. Llegada estimada en 30 minutos según zona y disponibilidad.">
   <meta name="application-name" content="H&amp;D GLOBAL SERVICES S.L.">
   <meta property="og:site_name" content="H&amp;D GLOBAL SERVICES S.L.">
-  <title>Cobertura en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.</title>
+  <title>Urgencias 24 h en los 179 municipios de Madrid · H&amp;D GLOBAL SERVICES S.L.</title>
   <link rel="icon" type="image/svg+xml" href="media/icono-hd.svg">
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="servicios/servicios.css?v=hd-26">
-  <link rel="stylesheet" href="asistencia.css?v=hd-27">
-  <script defer src="asistencia.js?v=hd-27"></script>
+  <link rel="stylesheet" href="asistencia.css?v=hd-28">
+  <script defer src="asistencia.js?v=hd-28"></script>
+  <script defer src="municipios.js?v=hd-28"></script>
   <!--seo-web-->
   <link rel="canonical" href="https://keyd10.github.io/Nexo24/cobertura.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Cobertura en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.">
-  <meta property="og:description" content="Atendemos las 24 horas en toda la Comunidad de Madrid. Llegada estimada en 30 minutos según ubicación, tráfico y disponibilidad. Seguro de responsabilidad civil.">
+  <meta property="og:title" content="Urgencias 24 h en los 179 municipios de Madrid · H&amp;D GLOBAL SERVICES S.L.">
+  <meta property="og:description" content="Busca tu municipio entre los 179 de la Comunidad de Madrid. Asistencia 24 h en 11 especialidades. Llegada estimada en 30 minutos según zona y disponibilidad.">
   <meta property="og:url" content="https://keyd10.github.io/Nexo24/cobertura.html">
   <meta property="og:image" content="https://keyd10.github.io/Nexo24/media/compartir/cobertura.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cobertura en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.">
+  <meta property="og:image:alt" content="Urgencias 24 h en los 179 municipios de Madrid · H&amp;D GLOBAL SERVICES S.L.">
   <meta name="twitter:card" content="summary_large_image">
   <!--/seo-web-->
   <!--seo-local-->
@@ -40,17 +41,220 @@
         <a href="index.html#servicios">Servicios</a>
         <a href="casos-de-intervencion.html">Casos de intervención</a>
         <a href="como-trabajamos.html">Cómo trabajamos</a>
-      <a href="cobertura.html">Cobertura</a>
+      <a href="cobertura.html" aria-current="page">Cobertura</a>
         <a href="index.html#sobre-nosotros">Sobre nosotros</a></nav>
       <!--llamada:cabecera--><div class="canales cabecera-llamada"><a class="llamar" aria-label="Llamar al 603 326 111" href="tel:+34603326111">603 326 111</a><a class="llamar" aria-label="Llamar al 603 331 984" href="tel:+34603331984">603 331 984</a></div><!--/llamada-->
     </div>
   </header>
-  <main id="contenido" tabindex="-1"><article class="wrap documento"><a class="retorno" href="index.html">← Inicio</a><h1>Cobertura en la Comunidad de Madrid</h1><p data-zonas>Trabajamos en todos los municipios de la Comunidad de Madrid. Las 11 especialidades están disponibles las 24 horas, todos los días, para viviendas, comunidades y negocios.</p><!--zonas-->
+  <main id="contenido" tabindex="-1"><article class="wrap documento"><a class="retorno" href="index.html">← Inicio</a><h1>Urgencias 24 h en toda la Comunidad de Madrid</h1>
+    <p data-zonas>Trabajamos en todos los municipios de la Comunidad de Madrid. Las 11 especialidades están disponibles las 24 horas, todos los días, para viviendas, comunidades y negocios.</p><!--zonas-->
+    <!--directorio-->
+    <section class="zona-madrid" aria-label="Municipios con cobertura">
+      <div id="busca-municipio" hidden>
+        <h2 id="titulo-municipio"><label for="municipio">¿En qué municipio necesitas ayuda?</label></h2>
+        <div class="campo-municipio">
+          <input type="search" id="municipio" autocomplete="off" maxlength="60" placeholder="Ej. Alcalá de Henares" aria-describedby="ayuda-municipio" aria-controls="opciones-municipio">
+          <button type="button" id="borrar-municipio" hidden>Limpiar</button>
+        </div>
+        <p id="ayuda-municipio">Escribe el municipio, sin calle ni número. Si estás en un barrio de la capital, elige Madrid.</p>
+        <p id="estado-municipio" role="status" aria-atomic="true"></p>
+        <div id="opciones-municipio"></div>
+        <div id="contacto-municipio" hidden>
+          <p>Al abrir WhatsApp se incluirá solo el municipio en el saludo. <a href="privacidad.html">Privacidad</a></p>
+        </div>
+      </div>
+      <details class="lista-municipios">
+        <summary>Ver los 179 municipios</summary>
+        <ul id="municipios">
+          <li>Ajalvir</li>
+          <li>Alameda del Valle</li>
+          <li>Alcalá de Henares</li>
+          <li>Alcobendas</li>
+          <li>Alcorcón</li>
+          <li>Aldea del Fresno</li>
+          <li>Algete</li>
+          <li>Alpedrete</li>
+          <li>Ambite</li>
+          <li>Anchuelo</li>
+          <li>Aranjuez</li>
+          <li>Arganda del Rey</li>
+          <li>Arroyomolinos</li>
+          <li>Batres</li>
+          <li>Becerril de la Sierra</li>
+          <li>Belmonte de Tajo</li>
+          <li>Berzosa del Lozoya</li>
+          <li>Boadilla del Monte</li>
+          <li>Braojos</li>
+          <li>Brea de Tajo</li>
+          <li>Brunete</li>
+          <li>Buitrago del Lozoya</li>
+          <li>Bustarviejo</li>
+          <li>Cabanillas de la Sierra</li>
+          <li>Cadalso de los Vidrios</li>
+          <li>Camarma de Esteruelas</li>
+          <li>Campo Real</li>
+          <li>Canencia</li>
+          <li>Carabaña</li>
+          <li>Casarrubuelos</li>
+          <li>Cenicientos</li>
+          <li>Cercedilla</li>
+          <li>Cervera de Buitrago</li>
+          <li>Chapinería</li>
+          <li>Chinchón</li>
+          <li>Ciempozuelos</li>
+          <li>Cobeña</li>
+          <li>Collado Mediano</li>
+          <li>Collado Villalba</li>
+          <li>Colmenar de Oreja</li>
+          <li>Colmenar del Arroyo</li>
+          <li>Colmenar Viejo</li>
+          <li>Colmenarejo</li>
+          <li>Corpa</li>
+          <li>Coslada</li>
+          <li>Cubas de la Sagra</li>
+          <li>Daganzo de Arriba</li>
+          <li>El Álamo</li>
+          <li>El Atazar</li>
+          <li>El Berrueco</li>
+          <li>El Boalo</li>
+          <li>El Escorial</li>
+          <li>El Molar</li>
+          <li>El Vellón</li>
+          <li>Estremera</li>
+          <li>Fresnedillas de la Oliva</li>
+          <li>Fresno de Torote</li>
+          <li>Fuenlabrada</li>
+          <li>Fuente el Saz de Jarama</li>
+          <li>Fuentidueña de Tajo</li>
+          <li>Galapagar</li>
+          <li>Garganta de los Montes</li>
+          <li>Gargantilla del Lozoya y Pinilla de Buitrago</li>
+          <li>Gascones</li>
+          <li>Getafe</li>
+          <li>Griñón</li>
+          <li>Guadalix de la Sierra</li>
+          <li>Guadarrama</li>
+          <li>Horcajo de la Sierra-Aoslos</li>
+          <li>Horcajuelo de la Sierra</li>
+          <li>Hoyo de Manzanares</li>
+          <li>Humanes de Madrid</li>
+          <li>La Acebeda</li>
+          <li>La Cabrera</li>
+          <li>La Hiruela</li>
+          <li>La Serna del Monte</li>
+          <li>Las Rozas de Madrid</li>
+          <li>Leganés</li>
+          <li>Loeches</li>
+          <li>Los Molinos</li>
+          <li>Los Santos de la Humosa</li>
+          <li>Lozoya</li>
+          <li>Lozoyuela-Navas-Sieteiglesias</li>
+          <li>Madarcos</li>
+          <li>Madrid</li>
+          <li>Majadahonda</li>
+          <li>Manzanares el Real</li>
+          <li>Meco</li>
+          <li>Mejorada del Campo</li>
+          <li>Miraflores de la Sierra</li>
+          <li>Montejo de la Sierra</li>
+          <li>Moraleja de Enmedio</li>
+          <li>Moralzarzal</li>
+          <li>Morata de Tajuña</li>
+          <li>Móstoles</li>
+          <li>Navacerrada</li>
+          <li>Navalafuente</li>
+          <li>Navalagamella</li>
+          <li>Navalcarnero</li>
+          <li>Navarredonda y San Mamés</li>
+          <li>Navas del Rey</li>
+          <li>Nuevo Baztán</li>
+          <li>Olmeda de las Fuentes</li>
+          <li>Orusco de Tajuña</li>
+          <li>Paracuellos de Jarama</li>
+          <li>Parla</li>
+          <li>Patones</li>
+          <li>Pedrezuela</li>
+          <li>Pelayos de la Presa</li>
+          <li>Perales de Tajuña</li>
+          <li>Pezuela de las Torres</li>
+          <li>Pinilla del Valle</li>
+          <li>Pinto</li>
+          <li>Piñuécar-Gandullas</li>
+          <li>Pozuelo de Alarcón</li>
+          <li>Pozuelo del Rey</li>
+          <li>Prádena del Rincón</li>
+          <li>Puebla de la Sierra</li>
+          <li>Puentes Viejas</li>
+          <li>Quijorna</li>
+          <li>Rascafría</li>
+          <li>Redueña</li>
+          <li>Ribatejada</li>
+          <li>Rivas-Vaciamadrid</li>
+          <li>Robledillo de la Jara</li>
+          <li>Robledo de Chavela</li>
+          <li>Robregordo</li>
+          <li>Rozas de Puerto Real</li>
+          <li>San Agustín del Guadalix</li>
+          <li>San Fernando de Henares</li>
+          <li>San Lorenzo de El Escorial</li>
+          <li>San Martín de la Vega</li>
+          <li>San Martín de Valdeiglesias</li>
+          <li>San Sebastián de los Reyes</li>
+          <li>Santa María de la Alameda</li>
+          <li>Santorcaz</li>
+          <li>Serranillos del Valle</li>
+          <li>Sevilla la Nueva</li>
+          <li>Somosierra</li>
+          <li>Soto del Real</li>
+          <li>Talamanca de Jarama</li>
+          <li>Tielmes</li>
+          <li>Titulcia</li>
+          <li>Torrejón de Ardoz</li>
+          <li>Torrejón de la Calzada</li>
+          <li>Torrejón de Velasco</li>
+          <li>Torrelaguna</li>
+          <li>Torrelodones</li>
+          <li>Torremocha de Jarama</li>
+          <li>Torres de la Alameda</li>
+          <li>Tres Cantos</li>
+          <li>Valdaracete</li>
+          <li>Valdeavero</li>
+          <li>Valdelaguna</li>
+          <li>Valdemanco</li>
+          <li>Valdemaqueda</li>
+          <li>Valdemorillo</li>
+          <li>Valdemoro</li>
+          <li>Valdeolmos-Alalpardo</li>
+          <li>Valdepiélagos</li>
+          <li>Valdetorres de Jarama</li>
+          <li>Valdilecha</li>
+          <li>Valverde de Alcalá</li>
+          <li>Velilla de San Antonio</li>
+          <li>Venturada</li>
+          <li>Villa del Prado</li>
+          <li>Villaconejos</li>
+          <li>Villalbilla</li>
+          <li>Villamanrique de Tajo</li>
+          <li>Villamanta</li>
+          <li>Villamantilla</li>
+          <li>Villanueva de la Cañada</li>
+          <li>Villanueva de Perales</li>
+          <li>Villanueva del Pardillo</li>
+          <li>Villar del Olmo</li>
+          <li>Villarejo de Salvanés</li>
+          <li>Villaviciosa de Odón</li>
+          <li>Villavieja del Lozoya</li>
+          <li>Zarzalejo</li>
+        </ul>
+        <p>Fuente del listado de municipios · <a href="https://www.comunidad.madrid/administracion-local/municipios-comunidad-madrid" rel="noopener noreferrer">Comunidad de Madrid</a></p>
+      </details>
+    </section>
+    <!--/directorio-->
     <h2>¿Cuándo llegará el equipo?</h2>
     <p data-estatico>La llegada estimada es de 30 minutos. El tiempo puede variar según la ubicación, el tráfico y la disponibilidad del equipo.</p>
     <p>Dinos el municipio y qué ha ocurrido. Antes de acordar el desplazamiento te indicaremos la hora prevista de llegada y las condiciones del servicio.</p>
     <p data-estatico>Contamos con seguro de responsabilidad civil. Si necesitas acreditar la cobertura para un trabajo concreto, indícalo al solicitar la intervención.</p><!--solvencia-->
-    <p><a class="button primary" href="index.html#aviso">Consultar una incidencia ↗</a></p></article><section class="wrap galeria" data-galeria="cobertura" hidden aria-labelledby="titulo-galeria">
+    <p><a class="button primary" href="index.html#aviso">Ver teléfonos y WhatsApp →</a></p></article><section class="wrap galeria" data-galeria="cobertura" hidden aria-labelledby="titulo-galeria">
     <h2 id="titulo-galeria">Fotos por zona</h2>
     <figure><img hidden alt="" loading="lazy"><figcaption>Aún no hay fotos publicadas en esta galería.</figcaption></figure>
     <div class="controles-galeria" hidden><button type="button" data-anterior aria-label="Foto anterior">← Anterior</button><output aria-live="polite"></output><button type="button" data-siguiente aria-label="Foto siguiente">Siguiente →</button></div>

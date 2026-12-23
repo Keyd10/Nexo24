@@ -495,3 +495,36 @@ a[data-canal="whatsapp"]::before {
   .pie-fijo .barra-contacto { gap: 5px; }
   .hero .actions .quiet { font-size: 13px; }
 }
+
+/* Navegación con teclado y contacto */
+.skip:focus { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 14px; background: white; color: var(--ink); }
+.header nav [aria-current="page"], .pie-legal [aria-current="page"] { color: #ffbc91; text-decoration: underline; text-underline-offset: 5px; }
+.privacidad-contacto { color: #153f3d; text-decoration: underline; text-underline-offset: 3px; }
+.case-list a:not([aria-current]):not(:hover) span { color: #745236; }
+.case-list a:hover span { color: #ffbc91; }
+.documento { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .header .brand { flex: 1 1 0; min-width: 0; }
+  .header .brand .nombre-empresa { font-size: 12px; }
+  .header .brand .logo-hd { height: 29px; margin-right: 5px; }
+  .header .menu-boton { min-height: 44px; }
+}
+
+/* Cobertura en Madrid */
+.zona-madrid { margin: 24px 0 32px; border: 1px solid #c1d6cc; background: #e8f0ea; border-radius: 14px; padding: clamp(16px,3vw,30px); }
+.documento .zona-madrid h2 { font-size: clamp(22px,3vw,28px); margin: 0 0 16px; }
+.campo-municipio { display: flex; gap: 10px; }
+.campo-municipio button { flex: none; white-space: nowrap; }
+@media (max-width: 380px) { .zona-madrid .campo-municipio button { padding-inline: 8px; font-size: 14px; } }
+.campo-municipio input { width: 100%; min-width: 0; border: 1px solid #506e65; border-radius: 8px; padding: 12px; font-size: 16px; color: var(--ink); }
+.campo-municipio input::placeholder { color: #536660; }
+.zona-madrid button { min-height: 44px; padding: 9px 13px; border: 1px solid #52736a; border-radius: 8px; background: white; color: var(--ink); font-weight: 600; }
+.zona-madrid button:is(:hover,:focus-visible) { color: white; background: var(--ink); }
+#ayuda-municipio, #contacto-municipio p, .lista-municipios p { margin: 10px 0; font-size: 14px; line-height: 1.5; color: #3e554e; }
+#estado-municipio:not(:empty) { font-weight: 700; margin: 16px 0 10px; }
+#opciones-municipio { display: flex; gap: 8px; flex-wrap: wrap; }
+.documento #contacto-municipio a[data-canal] { text-decoration: none; }
+.lista-municipios { border-top: 1px solid #bbccc4; margin-top: 16px; padding-top: 8px; }
+.lista-municipios summary { font-weight: 650; padding: 12px 0; }
+#municipios { padding-left: 20px; columns: 190px 3; column-gap: 28px; }
+.documento #municipios li { break-inside: avoid; line-height: 1.4; margin-bottom: 8px; }

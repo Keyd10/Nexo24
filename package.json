@@ -8,6 +8,7 @@
   },
   "scripts": {
     "seo": "node seo.mjs",
+    "preparar": "node preparar.mjs",
     "start": "node servidor.mjs",
     "test": "node --test pruebas/*.test.mjs"
   }

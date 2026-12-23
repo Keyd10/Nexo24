@@ -41,6 +41,9 @@ if (botonMenu && menu) {
   menu.addEventListener("click", evento => {
     if (evento.target.closest("a")) desplegar(false);
   });
+  document.addEventListener("focusin", evento => {
+    if (compacto.matches && !menu.hidden && !menu.contains(evento.target) && evento.target !== botonMenu) desplegar(false);
+  });
   document.addEventListener("keydown", evento => {
     if (evento.key === "Escape" && compacto.matches && !menu.hidden) {
       desplegar(false);
