@@ -80,12 +80,24 @@ test("eventos permitidos, páginas de zona y datos estructurados solo al activar
   assert.doesNotMatch(renderizar(plantilla,"/",piloto),/application\/ld\+json/);
 });
 test("un piloto sin configuración real no puede habilitarse por error",()=>{
-  assert.throws(()=>cargarEmpresa({NEXO_ACTIVA:"1"}),/Falta configurar/);
+  assert.throws(()=>cargarEmpresa({HD_GLOBAL_ACTIVA:"1"}),/Falta configurar/);
+});
+
+const paginas=["index","aviso-legal","privacidad","cookies","cobertura","casos-de-intervencion","como-trabajamos",
+  ...Object.keys(oficios).map(s=>"servicios/"+s)];
+
+test("todas las páginas identifican a la empresa en título, metadatos y logotipos", async ()=>{
+  const marca = piloto.titular.replaceAll("&", "&amp;");
+  for (const pagina of paginas) {
+    const html = await readFile(new URL("../"+pagina+".html",import.meta.url), "utf8");
+    assert.ok(html.includes(" · "+marca+"</title>"), pagina);
+    assert.ok(html.includes('<meta name="application-name" content="'+marca+'">'), pagina);
+    assert.ok(html.includes('<meta property="og:site_name" content="'+marca+'">'), pagina);
+    assert.equal(html.split('<span class="nombre-empresa">'+marca+'</span>').length-1, 2, pagina);
+  }
 });
 
 test("todas las páginas ofrecen la misma central y actualizan el contacto al activar la empresa", async ()=>{
-  const paginas=["index","aviso-legal","privacidad","cookies","cobertura","casos-de-intervencion","como-trabajamos",
-    ...Object.keys(oficios).map(s=>"servicios/"+s)];
   for (const pagina of paginas) {
     const ruta="/"+pagina+".html";
     const plantilla=await readFile(new URL(".."+ruta,import.meta.url),"utf8");

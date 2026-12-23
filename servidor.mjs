@@ -58,7 +58,7 @@ export async function validarAviso(datos) {
   return aviso;
 }
 
-export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.NEXO_WEBHOOK,token=process.env.NEXO_WEBHOOK_TOKEN,
+export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.HD_GLOBAL_WEBHOOK,token=process.env.HD_GLOBAL_WEBHOOK_TOKEN,
   enviar=fetch,registrar=console.info}={}) {
   const solicitudes=new Map(),recibos=new Map(),pendientes=new Set();
   let ultimoBarrido=0;
