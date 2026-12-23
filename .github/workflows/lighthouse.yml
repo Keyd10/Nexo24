@@ -1,0 +1,51 @@
+name: Auditoría de la web
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Medir la portada, una ficha y los casos en móvil
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir informes
+          node servidor.mjs &
+          servidor=$!
+          trap 'kill "$servidor" || true' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8080/ -o /dev/null
+          for pagina in index.html servicios/fontaneria.html casos-de-intervencion.html; do
+            nombre=$(basename "$pagina" .html)
+            npx --yes lighthouse@13.9.1 "http://127.0.0.1:8080/$pagina" \
+              --chrome-flags="--headless --disable-gpu" --quiet \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=html --output=json --output-path="informes/$nombre"
+          done
+          node --input-type=module <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          import fs from "node:fs";
+          for (const file of fs.readdirSync("informes").filter(f => f.endsWith(".json"))) {
+            const informe = JSON.parse(fs.readFileSync("informes/"+file));
+            console.log("## " + informe.requestedUrl);
+            for (const dato of Object.values(informe.categories)) {
+              console.log("- " + dato.title + " · " + Math.round(100*dato.score) + "/100");
+            }
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informes-lighthouse
+          path: informes/
+          retention-days: 14

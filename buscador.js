@@ -9,11 +9,11 @@ const ejemplos = [
   "Agua por el techo", "Rama sobre una valla", "Robo en un local",
   "Piscina con fugas", "Desagüe atascado", "Puerta blindada",
   "Ventana de madera rota", "Falso techo dañado", "Riego averiado",
-  "Limpieza tras un desalojo", "Grieta en la pared"
+  "Limpieza tras un desalojo", "Grieta en la pared", "El fregadero no traga", "Váter atascado"
 ];
 
 const especialidades = {
-  pipe: "fontaneria fontanero tuberia grifo cisterna termo lavabo fontanera goteo radiador latiguillo ducha charco caneria",
+  pipe: "fontaneria fontanero tuberia grifo cisterna termo lavabo fontanera goteo radiador latiguillo ducha charco caneria fregadero vater inodoro retrete sumidero desatascador",
   wall: "albanileria albanil pared muro grieta ladrillo azulejo baldosa revestimiento reforma",
   bolt: "electricidad electricista luz apagon enchufe chispa cortocircuito diferencial plomos corriente cableado cuadro electrico electrica bombilla cable interruptor",
   key: "cerrajeria cerrajero llave bombin persiana cerradura cerrojo cierre",
@@ -26,25 +26,64 @@ const especialidades = {
   clean: "limpieza limpiar desalojo desalojada vaciado basura suciedad enseres sindrome diogenes trastero lodo barro"
 };
 
-function orientar(consulta) {
+// Distancia de una pulsación: omisión, tecla de más, sustitución o intercambio.
+function unaErrata(a,b) {
+  if (Math.abs(a.length-b.length)>1) return false;
+  if (a.length>b.length) return unaErrata(b,a);
+  let i=0;
+  while (i<a.length && a[i]===b[i]) i++;
+  if (a.length!==b.length) return a.slice(i)===b.slice(i+1);
+  return a.slice(i+1)===b.slice(i+1) ||
+    (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+}
+
+const vocabulario = new Set([
+  ...Object.values(especialidades).join(" ").split(" "),
+  "fregadero","inodoro","vater","atascado","atascada","garaje","inundado",
+  "puerta","cerrada","cerrado","inundada","techo","llaves","tuberias","gotera","contadores","perdido"
+]);
+function corregir(palabra) {
+  if (palabra.length<5 || vocabulario.has(palabra)) return palabra;
+  // No convertir un plural correcto en un término parecido.
+  if (vocabulario.has(palabra.replace(/s$/,"")) || vocabulario.has(palabra.replace(/es$/,""))) return palabra;
+  const candidatos = [...vocabulario].filter(t => t.length>=5 && unaErrata(t,palabra));
+  return candidatos.length===1 ? candidatos[0] : palabra;
+}
+
+// Este aviso tiene prioridad sobre cualquier coincidencia de oficios.
+function detectarPeligro(consulta) {
   const frase = normalizar(consulta);
-  if (!frase) return [];
-  const contiene = expresion => expresion.test(frase);
+  if (/\b(gas|gass|gaz|butano|propano|monoxido|gases)\b/.test(frase)) return "gas";
+  if (/\b(humo|humareda|fuego|llamas|incendio\w*|ardiendo|explosion\w*|electrocut\w*|atrapad[oa]s?|inconsciente\w*|herid[oa]s?)\b|olor a quemado|huele a quemado|se esta quemando|riesgo de derrumbe|se esta derrumbando|me estan robando|estan entrando a robar/.test(frase)) return "riesgo";
+  if (frase.split(" ").some(p => p.length>=5 && ["incendio","ardiendo","explosion","monoxido"].some(t => unaErrata(p,t)))) return "riesgo";
+  if (/\b(agua|inundacion|fuga|gotea|mojado|mojada)\b/.test(frase) &&
+      /\b(enchufes?|chispas?|cuadro electrico|cables?|electrificad[oa])\b/.test(frase)) return "riesgo";
+  return "";
+}
+
+function orientar(consulta) {
+  const texto = normalizar(consulta);
+  if (!texto || detectarPeligro(texto)) return [];
+  const frase = texto.split(" ").map(corregir).join(" ");
+  const contiene = expresion => expresion.test(texto) || expresion.test(frase);
   const piscina = contiene(/\bpiscin|\bdepuradora/);
   const resultados = new Set();
   const incluir = (...ids) => ids.forEach(id => resultados.add(id));
   if (contiene(/\brobo\b|robad|robar|forza\w* (?:el |la )?(?:entrada|puerta|cierre)/)) incluir("key","wall");
   if (contiene(/rama|arbol/) && contiene(/valla|verja|muro/)) incluir("garden","key","wall");
-  if (contiene(/inund|aneg|encharc/) && contiene(/garaje|pozo|sotano|parking/)) incluir("drain","clean");
+  const bajoAgua = contiene(/garaje|pozo|sotano|parking/) && contiene(/inund|aneg|encharc|agua|balsa/);
+  const atasco = contiene(/no (?:se )?(?:traga|vacia|va el agua|desagua|drena)|atasc|embozad|taponad|obstruid|rebosa/);
+  if (bajoAgua) incluir("drain","clean");
+  if (atasco && contiene(/fregadero|lavabo|vater|inodoro|retrete|ducha|pila de la cocina/)) incluir("pipe","drain");
   if (contiene(/agua|fuga|goter|humedad|filtracion/) && !piscina) {
     if (contiene(/techo|pared/)) incluir("pipe","wall");
-    else if (!contiene(/atasc|desag|rebosa|riego|arqueta|inund/)) incluir("pipe");
+    else if (!contiene(/atasc|desag|rebosa|riego|arqueta|inund|aneg/)) incluir("pipe");
     if (contiene(/cuarto cerrado|contadores cerrado|sin acceso|bajo llave/)) incluir("key");
   }
   if (contiene(/salta el automatico/)) incluir("bolt");
   if (contiene(/\brozas?\b|agujero en el muro/)) incluir("wall");
   if (contiene(/inund|aneg/) && !resultados.size) incluir("pipe","clean");
-  if (contiene(/atasc|rebosa|mal olor/) && !contiene(/puerta|cerradura|persiana/)) incluir("drain");
+  if ((atasco || contiene(/mal olor/)) && !contiene(/puerta|cerradura|persiana/)) incluir("drain");
   if (contiene(/puerta/)) {
     if (contiene(/instal|sustitu|cambi|blind|acoraz|anti ?oku|anti ?ocupa/)) incluir("door");
     else if (!contiene(/madera|bisagra/)) incluir("key");
@@ -68,12 +107,29 @@ function iniciarBuscador(buscador) {
   const estado = buscador.querySelector("[role=status]");
   const sugerencias = buscador.querySelector(".sugerencias");
   const limpiar = buscador.querySelector(".limpiar");
+  const aviso = buscador.querySelector("#aviso-peligro");
+  const indicacion = buscador.querySelector("#indicacion-peligro");
+  const oficios = document.getElementById("oficios");
   const tarjetas = Array.from(document.querySelectorAll("#oficios .service-unit"), elemento => ({
     elemento, nombre: elemento.querySelector("strong").textContent, id: elemento.querySelector("[data-icon]").dataset.icon
   }));
 
   function actualizar() {
     const texto = normalizar(entrada.value);
+    const peligro = detectarPeligro(texto);
+    limpiar.hidden = !entrada.value;
+    aviso.hidden = !peligro;
+    oficios.hidden = !!peligro;
+    document.body.classList.toggle("riesgo-detectado", !!peligro);
+    if (peligro) {
+      const mensaje = peligro === "gas"
+        ? "Si sospechas una fuga de gas, no uses el teléfono en el interior. Llama al 112 desde el exterior, en un lugar seguro."
+        : "Ante un incendio o riesgo para las personas, llama desde un lugar seguro y sigue las indicaciones de emergencias.";
+      if (indicacion.textContent !== mensaje) indicacion.textContent = mensaje;
+      estado.textContent = "";
+      sugerencias.hidden = true;
+      return;
+    }
     const ids = orientar(texto);
     const nombres = [];
     for (const {elemento, id, nombre} of tarjetas) {
@@ -82,8 +138,8 @@ function iniciarBuscador(buscador) {
     }
     estado.textContent = !texto ? "" : nombres.length ? "Servicios relacionados · " +
       new Intl.ListFormat("es").format(nombres) + "." : "Cuéntanos la avería por teléfono y te orientaremos.";
-    limpiar.hidden = !entrada.value;
-    const opciones = ejemplos.filter(ej => !texto || normalizar(ej).includes(texto)).slice(0,4);
+    const filtro = texto.split(" ").map(corregir).join(" ");
+    const opciones = ejemplos.filter(ej => !filtro || normalizar(ej).includes(filtro)).slice(0,4);
     sugerencias.replaceChildren();
     for (const ejemplo of opciones) {
       if (normalizar(ejemplo) === texto) continue;
@@ -101,6 +157,7 @@ function iniciarBuscador(buscador) {
     actualizar();
   }
   entrada.addEventListener("input", actualizar);
+  window.addEventListener("pageshow", actualizar);
   limpiar.addEventListener("click", () => buscar(""));
   actualizar();
   buscador.hidden = false;

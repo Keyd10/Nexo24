@@ -441,3 +441,29 @@ html:has(.visor[open]) { overflow: hidden; }
   .respuestas details[open] p, .visor[open] { animation: aparecer .18s ease-out; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+/* El aviso se mantiene separado de la atención comercial. */
+#ayuda-riesgo { font-size: 15px; color: #435853; margin: -10px 0 20px; line-height: 1.55; }
+.aviso-peligro {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px;
+  margin-top: 16px; padding: 18px; border-left: 5px solid #a12025;
+  border-radius: 6px; background: #fff5f1; color: #571718;
+}
+.aviso-peligro > div { flex: 1 1 340px; }
+.aviso-peligro strong { font-size: 20px; line-height: 1.25; }
+.buscador .aviso-peligro p { font-weight: 500; margin: 8px 0 0; }
+.llamar-emergencias {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; min-height: 50px; border-radius: 8px; padding: 12px 22px;
+  background: #941f26; color: white; text-decoration: underline; text-underline-offset: .17em;
+}
+.llamar-emergencias:hover { background: #71151b; }
+.riesgo-detectado .barra-contacto { display: none; }
+@media (max-width: 520px) {
+  .llamar-emergencias { width: 100%; }
+  .aviso-peligro { padding: 14px; }
+  .campo-busqueda input { font-size: 16px; }
+}
+.dudas-oficio { padding-block: clamp(32px,5vw,68px); }
+.dudas-oficio h2 { font-size: clamp(32px,3.8vw,52px); }
+.dudas-oficio .enlace-seccion { min-height: 44px; margin-top: 14px; }

@@ -24,8 +24,8 @@ export function metadatos(html, base, ruta, empresa) {
   const url = direccion(base, ruta);
   const titulo = html.match(/<title>(.*?)<\/title>/)[1];
   const descripcion = html.match(/<meta name="description" content="([^"]*)"/)[1];
-  const foto = html.match(/<figure><img [^>]*src="(?:\.\.\/)?(media\/fotos\/[^"]+)" alt="([^"]+)"/);
-  const imagen = new URL(foto?.[1] || "media/logo-hd.png",base).href;
+  const pagina = ruta.startsWith("/zonas/") ? "cobertura" : ruta.split("/").pop().replace(/\.html$/, "") || "index";
+  const imagen = new URL("media/compartir/"+pagina+".png",base).href;
   const etiquetas = [
     '<link rel="canonical" href="'+escapar(url)+'">',
     '<meta property="og:type" content="website">',
@@ -34,7 +34,11 @@ export function metadatos(html, base, ruta, empresa) {
     '<meta property="og:description" content="'+descripcion+'">',
     '<meta property="og:url" content="'+escapar(url)+'">',
     '<meta property="og:image" content="'+escapar(imagen)+'">',
-    '<meta property="og:image:alt" content="'+(foto?.[2] || escapar(empresa.titular))+'">'
+    '<meta property="og:image:type" content="image/png">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="'+titulo+'">',
+    '<meta name="twitter:card" content="summary_large_image">'
   ];
   const id = new URL("#empresa",base).href;
   const oficio = oficios[ruta.match(/servicios\/([a-z]+)\.html$/)?.[1]];
@@ -48,6 +52,17 @@ export function metadatos(html, base, ruta, empresa) {
   if (datos) {
     const json = JSON.stringify({"@context":"https://schema.org",...datos}).replaceAll("<","\\u003c");
     etiquetas.push('<script type="application/ld+json">'+json+'</script>');
+  }
+  if (oficio) {
+    const migas = {
+      "@context":"https://schema.org", "@type":"BreadcrumbList",
+      itemListElement:[
+        {"@type":"ListItem",position:1,name:"Inicio",item:new URL(base).href},
+        {"@type":"ListItem",position:2,name:"Servicios",item:new URL("#servicios",base).href},
+        {"@type":"ListItem",position:3,name:oficio,item:url}
+      ]
+    };
+    etiquetas.push('<script type="application/ld+json">'+JSON.stringify(migas).replaceAll("<","\\u003c")+'</script>');
   }
   const bloque = ["<!--seo-web-->",...etiquetas,"<!--/seo-web-->"].join("\n  ");
   return html.replace(/<!--seo-web-->[\s\S]*?<!--\/seo-web-->|(?=<!--seo-local-->)/, () => bloque + (html.includes("<!--seo-web-->") ? "" : "\n  "));

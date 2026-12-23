@@ -143,22 +143,40 @@
 .proceso-lista li { counter-increment: etapa; display: flex; gap: 22px; border-top: 1px solid var(--line); padding-block: 22px; }
 .proceso-lista li::before { content: counter(etapa, decimal-leading-zero); font: 600 18px var(--mono); color: #91502f; padding-top: 3px; }
 .proceso-lista p { margin-top: 7px; }
-.expedientes { display: grid; grid-template-columns: minmax(190px, .65fr) minmax(0, 1.7fr); gap: clamp(24px, 5vw, 78px); align-items: start; }
-.indice-casos { position: sticky; top: 20px; }
-.indice-casos a { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.indice-casos a:hover, .oficios-ordenados a:hover { color: #865029; }
-.expediente { padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: 7px; background: #fdfdf8; scroll-margin-top: 16px; }
+.expedientes { display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 1.7fr); gap: clamp(24px, 5vw, 78px); align-items: start; }
+.indice-casos { position: sticky; top: 24px; }
+.indice-casos a { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 16px 4px; border-bottom: 1px solid #bacdc1; line-height: 1.35; }
+.orden { font: 600 13px var(--mono); color: #7d4326; }
+.indice-casos a:is(:hover, :focus-visible, [aria-current]) { color: #813e19; background: #efefe6; }
+.indice-casos a[aria-current] { font-weight: 700; box-shadow: inset 0 -2px #994521; }
+.oficios-ordenados a:hover { color: #865029; }
+.expediente { padding: clamp(18px, 3vw, 38px); border: 1px solid var(--line); border-radius: 16px; background: white; scroll-margin-top: 12px; }
 .expediente:target { border-color: #9c603b; }
-.expediente + .expediente { margin-top: 20px; }
-.expediente h2 { font-size: clamp(28px, 2.7vw, 42px); }
-.incidente { margin-top: 12px; }
-.oficios-ordenados { margin: 20px 0; padding-left: 1.4em; }
-.oficios-ordenados li { padding-left: 3px; margin-bottom: 14px; }
-.oficios-ordenados li::marker { color: #8a512e; font-weight: 700; }
-.oficios-ordenados a { font-weight: 650; text-decoration: underline; text-underline-offset: .15em; }
-.oficios-ordenados p { margin-top: 3px; }
-.cierre-caso { border-top: 1px solid var(--line); padding-top: 14px; }
-.cierre-caso strong { display: block; color: var(--ink); }
+.expediente + .expediente { margin-top: 26px; }
+.titulo-caso { display: flex; align-items: center; gap: clamp(12px,2vw,24px); }
+.titulo-caso > span { display: grid; place-items: center; flex: none; width: clamp(46px,6vw,72px); aspect-ratio: 1; background: var(--dark); border-radius: 12px; color: #ffb389; font: 600 clamp(20px,2.4vw,32px) var(--mono); }
+.titulo-caso .eyebrow { margin-bottom: 6px; }
+.titulo-caso i { display: none; }
+.expediente h2 { font-size: clamp(25px, 2.6vw, 39px); letter-spacing: -.04em; }
+.incidente { margin-top: 20px; }
+.oficios-ordenados { margin: 24px 0; padding: 0; list-style: none; counter-reset: paso; }
+.oficios-ordenados li { position: relative; padding: 0 0 22px 48px; counter-increment: paso; }
+.oficios-ordenados li:last-child { padding-bottom: 0; }
+.oficios-ordenados li::before {
+  content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px;
+  text-align: center; font: 700 15px/32px var(--sans); background: #ffdec6; color: #542f1d; border-radius: 50%;
+}
+.oficios-ordenados li:not(:last-child)::after { content: ""; position: absolute; left: 15px; inset-block: 36px 4px; width: 2px; background: #d7ded6; }
+.oficios-ordenados a { display: inline-block; font-weight: 700; line-height: 32px; text-decoration: underline; text-underline-offset: .22em; }
+.oficios-ordenados p { margin-top: 4px; }
+.cierre-caso { border-radius: 10px; padding: 16px 20px; background: #e6f0ea; color: #294d48; }
+.cierre-caso strong { display: block; color: var(--ink); margin-bottom: 4px; }
+@media (max-width: 520px) {
+  .titulo-caso { align-items: flex-start; }
+  .titulo-caso .eyebrow { letter-spacing: .06em; }
+  .oficios-ordenados li { padding-left: 42px; }
+  .cierre-caso { padding: 14px; }
+}
 @media (max-width: 760px) {
   .guia-layout, .expedientes { grid-template-columns: 1fr; }
   .indice-casos { position: static; }

@@ -118,7 +118,8 @@ export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.HD_GL
       const zona=empresa.activa && empresa.zonas.find(z=>ruta==="/zonas/"+z.slug+".html");
       const nombre=zona?"cobertura.html":ruta==="/"?"index.html":ruta.slice(1);
       const fotoPublica = /^media\/fotos\/[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png|webp|avif)$/.test(nombre);
-      if(!publicos.has(nombre) && !fotoPublica) {
+      const portadaSocial = /^media\/compartir\/[a-z0-9-]+\.png$/.test(nombre);
+      if(!publicos.has(nombre) && !fotoPublica && !portadaSocial) {
         if (nombre === "404.html" || req.headers.accept?.includes("text/html")) {
           const plantilla = await readFile(new URL("404.html",raiz),"utf8");
           const pagina = plantilla.replace(/<base href="[^"]+">/, '<base href="/">');
