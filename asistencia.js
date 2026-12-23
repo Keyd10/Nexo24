@@ -5,6 +5,29 @@ const aviso = document.querySelector("#request-form");
 const pieFijo = document.querySelector(".pie-fijo");
 const botonMenu = document.querySelector(".menu-boton");
 const menu = document.getElementById("menu-principal");
+const indiceCasos = document.querySelector(".indice-casos");
+if (indiceCasos) {
+  const enlaces = [...indiceCasos.querySelectorAll("a[href^='#']")];
+  const casos = [...document.querySelectorAll(".expediente")];
+  const destacar = id => {
+    for (const enlace of enlaces) {
+      if (enlace.hash === "#" + id) enlace.setAttribute("aria-current", "location");
+      else enlace.removeAttribute("aria-current");
+    }
+  };
+  let seleccionado;
+  const actualizarIndice = () => {
+    const referencia = window.innerHeight * .3;
+    const actual = casos.find(caso => caso.getBoundingClientRect().bottom > referencia) || casos.at(-1);
+    if (actual && seleccionado !== actual.id) {
+      seleccionado = actual.id;
+      destacar(seleccionado);
+    }
+  };
+  window.addEventListener("scroll", actualizarIndice, {passive:true});
+  window.addEventListener("resize", actualizarIndice);
+  actualizarIndice();
+}
 if (botonMenu && menu) {
   const compacto = matchMedia("(max-width: 760px)");
   function desplegar(abierto) {
@@ -70,6 +93,7 @@ function registrarConversion(canal) {
 }
 
 for (const enlace of document.querySelectorAll('[data-canal], a[href^="mailto:"], a[href^="tel:"]')) {
+  if (enlace.getAttribute("href") === "tel:112") continue;
   enlace.addEventListener("click", () => {
     if (enlace.dataset.canal === "whatsapp" && aviso) {
       const datos = new FormData(aviso);

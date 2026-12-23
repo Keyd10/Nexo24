@@ -10,11 +10,11 @@
   <title>Urgencias 24 horas en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.</title>
   <link rel="icon" type="image/svg+xml" href="media/icono-hd.svg">
   <link rel="stylesheet" href="estilos.css">
-  <link rel="stylesheet" href="servicios/servicios.css?v=oficios-11">
-  <script defer src="buscador.js?v=hd-25"></script>
-  <script defer src="app.js?v=hd-25"></script>
-  <link rel="stylesheet" href="asistencia.css?v=hd-25">
-  <script defer src="asistencia.js?v=hd-25"></script>
+  <link rel="stylesheet" href="servicios/servicios.css?v=hd-26">
+  <script defer src="buscador.js?v=hd-26"></script>
+  <script defer src="app.js?v=hd-26"></script>
+  <link rel="stylesheet" href="asistencia.css?v=hd-26">
+  <script defer src="asistencia.js?v=hd-26"></script>
   <!--seo-web-->
   <link rel="canonical" href="https://keyd10.github.io/Nexo24/">
   <meta property="og:type" content="website">
@@ -22,12 +22,16 @@
   <meta property="og:title" content="Urgencias 24 horas en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.">
   <meta property="og:description" content="Urgencias 24 h en Madrid para viviendas, comunidades y negocios. Una sola llamada para coordinar fontanería, electricidad, albañilería, cerrajería y otros oficios.">
   <meta property="og:url" content="https://keyd10.github.io/Nexo24/">
-  <meta property="og:image" content="https://keyd10.github.io/Nexo24/media/fotos/albanileria3.webp">
-  <meta property="og:image:alt" content="Vista general del interior acabado, con suelo claro y paredes oscuras.">
+  <meta property="og:image" content="https://keyd10.github.io/Nexo24/media/compartir/index.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Urgencias 24 horas en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://keyd10.github.io/Nexo24/#empresa","name":"H&D GLOBAL SERVICES S.L.","url":"https://keyd10.github.io/Nexo24/","logo":"https://keyd10.github.io/Nexo24/media/logo-hd.png","telephone":["+34603326111","+34603331984"],"email":"hyd.globalservice@gmail.com"}</script>
   <!--/seo-web-->
   <!--seo-local-->
-  <script defer src="galerias.js?v=hd-25"></script>
+  <script defer src="galerias.js?v=hd-26"></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -73,12 +77,20 @@
   <aside class="confianza"><div class="wrap"><span>Un solo interlocutor</span><span>Gremios coordinados</span><span>Condiciones acordadas antes de actuar</span><a href="cobertura.html">Consultar cobertura →</a></div></aside>
   <section id="servicios" class="section wrap">
     <div class="section-heading"><div><p class="eyebrow"><i></i> Especialidades</p><h2>Nuestros servicios<span>.</span></h2></div><p>Describe la avería o elige un ejemplo. Si intervienen varios oficios, los coordinamos en una sola llamada.</p></div>
+    <p id="ayuda-riesgo">Si hay peligro para las personas, llama al <strong>112</strong> desde un lugar seguro. H&amp;D es un servicio privado de reparaciones.</p>
     <div id="buscador" class="buscador" role="search" aria-label="Buscar servicios" hidden>
       <label for="buscar-incidencia">¿Qué te ocurre?</label>
       <div class="campo-busqueda">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" id="buscar-incidencia" placeholder="Ej. agua por el techo" aria-controls="oficios" autocomplete="off" maxlength="160">
+        <input type="search" id="buscar-incidencia" placeholder="Ej. agua por el techo" aria-controls="oficios aviso-peligro" aria-describedby="ayuda-riesgo" autocomplete="off" maxlength="160">
         <button type="button" class="limpiar" hidden>Limpiar</button>
+      </div>
+      <div id="aviso-peligro" class="aviso-peligro" hidden>
+        <div role="alert">
+          <strong>Si hay peligro inmediato, llama al 112</strong>
+          <p id="indicacion-peligro"></p>
+        </div>
+        <a href="tel:112" class="llamar-emergencias">Llamar al 112</a>
       </div>
       <div class="sugerencias" role="group" aria-label="Ejemplos de averías"></div>
       <p role="status" id="coincidencias"></p>

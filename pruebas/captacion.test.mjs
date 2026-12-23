@@ -175,7 +175,8 @@ test("todas las páginas ofrecen la misma central y actualizan el contacto al ac
     assert.match(doble,/href="tel:\+34999999999"/);
     assert.match(doble,/href="tel:\+34988888888"/);
     const sinVoz=renderizar(plantilla,ruta,{...empresa,telefono:""});
-    assert.doesNotMatch(sinVoz,/href="tel:/);
+    assert.doesNotMatch(sinVoz,/href="tel:(?!112")/);
+    if (pagina==="index") assert.match(sinVoz,/href="tel:112"/);
     assert.match(sinVoz,/https:\/\/wa.me/);
   }
 });

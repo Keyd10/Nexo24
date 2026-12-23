@@ -31,6 +31,10 @@ Para cambiar un teléfono en Visual Studio Code, usa Ctrl+Mayús+H y busca las d
 
 El buscador combina palabras clave y reglas locales. Si no encuentra una coincidencia, ofrece la llamada directa. Las galerías se abren al pulsar una foto. Las flechas permiten avanzar y retroceder, Inicio y Fin saltan a los extremos y Escape cierra la vista ampliada. En móvil también se puede deslizar.
 
+Las señales de peligro tienen prioridad sobre los oficios. Al probar el buscador con «fuga de gas» o «sale humo del cuadro», comprueba que muestra el aviso del 112 y oculta los botones comerciales flotantes. No pulses el enlace de emergencia durante las pruebas. Comprueba después que «el fregadero no traga» recupera las dos líneas de la empresa y las tarjetas de fontanería y pocería. La detección funciona por reglas y puede no reconocer todas las expresiones.
+
+Las fichas incluyen tres preguntas frecuentes cada una en el bloque `#dudas`. Las cinco intervenciones son ejemplos de coordinación. Antes de cambiar las respuestas, confirma el alcance de cada servicio con la empresa.
+
 ### Comprobaciones antes de publicar
 
 1. Ejecuta `npm test`. Revisa la navegación en móvil y escritorio, los dos enlaces de teléfono, el correo y la recuperación de una dirección inexistente.
@@ -38,6 +42,8 @@ El buscador combina palabras clave y reglas locales. Si no encuentra una coincid
 3. Antes de una entrega, crea una copia del último commit con `git archive --format=zip -o ../hd-web.zip HEAD`. Guarda la configuración privada por separado.
 4. Revisa las pruebas de GitHub Actions en el pull request y, tras la publicación, comprueba los cambios en el sitio público.
 5. Antes de anunciar cobertura, horarios por oficio o precios, pide confirmación a la empresa. Para poner en servicio el formulario, prueba la recepción con datos ficticios y confirma el tratamiento de los datos.
+
+En GitHub Actions, el flujo «Auditoría de la web» genera informes de Lighthouse para la portada, fontanería y casos tras actualizar la rama principal. También admite ejecución manual. Revisa el resumen de cada ejecución y descarga los informes HTML o JSON durante los 14 días siguientes. Se mide una copia local en el ejecutor de GitHub, por lo que las cifras pueden diferir del alojamiento definitivo.
 
 ## Activar la recepción
 
@@ -61,6 +67,8 @@ Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en 
 La integración opcional de GA4 permanece inactiva. No hay identificador de medición ni se carga la etiqueta de Google. El adaptador de `asistencia.js` requiere medición activa, `window.hdConsentimientoAnalitica === true` y una función `gtag` instalada por la integración de consentimiento. Los nombres de los eventos son `click_telefono`, `click_correo`, `click_whatsapp` y `generate_lead`. La última señal requiere confirmación del receptor. Antes de activarla revisa las políticas de privacidad y cookies y prueba también el rechazo.
 
 ## Actualizar el mapa del sitio y los enlaces compartidos
+
+Las imágenes para compartir se guardan en `media/compartir/`. Cada PNG de 1200 × 630 píxeles tiene el mismo nombre que la página sin su extensión. Las fichas de municipios usan la portada de cobertura. Al sustituir una imagen, conserva su nombre y tamaño. Las vistas previas de terceros pueden tardar en renovarse.
 
 La versión estática incluye un mapa de las 18 páginas, direcciones canónicas, metadatos de Open Graph y datos estructurados de la empresa y sus especialidades. Tras editar títulos, descripciones o portadas de galería, ejecuta `npm run seo` y después `npm test`. El comando usa la dirección pública actual de GitHub Pages. Conserva las mayúsculas de la ruta del repositorio.
 

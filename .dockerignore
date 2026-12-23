@@ -3,8 +3,13 @@
 !*.html
 !*.css
 !app.js
+!buscador.js
+!robots.txt
+!sitemap.xml
 !asistencia.js
 !empresa.mjs
+!seo.mjs
+!oficios.mjs
 !servidor.mjs
 !empresa.ejemplo.json
 !servicios/

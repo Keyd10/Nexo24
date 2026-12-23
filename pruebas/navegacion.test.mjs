@@ -8,6 +8,40 @@ import {cargarEmpresa} from "../empresa.mjs";
 
 const leer = nombre => readFile(new URL("../"+nombre,import.meta.url),"utf8");
 
+test("una señal de peligro prevalece sobre la recomendación de un oficio",async ()=>{
+  const contexto = {document:{getElementById:()=>null}};
+  const {orientar,detectarPeligro} = runInNewContext(await leer("buscador.js")+"\n;({orientar,detectarPeligro})",contexto);
+  for (const texto of ["fuga de gas", "huele a GAS y no hay luz", "escape de butano", "Olor a monóxido"]) {
+    assert.equal(detectarPeligro(texto),"gas",texto);
+    assert.equal(orientar(texto).length,0,texto);
+  }
+  for (const texto of ["hay un incendio","incendoi en la cocina","sale humo del cuadro","agua en el enchufe","se está quemando la puerta","me están robando"]) {
+    assert.equal(detectarPeligro(texto),"riesgo",texto);
+    assert.equal(orientar(texto).length,0,texto);
+  }
+  for (const texto of ["fugas de agua", "puerta cortafuegos", "me han robado las llaves", "cambio de grifo"]) {
+    assert.equal(detectarPeligro(texto),"",texto);
+  }
+});
+
+test("cada página ofrece una vista previa única y cada especialidad tiene preguntas y migas",async ()=>{
+  const imagenes = new Set();
+  for (const pagina of paginas) {
+    const texto = await leer(pagina);
+    const ruta = texto.match(/property="og:image" content="[^"]*\/(media\/compartir\/[a-z-]+\.png)"/)[1];
+    imagenes.add(ruta);
+    const bytes = await readFile(new URL("../"+ruta,import.meta.url));
+    assert.equal(bytes.readUInt32BE(16),1200);
+    assert.equal(bytes.readUInt32BE(20),630);
+    if (pagina.startsWith("servicios/")) {
+      assert.equal(texto.match(/<summary>[^<]+\?<\/summary>/g)?.length,3,pagina);
+      const datos = [...texto.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+      assert.equal(datos.find(d=>d["@type"]==="BreadcrumbList").itemListElement.at(-1).item, datos[0].url);
+    }
+  }
+  assert.equal(imagenes.size,paginas.length);
+});
+
 test("el buscador diferencia incidencias y combina oficios sin enviar consultas",async ()=>{
   const contexto = {document:{getElementById:()=>null}};
   const {orientar, ejemplos} = runInNewContext(await leer("buscador.js")+"\n;({orientar, ejemplos})",contexto);
@@ -25,6 +59,13 @@ test("el buscador diferencia incidencias y combina oficios sin enviar consultas"
     ["Puerta acorazada",["door"]],
     ["Falso techo dañado",["panel"]],
     ["SÍNDROME de Diógenes",["clean"]],
+    ["El váter no traga",["pipe","drain"]],
+    ["El fregadero no traga",["pipe","drain"]],
+    ["Agua en el garaje",["pipe","drain","clean"]],
+    ["Cerajero",["key"]],
+    ["Electrisista",["bolt"]],
+    ["fontanreo",["pipe"]],
+    ["fregadro atascado",["pipe","drain"]],
     ["",[]],["nevera",[]]
   ];
   for (const [texto,esperado] of consultas) {

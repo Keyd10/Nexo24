@@ -78,6 +78,7 @@ export function renderizar(plantilla, ruta, e, zona) {
   reemplazar("<!--titular-->", titular+(e.registro?'<p>'+h(e.registro)+'</p>':''));
   const privacidad = '<h2>Responsable del tratamiento</h2>'+titular+'<h2>Finalidad y base jurídica</h2><p>Utilizamos los datos que nos facilitas para valorar y atender tu solicitud de asistencia y adoptar medidas precontractuales a petición tuya. El teléfono permite responderte y el municipio permite comprobar la cobertura.</p><h2>Destinatarios y transferencias</h2><p>'+h(e.destinatarios)+'</p><p>'+h(e.transferencias)+'</p><h2>Conservación y derechos</h2><p>'+h(e.conservacion)+'</p><p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda mediante '+h(e.correo)+'. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>';
   reemplazar("<!--privacidad-real-->",privacidad);
+  if (wa) reemplazar("<!--privacidad-whatsapp-->", "<h2>WhatsApp</h2><p>Si eliges escribir por WhatsApp, se abrirá el servicio externo y se aplicará su política de privacidad.</p>");
   reemplazar("<!--medicion-->",'<p>'+(e.medicion?'Se contabilizan clics en llamadas, correo y WhatsApp y avisos confirmados, sin cookies ni datos de contacto en los eventos.':'La medición de conversiones está desactivada.')+'</p>');
   html=html.replace(/<p data-estatico>.*?<\/p>/g,"");
   const localidades=e.zonas.map(z=>'<li><a href="/zonas/'+h(z.slug)+'.html">'+h(z.nombre)+'</a></li>').join("");
