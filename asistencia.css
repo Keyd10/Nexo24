@@ -241,36 +241,15 @@ footer .contacto-empresa a:last-child { margin-left: 0; color: inherit; font-siz
 }
 .galeria [hidden] { display: none; }
 
-/* La primera línea flota encima del pie, aunque la barra cambie de altura. */
-.pie-fijo .barra-contacto a.llamar:first-child {
-  position: absolute;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(100% + 14px);
-  min-height: 56px;
-  padding: 10px 20px 10px 54px;
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: .01em;
-  border: 2px solid #fff;
-  box-shadow: 0 4px 18px #102f3052;
+/* Las tres vías de contacto comparten la barra para dejar libre el contenido. */
+.pie-fijo .barra-contacto a.llamar:first-child { font-weight: 750; border-color: #fff; }
+@media (min-width: 761px) and (max-width: 940px) {
+  .pie-fijo .barra-contacto a.llamar { padding-inline: 9px; font-size: 15px; }
+  .pie-fijo .barra-contacto a.llamar::before { display: none; }
+  footer .pie-fila .pie-legal { gap: 10px; }
 }
-.pie-fijo .barra-contacto a.llamar:first-child::before {
-  left: 10px;
-  width: 34px;
-  height: 34px;
-  font-size: 19px;
-  line-height: 34px;
-}
-.pie-fijo .barra-contacto a.llamar + a.llamar {
-  flex-direction: row;
-  align-items: center;
-}
-.pie-fijo .barra-contacto a.llamar + a.llamar::after {
-  content: "· Línea 2";
-  font-size: 13px;
-}
-footer { padding-bottom: calc(var(--alto-pie, 124px) + 78px); }
-html { scroll-padding-bottom: calc(var(--alto-pie, 124px) + 78px); }
+body.hero { overflow: visible; }
+body.hero .actions .quiet:last-child { grid-column: 1 / -1; }
 .menu-boton {
   display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 12px;
   color: white; font-weight: 600; background: #1b393a; border: 1px solid #799390; border-radius: 8px;
@@ -528,3 +507,69 @@ a[data-canal="whatsapp"]::before {
 .lista-municipios summary { font-weight: 650; padding: 12px 0; }
 #municipios { padding-left: 20px; columns: 190px 3; column-gap: 28px; }
 .documento #municipios li { break-inside: avoid; line-height: 1.4; margin-bottom: 8px; }
+
+/* El teléfono principal permanece en la misma posición en portada y fichas. */
+.hero .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 448px;
+}
+.hero .actions .llamar {
+  min-height: 68px; padding: 10px 6px; gap: clamp(6px, .75vw, 12px);
+  font-size: clamp(16px, 1.5vw, 20px); font-variant-numeric: tabular-nums;
+}
+.hero .actions .llamar small {
+  display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px;
+}
+.hero .actions a[data-canal="whatsapp"] { min-height: 48px; padding: 8px; }
+.hero .actions .quiet { justify-content: center; text-align: center; gap: 2px; min-height: 48px; }
+.hero .actions .quiet span { flex: none; }
+.llamar:not(.barra-contacto a)::before {
+  content: ""; flex: none; width: 18px; height: 18px; background: currentColor;
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.7 2q1.1 0 1.5 1l1.5 4.1q.3.9-.3 1.6l-1.6 1.8a17 17 0 0 0 5.7 5.7l1.8-1.6q.7-.6 1.6-.3L21 15.8q1 .4 1 1.5V20q0 2.2-2.2 2C10.7 21.3 2.7 13.3 2 4.2Q1.8 2 4 2z'/%3E%3C/svg%3E");
+}
+.hero .llamar:not(.barra-contacto a)::before { width: 21px; height: 21px; }
+#contacto-busqueda { margin-top: 16px; }
+#contacto-busqueda a { white-space: normal; border-radius: 9px; }
+@media (max-width: 980px) {
+  .hero .actions .llamar { font-size: clamp(14px,4vw,16px); min-height: 62px; }
+  .hero .actions .llamar small { font-size: 12px; }
+  .hero .llamar:not(.barra-contacto a)::before { width: 16px; height: 16px; }
+  .hero .actions .quiet { font-size: 13px; }
+}
+@media (max-width: 355px) {
+  .hero .actions { gap: 7px; }
+  .hero .actions .llamar { font-size: 14px; padding-inline: 3px; gap: 4px; }
+  .hero .actions .quiet { font-size: 12px; }
+  .hero .actions .quiet span { display: none; }
+}
+
+/* Galería de trabajos */
+.galeria.con-fotos:has(.filtros-galeria:not([hidden])) {
+  grid-template-areas: "titulo controles" "filtros filtros" "foto anticipo" "miniaturas miniaturas" "editor editor";
+}
+.filtros-galeria { grid-area: filtros; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.filtros-galeria button {
+  min-height: 44px; padding: 8px 17px; color: var(--ink); background: white;
+  font-size: 15px; font-weight: 600; border: 1px solid #8da49b; border-radius: 24px;
+}
+.filtros-galeria button[aria-pressed=true] { background: var(--dark); border-color: var(--dark); color: white; }
+.filtros-galeria button[aria-pressed=false]:hover { background: #e0ece3; border-color: var(--ink); }
+.galeria .miniaturas button[aria-current] { outline: 3px solid #ac5429; }
+.galeria .miniaturas button:focus-visible { outline: 3px solid #156363; }
+.galeria .miniaturas button { flex-basis: 84px; height: 59px; }
+.galeria .controles-galeria button { flex-shrink: 0; }
+.galeria.con-fotos figcaption { display: flex; align-items: center; }
+@media (max-width: 660px) {
+  .galeria.con-fotos:has(.filtros-galeria:not([hidden])) {
+    grid-template-areas: "titulo" "filtros" "foto" "controles" "miniaturas" "editor";
+  }
+  .filtros-galeria { gap: 6px; }
+  .filtros-galeria button { font-size: 14px; padding: 8px 12px; }
+  .galeria .miniaturas button { flex-basis: 65px; height: 49px; }
+  .galeria.con-fotos figcaption { padding: 12px 14px; font-size: 15px; }
+}
+@media (max-width: 370px) {
+  .filtros-galeria button { font-size: 13px; padding-inline: 10px; }
+}

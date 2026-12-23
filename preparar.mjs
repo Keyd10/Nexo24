@@ -21,6 +21,10 @@ export async function preparar(direccion, carpeta = join(raiz, "dist")) {
     if (!base.hostname.endsWith(".github.io") && pagina === "privacidad.html") {
       html = html.replace(/ Esta web se aloja en GitHub Pages.*?<\/a>\./, "");
     }
+    // La entrega pública prescinde del selector local y de las galerías vacías.
+    html = html.replace(/<section class="wrap galeria" data-galeria="[^"]+" hidden[^>]*>[\s\S]*?<\/section>/g, "")
+      .replace(/<label class="editor-galeria"[^>]*>[\s\S]*?<\/label>/g, "");
+    if (!html.includes("data-galeria=")) html = html.replace(/<script [^>]*src="[^"]*galerias\.js[^"]*"[^>]*><\/script>/g, "");
     salida.set(pagina,html);
     const imagen = html.match(/property="og:image" content="[^"]*\/(media\/compartir\/[a-z-]+\.png)"/);
     if (!imagen) throw Error("Falta portada para "+pagina);

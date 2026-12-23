@@ -91,7 +91,7 @@ En GitHub Pages el proyecto está en una subcarpeta. Para registrar el mapa en S
    ```
 
 3. Guarda y publica el archivo y las fotos en el mismo commit. El orden de la lista es el orden del carrusel. Cada página tiene su lista. Las páginas de municipio usan la de cobertura.
-4. Para probar fotos antes de publicarlas, abre cualquier página con `?editar=1` al final (por ejemplo `servicios/fontaneria.html?editar=1#titulo-galeria`). El selector permite previsualizar varias fotos en tu navegador. No las sube ni las conserva al recargar.
+4. Para probar fotos en tu equipo antes de publicarlas, abre la web localmente con localhost, 127.0.0.1 o desde el archivo HTML. Añade `?editar=1` al final (por ejemplo `servicios/fontaneria.html?editar=1#titulo-galeria`). El selector permite previsualizar varias fotos en tu navegador. No las sube ni las conserva al recargar.
 
 Las 37 fotos iniciales tienen una copia WebP para la vista principal y una miniatura para el selector. Los JPEG originales se conservan. Puedes añadir el campo opcional `miniatura: "foto-mini.webp"` junto a `archivo` para evitar descargar una imagen grande por cada botón. Si añades fotos a una sección vacía, actualiza también la primera figura del HTML y retira el atributo `hidden` de la sección para que la portada esté disponible sin JavaScript. Después regenera los metadatos.
 
@@ -120,3 +120,9 @@ La lista de cobertura procede del [directorio de la Comunidad de Madrid](https:/
 Ejecuta `npm run preparar` para crear una copia para la URL actual o `npm run preparar -- https://dominio-confirmado.example/` con el dominio definitivo, incluyendo la barra final. La consola indica una carpeta nueva dentro de `dist/`. Cada ejecución genera otra carpeta y conserva las anteriores. Solo se empaquetan las páginas, los recursos públicos y las fotos de las galerías. No se incluyen los archivos privados, el servidor ni las pruebas.
 
 Antes de publicarla en otro alojamiento, revisa los textos sobre proveedores y registros de conexión, la inscripción mercantil, HTTPS y la página de error. Configura el alojamiento para servir `404.html` con estado 404. Comprueba los dos teléfonos, el correo y la recepción de un WhatsApp acordado con el equipo. Publica el contenido de la carpeta generada y conserva la entrega anterior por si necesitas volver atrás. El comando de preparación no publica ni contrata servicios.
+
+## Entrega a la empresa
+
+Consulta [el recorrido de presentación y las comprobaciones](docs/ENTREGA.md). La copia estática excluye la vista previa local y las galerías ocultas. La portada reúne automáticamente las fotos de las fichas y activa los filtros que tienen contenido. Al estrenar una galería, actualiza el enlace de la cabecera de la ficha para que apunte a `#titulo-galeria` y regenera el SEO.
+
+Tras cada envío a `main` que supere las pruebas, el flujo «Verificar la web» prepara un archivo descargable en GitHub Actions durante 30 días. Busca el identificador de la versión en su nombre. Para restaurar una versión en un alojamiento estático, extrae el archivo y publica el contenido de la carpeta que contiene `index.html` en la misma URL de esa entrega. El flujo conserva la copia y mantiene el método de publicación existente.

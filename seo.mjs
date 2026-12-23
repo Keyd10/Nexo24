@@ -47,10 +47,17 @@ export function metadatos(html, base, ruta, empresa) {
     dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
   let datos;
   if (oficio) {
-    datos = {"@type":"Service", name:oficio, serviceType:oficio, url, areaServed, hoursAvailable:horario, provider:{"@id":id,name:empresa.titular,"@type":"Organization"}};
+    const foto = html.match(/<img [^>]*src="(?:\.\.\/)?(media\/fotos\/[a-z0-9._-]+)"/i)?.[1];
+    datos = {"@type":"Service", name:oficio, description:descripcion.replaceAll("&amp;", "&").replaceAll("&quot;", '"'),
+      image:foto ? new URL(foto,base).href : undefined, serviceType:oficio, url, areaServed,
+      hoursAvailable:horario, provider:{"@id":id,name:empresa.titular,"@type":"Organization"}};
   } else if (url === new URL(base).href && !empresa.activa) {
     datos = {"@type":"Organization","@id":id, name:empresa.titular, url, logo:new URL("media/logo-hd.png",base).href,
       telephone:[empresa.telefono,empresa.telefono2].filter(Boolean), email:empresa.correo, areaServed,
+      hasOfferCatalog:{"@type":"OfferCatalog",name:"Servicios de urgencia 24 h",
+        itemListElement:Object.entries(oficios).map(([clave,name]) => ({
+          "@type":"Offer", itemOffered:{"@type":"Service", name, url:direccion(base,"servicios/"+clave+".html")}
+        }))},
       contactPoint:{"@type":"ContactPoint",contactType:"Atención de urgencias",telephone:empresa.telefono,hoursAvailable:horario}};
   }
   if (datos) {

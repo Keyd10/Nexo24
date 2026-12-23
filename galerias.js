@@ -48,8 +48,6 @@ const fotosJardineria = [
   { archivo: "jardineria9.webp", miniatura: "jardineria9-mini.webp", descripcion: "Detalle del poste con el refuerzo metálico instalado junto a la tarima." }
 ];
 const fotosPorPagina = {
-  index: [...new Set([fotosAlbanileria[2], fotosJardineria[0], fotosFontaneria[4], fotosCerrajeria[1], fotosElectricidad[0],
-    ...fotosAlbanileria, ...fotosJardineria, ...fotosFontaneria, ...fotosCerrajeria, ...fotosElectricidad])],
   "como-trabajamos": [],
   "casos-de-intervencion": [],
   cobertura: [],
@@ -69,17 +67,29 @@ const fotosPorPagina = {
   cookies: []
 };
 
+const destacadas = [fotosAlbanileria[2], fotosJardineria[0], fotosFontaneria[4], fotosCerrajeria[1], fotosElectricidad[0]];
+const fotosDeOficios = Object.values(fotosPorPagina).flat();
+fotosPorPagina.index = [...new Set([...destacadas.filter(foto => fotosDeOficios.includes(foto)), ...fotosDeOficios])];
+
 const carpetaFotos = new URL("media/fotos/", document.currentScript.src);
 for (const galeria of document.querySelectorAll("[data-galeria]")) {
   iniciarGaleria(galeria);
 }
 
-function iniciarGaleria(galeria) {
-  const fotos = (fotosPorPagina[galeria.dataset.galeria] || []).map(foto => ({
+function fotoParaVisor(foto) {
+  return {
     src: new URL(foto.archivo, carpetaFotos).href,
     mini: new URL(foto.miniatura || foto.archivo, carpetaFotos).href,
     descripcion: foto.descripcion
-  }));
+  };
+}
+
+function iniciarGaleria(galeria) {
+  const editar = !!galeria.querySelector(".editor-galeria") &&
+    (location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) &&
+    new URLSearchParams(location.search).get("editar") === "1";
+  let fotos = (fotosPorPagina[galeria.dataset.galeria] || []).map(fotoParaVisor);
+  if (!fotos.length && !editar) return;
   galeria.setAttribute("aria-roledescription", "carrusel");
   const imagen = galeria.querySelector("img");
   const pie = galeria.querySelector("figcaption");
@@ -152,6 +162,7 @@ function iniciarGaleria(galeria) {
     for (let i = miniaturas.childElementCount; i < fotos.length; i++) {
       const boton = document.createElement("button");
       boton.type = "button";
+      boton.tabIndex = -1;
       boton.setAttribute("aria-label", "Ver foto " + (i + 1) + ". " + fotos[i].descripcion);
       const vista = document.createElement("img");
       vista.loading = "lazy";
@@ -167,11 +178,15 @@ function iniciarGaleria(galeria) {
   function mostrar(indice) {
     if (!fotos.length) return;
     const anterior = miniaturas.children[actual];
-    if (anterior) anterior.removeAttribute("aria-current");
+    if (anterior) {
+      anterior.removeAttribute("aria-current");
+      anterior.tabIndex = -1;
+    }
     actual = (indice + fotos.length) % fotos.length;
     const seleccion = miniaturas.children[actual];
     if (seleccion) {
       seleccion.setAttribute("aria-current", "true");
+      seleccion.tabIndex = 0;
       const zona = miniaturas.getBoundingClientRect();
       const boton = seleccion.getBoundingClientRect();
       if (boton.left < zona.left || boton.right > zona.right) {
@@ -202,7 +217,7 @@ function iniciarGaleria(galeria) {
   galeria.querySelector("[data-anterior]").addEventListener("click", () => mostrar(actual - 1));
   galeria.querySelector("[data-siguiente]").addEventListener("click", () => mostrar(actual + 1));
   galeria.addEventListener("keydown", evento => {
-    if (fotos.length < 2 || evento.target.closest("input") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(evento.key)) return;
+    if (fotos.length < 2 || evento.target.closest("input, .filtros-galeria") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(evento.key)) return;
     evento.preventDefault();
     mostrar(evento.key === "Home" ? 0 : evento.key === "End" ? fotos.length - 1 : actual + (evento.key === "ArrowRight" ? 1 : -1));
     if (miniaturas.contains(evento.target)) miniaturas.children[actual].focus({preventScroll:true});
@@ -220,14 +235,36 @@ function iniciarGaleria(galeria) {
       inicio = null;
     }, {passive:true});
   }
+  // Solo aparecen filtros de especialidades que tienen fotos publicadas.
+  const filtros = galeria.querySelector(".filtros-galeria");
+  if (filtros && fotos.length) {
+    const todas = fotos;
+    const botones = [...filtros.querySelectorAll("button")];
+    for (const boton of botones) {
+      const grupo = boton.dataset.oficio;
+      const coleccion = fotosPorPagina[grupo] || [];
+      boton.hidden = !coleccion.length;
+      boton.addEventListener("click", () => {
+        if (boton.getAttribute("aria-pressed") === "true") return;
+        for (const otro of botones) otro.setAttribute("aria-pressed", String(otro === boton));
+        fotos = grupo === "index" ? todas : coleccion.map(fotoParaVisor);
+        miniaturas.replaceChildren();
+        actual = 0;
+        prepararMiniaturas();
+        mostrar(0);
+      });
+    }
+    filtros.hidden = false;
+  }
   // En vista de edición se pueden probar imágenes locales antes de publicarlas.
-  if (new URLSearchParams(location.search).has("editar")) {
+  if (editar) {
     galeria.hidden = false;
     const editor = galeria.querySelector(".editor-galeria");
     editor.hidden = false;
     editor.querySelector("input").addEventListener("change", evento => {
       const nuevas = Array.from(evento.target.files).filter(f => f.type.startsWith("image/"));
       if (!nuevas.length) return;
+      filtros?.querySelector('[data-oficio="index"]')?.click();
       const primero = fotos.length;
       for (const f of nuevas) fotos.push({src: URL.createObjectURL(f), descripcion: f.name});
       prepararMiniaturas();
@@ -238,6 +275,6 @@ function iniciarGaleria(galeria) {
   prepararMiniaturas();
   mostrar(0);
   if (fotos.length) galeria.hidden = false;
-  else if (!new URLSearchParams(location.search).has("editar")) galeria.hidden = true;
+
   if (fotos.length) galeria.querySelector("[data-fotos-estaticas]")?.remove();
 }

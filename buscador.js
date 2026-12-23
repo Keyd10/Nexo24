@@ -114,10 +114,20 @@ function iniciarBuscador(buscador) {
     elemento, nombre: elemento.querySelector("strong").textContent, id: elemento.querySelector("[data-icon]").dataset.icon
   }));
 
+  // El acceso directo funciona después de buscar sin transmitir la consulta.
+  const contacto = buscador.querySelector("#contacto-busqueda");
+  const telefono = document.querySelector(".llamada-ayuda a.llamar");
+  if (telefono) {
+    const llamar = telefono.cloneNode(true);
+    llamar.textContent = "Llamar al " + telefono.textContent;
+    contacto.append(llamar);
+  }
+
   function actualizar() {
     const texto = normalizar(entrada.value);
     const peligro = detectarPeligro(texto);
     limpiar.hidden = !entrada.value;
+    contacto.hidden = !texto || !!peligro || !telefono;
     aviso.hidden = !peligro;
     oficios.hidden = !!peligro;
     document.body.classList.toggle("riesgo-detectado", !!peligro);
