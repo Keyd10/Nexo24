@@ -41,31 +41,30 @@ export function renderizar(plantilla, ruta, e, zona) {
   if (!e.activa) return html;
   const h = escapar;
   const reemplazar = (origen, cambio) => { html = html.replace(origen, () => cambio); };
-  const contacto = (canal, num, texto) => {
-    if (!num) return "";
-    const href = canal === "telefono" ? "tel:" + num : "https://wa.me/" + num.slice(1) + "?text=Hola%2C%20necesito%20asistencia%20de%20H%26D%20GLOBAL%20SERVICES%20S.L.";
-    return '<a data-canal="'+canal+'" href="'+h(href)+'">'+texto+'</a>';
-  };
+  const oficio = oficios[ruta.match(/servicios\/([a-z]+)\.html$/)?.[1]];
+  const saludo = oficio ? "Hola, necesito asistencia de "+oficio.toLowerCase()+"." : "Hola, necesito asistencia de H&D Global Services.";
+  const wa = e.whatsapp ? '<a data-canal="whatsapp" aria-label="Escribir por WhatsApp" href="https://wa.me/'+
+    h(e.whatsapp.slice(1))+'?text='+encodeURIComponent(saludo)+'" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a>' : "";
   const telefonos = [...new Set([e.telefono,e.telefono2].filter(Boolean))];
   const numeroVisible = num => h(num.replace(/^\+34(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3"));
   const tel = telefonos.map(num => '<a class="llamar" data-canal="telefono" aria-label="Llamar al '+numeroVisible(num)+'" href="tel:'+h(num)+'">'+numeroVisible(num)+'</a>').join("");
-  const telefonosTexto = telefonos.map(num => contacto("telefono",num,numeroVisible(num))).join(" ");
+  const telefonosTexto = telefonos.map(num => '<a data-canal="telefono" href="tel:'+h(num)+'">'+numeroVisible(num)+'</a>').join(" ");
   const pie = [h(e.titular), "NIF " + h(e.nif), h(e.domicilio)].map(texto => "<span>"+texto+"</span>").join("");
   const correo = '<a href="mailto:'+h(e.correo)+'">'+h(e.correo)+'</a>';
   reemplazar(/<!--contacto-pie-->[\s\S]*?<!--\/contacto-pie-->/,
     '<address class="wrap contacto-empresa">'+pie+telefonosTexto+correo+'</address>');
-  const wa = contacto("whatsapp",e.whatsapp,"Escribir por WhatsApp");
   const canales = tel + wa;
   const formulario = '<a class="header-action" href="/index.html#aviso">Solicitar asistencia</a>';
   const principal = tel || wa || formulario;
   const llamadas = {
-    cabecera: canales ? '<div class="canales cabecera-llamada">'+canales+'</div>' : formulario,
+    cabecera: canales ? '<div class="canales cabecera-llamada">'+(tel || wa)+'</div>' : formulario,
     movil: '<nav class="barra-contacto" aria-label="Contacto urgente">'+(canales || formulario)+'</nav>',
     principal: tel && wa ? tel + wa : principal,
     ayuda: principal
   };
   html = html.replace(/<!--llamada:(\w+)-->[\s\S]*?<!--\/llamada-->/g, (_, lugar) => llamadas[lugar]);
   reemplazar(/<!--contacto-aviso-->[\s\S]*?<!--\/contacto-aviso-->/, (canales ? '<div class="canales">'+canales+correo+'</div>' : "") + (e.envio ? formularioAviso : ""));
+  if (!wa && !e.envio) reemplazar(/<p data-explicacion>.*?<\/p>/, "<p>Indícanos el municipio y qué ha ocurrido.</p>");
   if (ruta === "/404.html") return html;
   const url = new URL(ruta,e.dominio).href;
   const datos = {
@@ -82,7 +81,7 @@ export function renderizar(plantilla, ruta, e, zona) {
   reemplazar("<!--medicion-->",'<p>'+(e.medicion?'Se contabilizan clics en llamadas, correo y WhatsApp y avisos confirmados, sin cookies ni datos de contacto en los eventos.':'La medición de conversiones está desactivada.')+'</p>');
   html=html.replace(/<p data-estatico>.*?<\/p>/g,"");
   const localidades=e.zonas.map(z=>'<li><a href="/zonas/'+h(z.slug)+'.html">'+h(z.nombre)+'</a></li>').join("");
-  reemplazar(/<p data-zonas>.*?<!--zonas-->/,'<p>Municipios con atención confirmada por el equipo.</p><ul>'+localidades+'</ul>');
+  reemplazar(/<p data-zonas>.*?<!--zonas-->/,'<p>Zonas de atención las 24 horas.</p><ul>'+localidades+'</ul>');
   reemplazar("<!--solvencia-->",[e.respuesta && '<h2>Tiempo orientativo</h2><p>'+h(e.respuesta)+'</p>',e.seguroRC && '<h2>Seguro de responsabilidad civil</h2><p>'+h(e.seguroRC)+'</p>'].filter(Boolean).join(""));
   if (zona) {
     const titulo="Asistencia urgente en "+zona.nombre;

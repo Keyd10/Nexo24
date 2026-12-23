@@ -95,14 +95,6 @@ function registrarConversion(canal) {
 for (const enlace of document.querySelectorAll('[data-canal], a[href^="mailto:"], a[href^="tel:"]')) {
   if (enlace.getAttribute("href") === "tel:112") continue;
   enlace.addEventListener("click", () => {
-    if (enlace.dataset.canal === "whatsapp" && aviso) {
-      const datos = new FormData(aviso);
-      const texto = ["Hola, necesito asistencia de H&D GLOBAL SERVICES S.L.", datos.get("inmueble"), datos.get("prioridad"),
-        datos.get("zona"), datos.get("incidencia")].filter(Boolean).join(" · ");
-      const url = new URL(enlace.href);
-      url.searchParams.set("text", texto);
-      enlace.href = url.href;
-    }
     registrarConversion(enlace.dataset.canal || (enlace.protocol === "mailto:" ? "correo" : "telefono"));
   });
 }

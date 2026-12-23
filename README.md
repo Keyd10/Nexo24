@@ -1,10 +1,12 @@
 # H&D GLOBAL SERVICES S.L.
 
-Web de asistencia urgente para fontanería, electricidad, albañilería, cerrajería, pocería, carpintería, instalación de puertas, pladur, piscinas, jardinería y limpieza especializada. La web publicada en GitHub Pages permite contactar por teléfono o correo y consultar cobertura en Madrid.
+Web de asistencia urgente para fontanería, electricidad, albañilería, cerrajería, pocería, carpintería, instalación de puertas, pladur, piscinas, jardinería y limpieza especializada. La web publicada en GitHub Pages ofrece llamadas, WhatsApp y correo. Se atienden las 11 especialidades las 24 horas en toda la Comunidad de Madrid.
 
 ## Abrir el proyecto
 
 Las dos líneas de H&D GLOBAL SERVICES S.L. son **603 326 111** y **603 331 984**. Todas las páginas incluyen enlaces de llamada. Al activar el servidor se configuran mediante los campos `telefono` y `telefono2` del archivo de empresa.
+
+WhatsApp abre el **603 326 111**. Cada especialidad prepara un saludo específico y el cliente decide si envía el mensaje y añade fotos. La web estática no pide datos de contacto ni muestra el formulario. La llegada se estima en 30 minutos, sujeta al tráfico, la ubicación y la disponibilidad. El seguro de responsabilidad civil se indica sin cuantía.
 
 La sección «Sobre nosotros» de la portada carga el vídeo de Instagram únicamente al pulsar su portada. El enlace externo permite abrirlo directamente si la inserción está restringida.
 
@@ -41,13 +43,13 @@ Las fichas incluyen tres preguntas frecuentes cada una en el bloque `#dudas`. La
 2. Usa `git status` para comprobar los archivos que se van a subir. Deja fuera las credenciales, configuraciones privadas y fotos sin autorización.
 3. Antes de una entrega, crea una copia del último commit con `git archive --format=zip -o ../hd-web.zip HEAD`. Guarda la configuración privada por separado.
 4. Revisa las pruebas de GitHub Actions en el pull request y, tras la publicación, comprueba los cambios en el sitio público.
-5. Antes de anunciar cobertura, horarios por oficio o precios, pide confirmación a la empresa. Para poner en servicio el formulario, prueba la recepción con datos ficticios y confirma el tratamiento de los datos.
+5. Antes del lanzamiento comercial, confirma la inscripción registral de la sociedad y revisa con la empresa el tratamiento de datos, los proveedores, la conservación y las transferencias. El formulario del servidor queda desactivado mientras no se configure un receptor.
 
 En GitHub Actions, el flujo «Auditoría de la web» genera informes de Lighthouse para la portada, fontanería y casos tras actualizar la rama principal. También admite ejecución manual. Revisa el resumen de cada ejecución y descarga los informes HTML o JSON durante los 14 días siguientes. Se mide una copia local en el ejecutor de GitHub, por lo que las cifras pueden diferir del alojamiento definitivo.
 
 ## Activar la recepción
 
-1. Copia `empresa.ejemplo.json` a `empresa.local.json`. Introduce la identidad del operador, los teléfonos en formato internacional, el origen HTTPS y los datos de privacidad que correspondan a los proveedores y al CRM reales. Para cada municipio verificado, añade un objeto con `nombre` y `detalle` a `zonas`. Ejemplo de estructura: `[{"nombre":"NOMBRE CONFIRMADO","detalle":"CONDICIONES REALES"}]`. Cada registro genera una página en `/zonas/`. Completa `respuesta`, `seguroRC` y `registro` únicamente con datos comprobados. Los cuatro casos son ejemplos. No se han incorporado reseñas atribuidas a clientes.
+1. Copia `empresa.ejemplo.json` a `empresa.local.json`. Introduce la identidad del operador, los teléfonos en formato internacional, el origen HTTPS y los datos de privacidad que correspondan a los proveedores y al CRM reales. Para cada zona verificada, añade un objeto con `nombre` y `detalle` a `zonas`. Ejemplo de estructura: `[{"nombre":"NOMBRE CONFIRMADO","detalle":"CONDICIONES REALES"}]`. Cada registro genera una página en `/zonas/`. Completa `respuesta`, `seguroRC` y `registro` únicamente con datos comprobados. Los cinco casos son ejemplos. No se han incorporado reseñas atribuidas a clientes.
 2. Configura estas variables en el servicio de alojamiento. `HD_GLOBAL_ACTIVA=1` activa los datos publicados. `HD_GLOBAL_EMPRESA` apunta al JSON privado. `HD_GLOBAL_WEBHOOK` identifica un receptor HTTPS bajo control de la empresa. `HD_GLOBAL_WEBHOOK_TOKEN` es un secreto opcional para autenticar la entrega. Con teléfono o WhatsApp y sin webhook se muestran esos canales.
 3. Ejecuta `node servidor.mjs` en un servicio Node con HTTPS terminado por el proveedor. Ajusta `PORT` al puerto asignado y `HOST=0.0.0.0` si la plataforma lo requiere. Asocia el dominio autorizado, sigue las instrucciones DNS del proveedor y activa el certificado. El servidor local escucha en la interfaz de bucle local por defecto. El despliegue estático en GitHub Pages ofrece contacto directo.
 4. Prueba los canales con el coordinador. Envía un aviso acordado, comprueba la referencia en destino, las dos fotos y la notificación a la persona de guardia. Un aviso recibido no equivale a un desplazamiento confirmado. Revisa las condiciones comerciales, los textos y la cobertura antes de abrir la atención al público.
