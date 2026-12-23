@@ -35,6 +35,14 @@ El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de co
 
 Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en la salida estándar con solo día y tipo del evento: `telefono`, `whatsapp` y `aviso_recibido`. El último se registra al confirmar el webhook. Los clics miden intención de contacto; una conversación o llamada atendida se comprueba en el canal correspondiente. La web no instala cookies propias. Instagram solo se carga si el visitante abre el vídeo. La ubicación es opcional, solo se solicita mediante un botón en el formulario operativo y puede retirarse antes del envío. Revisa también los registros y las políticas propios del proveedor de alojamiento, WhatsApp y el receptor.
 
+## Actualizar el mapa del sitio y los enlaces compartidos
+
+La versión estática incluye un mapa de las 18 páginas, direcciones canónicas, metadatos de Open Graph y datos estructurados de la empresa y sus especialidades. Tras editar títulos, descripciones o portadas de galería, ejecuta `npm run seo` y después `npm test`. El comando usa la dirección pública actual de GitHub Pages. Conserva las mayúsculas de la ruta del repositorio.
+
+Al migrar la versión estática a un dominio confirmado, ejecuta `npm run seo -- https://dominio-confirmado.example/` sustituyendo la URL por la definitiva, con la barra final. El servidor activo utiliza el dominio configurado y añade al mapa las zonas confirmadas.
+
+En GitHub Pages el proyecto está en una subcarpeta. Para registrar el mapa en Search Console usa la URL completa de `sitemap.xml` indicada en `robots.txt`. Los rastreadores buscan este último archivo en la raíz del dominio. Al migrar, publícalo en esa raíz.
+
 ## Publicar fotos en una galería
 
 1. Guarda las fotos en `media/fotos/`. Usa nombres en minúsculas, sin espacios ni acentos, con guiones y extensión jpg, jpeg, png, webp o avif.
@@ -49,3 +57,5 @@ Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en 
 
 3. Guarda y publica el archivo y las fotos en el mismo commit. El orden de la lista es el orden del carrusel. Cada página tiene su lista. Las páginas de municipio usan la de cobertura.
 4. Para probar fotos antes de publicarlas, abre cualquier página con `?editar=1` al final (por ejemplo `servicios/fontaneria.html?editar=1#titulo-galeria`). El selector permite previsualizar varias fotos en tu navegador. No las sube ni las conserva al recargar.
+
+Las 37 fotos iniciales tienen una copia WebP para la vista principal y una miniatura para el selector. Los JPEG originales se conservan. Puedes añadir el campo opcional `miniatura: "foto-mini.webp"` junto a `archivo` para evitar descargar una imagen grande por cada botón. Si añades fotos a una sección vacía, actualiza también la primera figura del HTML y retira el atributo `hidden` de la sección para que la portada esté disponible sin JavaScript. Después regenera los metadatos.

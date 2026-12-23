@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "seo": "node seo.mjs",
     "start": "node servidor.mjs",
     "test": "node --test pruebas/*.test.mjs"
   }

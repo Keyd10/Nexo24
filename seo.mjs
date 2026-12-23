@@ -1,0 +1,66 @@
+import {readFile, writeFile} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+import {oficios, escapar} from "./oficios.mjs";
+
+export const paginas = ["index.html", "como-trabajamos.html", "casos-de-intervencion.html", "cobertura.html",
+  ...Object.keys(oficios).map(id => "servicios/"+id+".html"), "aviso-legal.html", "privacidad.html", "cookies.html"];
+
+function direccion(base, ruta) {
+  return new URL(ruta.replace(/^\//, "").replace(/^index\.html$/, ""), base).href;
+}
+
+export function mapa(base, zonas = []) {
+  const rutas = [...paginas, ...zonas.map(z => "zonas/"+z.slug+".html")];
+  const entradas = rutas.map(ruta => "  <url><loc>"+escapar(direccion(base,ruta))+"</loc></url>");
+  return ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entradas, "</urlset>", ""].join("\n");
+}
+
+export function robots(base) {
+  return "User-agent: *\nAllow: /\nSitemap: "+new URL("sitemap.xml",base).href+"\n";
+}
+
+export function metadatos(html, base, ruta, empresa) {
+  const url = direccion(base, ruta);
+  const titulo = html.match(/<title>(.*?)<\/title>/)[1];
+  const descripcion = html.match(/<meta name="description" content="([^"]*)"/)[1];
+  const foto = html.match(/<figure><img [^>]*src="(?:\.\.\/)?(media\/fotos\/[^"]+)" alt="([^"]+)"/);
+  const imagen = new URL(foto?.[1] || "media/logo-hd.png",base).href;
+  const etiquetas = [
+    '<link rel="canonical" href="'+escapar(url)+'">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:locale" content="es_ES">',
+    '<meta property="og:title" content="'+titulo+'">',
+    '<meta property="og:description" content="'+descripcion+'">',
+    '<meta property="og:url" content="'+escapar(url)+'">',
+    '<meta property="og:image" content="'+escapar(imagen)+'">',
+    '<meta property="og:image:alt" content="'+(foto?.[2] || escapar(empresa.titular))+'">'
+  ];
+  const id = new URL("#empresa",base).href;
+  const oficio = oficios[ruta.match(/servicios\/([a-z]+)\.html$/)?.[1]];
+  let datos;
+  if (oficio) {
+    datos = {"@type":"Service", name:oficio, serviceType:oficio, url, provider:{"@id":id,name:empresa.titular,"@type":"Organization"}};
+  } else if (url === new URL(base).href && !empresa.activa) {
+    datos = {"@type":"Organization","@id":id, name:empresa.titular, url, logo:new URL("media/logo-hd.png",base).href,
+      telephone:[empresa.telefono,empresa.telefono2].filter(Boolean), email:empresa.correo};
+  }
+  if (datos) {
+    const json = JSON.stringify({"@context":"https://schema.org",...datos}).replaceAll("<","\\u003c");
+    etiquetas.push('<script type="application/ld+json">'+json+'</script>');
+  }
+  const bloque = ["<!--seo-web-->",...etiquetas,"<!--/seo-web-->"].join("\n  ");
+  return html.replace(/<!--seo-web-->[\s\S]*?<!--\/seo-web-->|(?=<!--seo-local-->)/, () => bloque + (html.includes("<!--seo-web-->") ? "" : "\n  "));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const base = new URL(process.argv[2] || "https://keyd10.github.io/Nexo24/");
+  if (base.protocol !== "https:" || base.search || base.hash || !base.pathname.endsWith("/")) throw Error("Usa una URL HTTPS terminada en /");
+  const empresa = JSON.parse(await readFile("empresa.ejemplo.json", "utf8"));
+  for (const ruta of paginas) {
+    const html = await readFile(ruta,"utf8");
+    await writeFile(ruta,metadatos(html,base,ruta,empresa));
+  }
+  await writeFile("sitemap.xml",mapa(base));
+  await writeFile("robots.txt",robots(base));
+}
