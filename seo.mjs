@@ -1,6 +1,7 @@
 import {readFile, writeFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {oficios, escapar} from "./oficios.mjs";
+import {identidadPublica, organizacion} from "./identidad.mjs";
 
 export const paginas = ["index.html", "como-trabajamos.html", "casos-de-intervencion.html", "cobertura.html",
   ...Object.keys(oficios).map(id => "servicios/"+id+".html"), "aviso-legal.html", "privacidad.html", "cookies.html"];
@@ -21,6 +22,7 @@ export function robots(base) {
 }
 
 export function metadatos(html, base, ruta, empresa) {
+  html = identidadPublica(html, empresa);
   const url = direccion(base, ruta);
   const titulo = html.match(/<title>(.*?)<\/title>/)[1];
   const descripcion = html.match(/<meta name="description" content="([^"]*)"/)[1];
@@ -50,9 +52,10 @@ export function metadatos(html, base, ruta, empresa) {
     const foto = html.match(/<img [^>]*src="(?:\.\.\/)?(media\/fotos\/[a-z0-9._-]+)"/i)?.[1];
     datos = {"@type":"Service", name:oficio, description:descripcion.replaceAll("&amp;", "&").replaceAll("&quot;", '"'),
       image:foto ? new URL(foto,base).href : undefined, serviceType:oficio, url, areaServed,
-      hoursAvailable:horario, provider:{"@id":id,name:empresa.titular,"@type":"Organization"}};
+      hoursAvailable:horario, provider:{"@id":id,...organizacion(empresa),"@type":"Organization"}};
   } else if (url === new URL(base).href && !empresa.activa) {
-    datos = {"@type":"Organization","@id":id, name:empresa.titular, url, logo:new URL("media/logo-hd.png",base).href,
+    datos = {"@type":"Organization","@id":id, ...organizacion(empresa), url, logo:new URL("media/icono-hd.svg",base).href,
+      address:empresa.domicilio,
       telephone:[empresa.telefono,empresa.telefono2].filter(Boolean), email:empresa.correo, areaServed,
       hasOfferCatalog:{"@type":"OfferCatalog",name:"Servicios de urgencia 24 h",
         itemListElement:Object.entries(oficios).map(([clave,name]) => ({

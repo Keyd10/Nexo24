@@ -143,7 +143,7 @@ test("el servidor entrega las fotos y miniaturas de los carruseles", async t=>{
 });
 
 test("todas las páginas identifican a la empresa en título, metadatos y logotipos", async ()=>{
-  const marca = piloto.titular.replaceAll("&", "&amp;");
+  const marca = piloto.marca.replaceAll("&", "&amp;");
   for (const pagina of paginas) {
     const html = await readFile(new URL("../"+pagina+".html",import.meta.url), "utf8");
     assert.ok(html.includes(" · "+marca+"</title>"), pagina);

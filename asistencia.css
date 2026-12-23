@@ -20,6 +20,13 @@
 .documento h2 {font-size:clamp(23px,3vw,34px);margin:28px 0 10px}
 .documento p,.documento li {line-height:1.7;margin-bottom:10px}
 .documento .retorno {font-size:14px}
+.datos-legales { margin: 18px 0 34px; background: #fff; padding: 4px clamp(15px,3vw,26px); border: 1px solid #d5dfd9; border-radius: 14px; }
+.datos-legales div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0,1fr); gap: 6px 24px; padding-block: 16px; }
+.datos-legales div + div { border-top: 1px solid #dbe3df; }
+.datos-legales dt { font-weight: 700; }
+.datos-legales dd { margin: 0; line-height: 1.55; }
+.datos-legales a[href*="boe.es"] { display: block; margin-top: 6px; }
+@media (max-width: 640px) { .datos-legales div { grid-template-columns: 1fr; } }
 footer .pie-legal {border-top:1px solid #47635b;padding-block:15px;justify-content:flex-start}
 .pie-legal a {color:#d6e0db;font-size:14px}
 @media(min-width:761px){.header:has(.canales) .header-action {display:none}}
@@ -144,7 +151,7 @@ footer .pie-fila .pie-legal a { margin: 0; font-size: 13px; color: #e6eeea; }
 }
 .brand .logo-hd {
   width: auto; height: clamp(40px, 5vw, 52px); margin-right: 10px;
-  background: white; border-radius: 3px;
+  border-radius: 10px;
 }
 footer .contacto-empresa {
   align-items: baseline; flex-wrap: wrap; justify-content: flex-start;

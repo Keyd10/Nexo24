@@ -58,7 +58,7 @@ if (portada) {
     if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
     evento.preventDefault();
     const video = document.createElement("iframe");
-    video.title = "H&D GLOBAL SERVICES S.L. en Instagram";
+    video.title = "H&D Global Services en Instagram";
     video.src = new URL("embed/", portada.href).href;
     video.allow = "fullscreen; picture-in-picture";
     video.referrerPolicy = "no-referrer";

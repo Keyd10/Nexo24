@@ -15,7 +15,7 @@ export async function preparar(direccion, carpeta = join(raiz, "dist")) {
   const empresa = JSON.parse(await leer("empresa.ejemplo.json"));
   const salida = new Map([["robots.txt",robots(base)],["sitemap.xml",mapa(base)]]);
   const recursos = new Set(["app.js","buscador.js","municipios.js","asistencia.js","galerias.js",
-    "estilos.css","asistencia.css","servicios/servicios.css","media/logo-hd.png","media/icono-hd.svg"]);
+    "estilos.css","asistencia.css","servicios/servicios.css","media/icono-hd.svg"]);
   for (const pagina of paginas) {
     let html = metadatos(await leer(pagina),base,pagina,empresa);
     if (!base.hostname.endsWith(".github.io") && pagina === "privacidad.html") {
