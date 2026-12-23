@@ -1,11 +1,12 @@
+import {mapa, robots} from "./seo.mjs";
 import http from "node:http";
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {cargarEmpresa, oficios, renderizar} from "./empresa.mjs";
 
 const raiz = new URL("./",import.meta.url);
-const tipos = {html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",avif:"image/avif"};
-const publicos = new Set(["index.html","como-trabajamos.html","casos-de-intervencion.html","aviso-legal.html",
+const tipos = {xml:"application/xml; charset=utf-8",txt:"text/plain; charset=utf-8",html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",avif:"image/avif"};
+const publicos = new Set(["sitemap.xml","robots.txt","index.html","como-trabajamos.html","casos-de-intervencion.html","aviso-legal.html",
   "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js","galerias.js","media/logo-hd.png",
   ...Object.keys(oficios).map(s=>"servicios/"+s+".html")]);
 const maxFoto = 2*1024*1024;
@@ -123,6 +124,8 @@ export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.HD_GL
         if(error.code === "ENOENT") throw fallo(404,"Recurso inexistente.");
         throw error;
       });
+      if(empresa.activa && nombre==="sitemap.xml") contenido=Buffer.from(mapa(empresa.dominio,empresa.zonas));
+      if(empresa.activa && nombre==="robots.txt") contenido=Buffer.from(robots(empresa.dominio));
       if(ext==="html") contenido=Buffer.from(renderizar(contenido.toString(),ruta,empresa,zona));
       res.writeHead(200,{"Content-Type":tipos[ext],"Cache-Control":"no-cache","Content-Length":contenido.length});
       res.end(req.method==="HEAD"?undefined:contenido);

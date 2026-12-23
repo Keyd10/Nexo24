@@ -5,6 +5,7 @@ import http from "node:http";
 import {readFile} from "node:fs/promises";
 import {crearServidor} from "../servidor.mjs";
 import {cargarEmpresa,oficios,renderizar} from "../empresa.mjs";
+import {mapa, metadatos, robots} from "../seo.mjs";
 
 const piloto = cargarEmpresa({});
 const empresa = {...piloto, activa:true,envio:true,medicion:true,titular:"Titular de prueba",nif:"PRUEBA",domicilio:"Domicilio de prueba",
@@ -65,7 +66,7 @@ test("validación del origen, datos y tamaño; webhook fallido y reintento",asyn
   f.append("fotos",new Blob([new Uint8Array(2*1024*1024+1)],{type:"image/png"}),"x.png");assert.equal((await post(url,f)).status,422);f.delete("fotos");
   assert.equal((await post(url,f)).status,502);recibe=true;assert.equal((await post(url,f)).status,201);
 });
-test("eventos permitidos, páginas de zona y datos estructurados solo al activar",async t=>{
+test("eventos, páginas de zona y datos de negocio local solo al activar",async t=>{
   const eventos=[];
   const url=await escuchar(t,crearServidor({empresa,registrar:s=>eventos.push(JSON.parse(s))}));
   const visitas=await fetch(url+"/api/eventos",{method:"POST",headers:{Origin:empresa.dominio},body:'{"evento":"whatsapp","telefono":"omitir"}'});
@@ -73,11 +74,18 @@ test("eventos permitidos, páginas de zona y datos estructurados solo al activar
   const zona=await (await fetch(url+"/zonas/municipio-de-prueba.html")).text();
   assert.match(zona,/<h1>Asistencia urgente en Municipio de prueba<\/h1>/);
   assert.match(zona,/application\/ld\+json/);
+  assert.ok(zona.includes('rel="canonical" href="https://example.invalid/zonas/municipio-de-prueba.html"'));
+  assert.doesNotMatch(zona,/github\.io/);
+  const mapaActivo=await (await fetch(url+"/sitemap.xml")).text();
+  assert.equal(mapaActivo,mapa(empresa.dominio,empresa.zonas));
+  assert.match(mapaActivo,/zonas\/municipio-de-prueba\.html/);
+  assert.equal(await (await fetch(url+"/robots.txt")).text(),robots(empresa.dominio));
   const html=await (await fetch(url)).text();assert.match(html,/Enviar aviso/);assert.match(html,/href="tel:/);
   assert.match(html,/class="barra-contacto"/);assert.match(html,/https:\/\/wa.me/);
   const legal=await (await fetch(url+"/aviso-legal.html")).text();assert.match(legal,/Titular de prueba/);
   const plantilla=await readFile(new URL("../index.html",import.meta.url),"utf8");
-  assert.doesNotMatch(renderizar(plantilla,"/",piloto),/application\/ld\+json/);
+  assert.doesNotMatch(renderizar(plantilla,"/",piloto),/HomeAndConstructionBusiness/);
+  assert.match(renderizar(plantilla,"/",piloto),/"@type":"Organization"/);
 });
 test("un piloto sin configuración real no puede habilitarse por error",()=>{
   assert.throws(()=>cargarEmpresa({HD_GLOBAL_ACTIVA:"1"}),/Falta configurar/);
@@ -85,6 +93,51 @@ test("un piloto sin configuración real no puede habilitarse por error",()=>{
 
 const paginas=["index","aviso-legal","privacidad","cookies","cobertura","casos-de-intervencion","como-trabajamos",
   ...Object.keys(oficios).map(s=>"servicios/"+s)];
+
+test("el sitemap y las fichas para compartir coinciden con las páginas públicas", async ()=>{
+  const leer = ruta => readFile(new URL("../"+ruta,import.meta.url),"utf8");
+  const xml = await leer("sitemap.xml");
+  const destinos = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+  const base = destinos[0];
+  assert.equal(destinos.length,paginas.length);
+  assert.equal(await leer("robots.txt"),robots(base));
+  const descripciones = new Set();
+  for (const pagina of paginas) {
+    const ruta = pagina+".html";
+    const html = await leer(ruta);
+    const url = new URL(pagina==="index" ? "" : ruta,base).href;
+    assert.ok(destinos.includes(url),ruta);
+    assert.equal(html.match(/rel="canonical"/g)?.length,1,ruta);
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'),ruta);
+    assert.equal(metadatos(html,base,ruta,JSON.parse(await leer("empresa.ejemplo.json"))),html,ruta);
+    assert.equal(html.match(/<h1\b/g)?.length,1,ruta);
+    assert.ok(html.includes('id="menu-principal"'),ruta);
+    descripciones.add(html.match(/<meta name="description" content="([^"]+)"/)[1]);
+    if (pagina.startsWith("servicios/")) {
+      const datos=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.equal(datos.serviceType,oficios[pagina.split("/")[1]]);
+      assert.equal(datos.url,url);
+    }
+  }
+  assert.equal(descripciones.size,paginas.length);
+});
+
+test("el servidor entrega las fotos y miniaturas de los carruseles", async t=>{
+  const base=await escuchar(t,crearServidor({empresa:piloto}));
+  const codigo=await readFile(new URL("../galerias.js",import.meta.url),"utf8");
+  const fotos=[...codigo.matchAll(/archivo: "([^"]+)", miniatura: "([^"]+)"/g)];
+  assert.ok(fotos.length>=37);
+  for (const [,archivo,miniatura] of fotos) {
+    const pesos=[];
+    for (const foto of [archivo,miniatura]) {
+      const respuesta=await fetch(base+"/media/fotos/"+foto,{method:"HEAD"});
+      assert.equal(respuesta.status,200,foto);
+      assert.equal(respuesta.headers.get("content-type"),"image/webp");
+      pesos.push(Number(respuesta.headers.get("content-length")));
+    }
+    assert.ok(pesos[1]>0 && pesos[1]<pesos[0],archivo);
+  }
+});
 
 test("todas las páginas identifican a la empresa en título, metadatos y logotipos", async ()=>{
   const marca = piloto.titular.replaceAll("&", "&amp;");

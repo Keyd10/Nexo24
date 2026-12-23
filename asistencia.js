@@ -3,6 +3,28 @@
 const configuracion = JSON.parse(document.getElementById("config-publica")?.textContent || "{}");
 const aviso = document.querySelector("#request-form");
 const pieFijo = document.querySelector(".pie-fijo");
+const botonMenu = document.querySelector(".menu-boton");
+const menu = document.getElementById("menu-principal");
+if (botonMenu && menu) {
+  const compacto = matchMedia("(max-width: 760px)");
+  function desplegar(abierto) {
+    botonMenu.hidden = !compacto.matches;
+    botonMenu.setAttribute("aria-expanded", String(abierto));
+    menu.hidden = compacto.matches && !abierto;
+  }
+  desplegar(false);
+  compacto.addEventListener("change", () => desplegar(false));
+  botonMenu.addEventListener("click", () => desplegar(menu.hidden));
+  menu.addEventListener("click", evento => {
+    if (evento.target.closest("a")) desplegar(false);
+  });
+  document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape" && compacto.matches && !menu.hidden) {
+      desplegar(false);
+      botonMenu.focus();
+    }
+  });
+}
 // Solo se establece conexión con Instagram cuando se solicita el vídeo.
 const portada = document.querySelector(".reel-portada");
 if (portada) {
@@ -19,9 +41,15 @@ if (portada) {
   });
 }
 if (pieFijo && "ResizeObserver" in window) {
-  const ajustarPie = () => document.documentElement.style.setProperty("--alto-pie", pieFijo.offsetHeight + "px");
+  const barra = pieFijo.querySelector(".barra-contacto");
+  const ajustarPie = () => {
+    const fijo = getComputedStyle(pieFijo).position === "fixed" ? pieFijo : barra;
+    document.documentElement.style.setProperty("--alto-pie", fijo.offsetHeight + "px");
+  };
   ajustarPie();
-  new ResizeObserver(ajustarPie).observe(pieFijo);
+  const observador = new ResizeObserver(ajustarPie);
+  observador.observe(pieFijo);
+  observador.observe(barra);
 }
 
 for (const enlace of document.querySelectorAll("[data-canal]")) {

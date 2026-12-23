@@ -1,22 +1,11 @@
 import {readFileSync} from "node:fs";
 
+import {metadatos} from "./seo.mjs";
+import {oficios, escapar} from "./oficios.mjs";
+export {oficios, escapar};
+
 const formularioAviso = readFileSync(new URL("./formulario.inc", import.meta.url), "utf8");
 
-export const oficios = {
-  "fontaneria": "Fontanería",
-  "electricidad": "Electricidad",
-  "albanileria": "Albañilería",
-  "cerrajeria": "Cerrajería",
-  "poceria": "Pocería",
-  "carpinteria": "Carpintería",
-  "puertas": "Instalación de puertas",
-  "pladur": "Pladur",
-  "piscinas": "Piscinas",
-  "jardineria": "Jardinería",
-  "limpieza": "Limpieza especializada"
-};
-export const escapar = valor => String(valor ?? "").replace(/[&<>"']/g, c =>
-  ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
 const jsonHTML = valor => JSON.stringify(valor).replaceAll("<","\\u003c");
 
 export function cargarEmpresa(env = process.env) {
@@ -83,7 +72,7 @@ export function renderizar(plantilla, ruta, e, zona) {
     name:e.titular,legalName:e.titular,url:e.dominio,address:{"@type":"PostalAddress",streetAddress:e.domicilio,addressCountry:"ES"},
     email:e.correo,areaServed:e.zonas.map(z=>({"@type":"AdministrativeArea",name:z.nombre})), ...(telefonos.length ? {telephone:telefonos.length===1 ? telefonos[0] : telefonos} : {})
   };
-  reemplazar("<!--seo-local-->", '<link rel="canonical" href="'+h(url)+'"><script type="application/ld+json">'+jsonHTML(datos)+'</script><script type="application/json" id="config-publica">'+jsonHTML({envio:e.envio,medicion:e.medicion})+'</script>');
+  reemplazar("<!--seo-local-->", '<script type="application/ld+json">'+jsonHTML(datos)+'</script><script type="application/json" id="config-publica">'+jsonHTML({envio:e.envio,medicion:e.medicion})+'</script>');
   const titular='<p><strong>'+h(e.titular)+'</strong><br>NIF: '+h(e.nif)+'<br>'+h(e.domicilio)+'<br>'+(telefonosTexto ? telefonosTexto+'<br>' : '')+correo+'</p>';
   reemplazar("<!--titular-->", titular+(e.registro?'<p>'+h(e.registro)+'</p>':''));
   const privacidad = '<h2>Responsable del tratamiento</h2>'+titular+'<h2>Finalidad y base jurídica</h2><p>Utilizamos los datos que nos facilitas para valorar y atender tu solicitud de asistencia y adoptar medidas precontractuales a petición tuya. El teléfono permite responderte y el municipio permite comprobar la cobertura.</p><h2>Destinatarios y transferencias</h2><p>'+h(e.destinatarios)+'</p><p>'+h(e.transferencias)+'</p><h2>Conservación y derechos</h2><p>'+h(e.conservacion)+'</p><p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda mediante '+h(e.correo)+'. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>';
@@ -106,5 +95,5 @@ export function renderizar(plantilla, ruta, e, zona) {
     reemplazar(/<p class="info-datos" data-privacidad>.*?<\/p>/,'<p class="info-datos">'+h(e.titular)+' utilizará los datos para atender esta solicitud. Consulta los destinatarios, conservación y derechos en la <a href="privacidad.html">política de privacidad</a>.</p>');
     reemplazar("<!--datos-opcionales-->", "<h2>Datos opcionales</h2><p>Puedes adjuntar fotos y compartir tu ubicación para localizar la incidencia.</p>");
   }
-  return html;
+  return metadatos(html, e.dominio, ruta, e);
 }
