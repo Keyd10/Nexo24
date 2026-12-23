@@ -56,10 +56,14 @@ export function renderizar(plantilla, ruta, e, zona) {
   const canales = tel + wa;
   const formulario = '<a class="header-action" href="/index.html#aviso">Solicitar asistencia</a>';
   const principal = tel || wa || formulario;
+  const telefonosHero = telefonos.map((num,indice) => {
+    const etiqueta = indice ? "Segunda línea" : "Llamar ahora";
+    return '<a class="llamar" data-canal="telefono" aria-label="'+etiqueta+' · '+numeroVisible(num)+'" href="tel:'+h(num)+'"><span><small>'+etiqueta+'</small>'+numeroVisible(num)+'</span></a>';
+  }).join("");
   const llamadas = {
     cabecera: canales ? '<div class="canales cabecera-llamada">'+(tel || wa)+'</div>' : formulario,
     movil: '<nav class="barra-contacto" aria-label="Contacto urgente">'+(canales || formulario)+'</nav>',
-    principal: tel && wa ? tel + wa : principal,
+    principal: telefonosHero + wa || formulario,
     ayuda: principal
   };
   html = html.replace(/<!--llamada:(\w+)-->[\s\S]*?<!--\/llamada-->/g, (_, lugar) => llamadas[lugar]);

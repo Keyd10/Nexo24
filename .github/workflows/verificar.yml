@@ -17,3 +17,14 @@ jobs:
           for archivo in *.js; do node --check "$archivo"; done
       - name: Probar navegación, SEO, galerías y avisos locales
         run: npm test
+      - name: Preparar la versión estática de la rama principal
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node preparar.mjs
+      - name: Guardar una copia descargable de la web
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hd-web-${{ github.sha }}
+          path: dist/web-*/
+          if-no-files-found: error
+          retention-days: 30

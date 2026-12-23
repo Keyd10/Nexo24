@@ -6,8 +6,46 @@ import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {preparar} from "../preparar.mjs";
 import {paginas} from "../seo.mjs";
+import {oficios} from "../oficios.mjs";
 
 const leer = nombre => readFile(new URL("../"+nombre,import.meta.url),"utf8");
+
+test("La portada agrupa las fotos por oficio y conserva un catálogo accesible", async () => {
+  const fotos = runInNewContext(await leer("galerias.js") + "\n;fotosPorPagina", {
+    URL, document:{currentScript:{src:"https://example.invalid/galerias.js"},querySelectorAll:()=>[]}
+  });
+  const portada = await leer("index.html");
+  const datos = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  const ofertas = datos(portada).hasOfferCatalog.itemListElement;
+  assert.equal(ofertas.length, Object.keys(oficios).length);
+  const archivos = new Set();
+  for (const [clave,nombre] of Object.entries(oficios)) {
+    const ruta = "servicios/"+clave+".html";
+    assert.ok(portada.includes('data-oficio="'+clave+'"'));
+    const ficha = await leer(ruta);
+    const servicio = datos(ficha);
+    assert.equal(servicio.name,nombre);
+    assert.ok(servicio.description);
+    assert.ok(ofertas.some(o => o.itemOffered.name === nombre && o.itemOffered.url === servicio.url));
+    assert.equal(ficha.includes('href="#titulo-galeria"'), fotos[clave].length > 0, ruta);
+    assert.equal(!!servicio.image, fotos[clave].length > 0, ruta);
+    for (const foto of fotos[clave]) {
+      assert.ok(foto.descripcion.trim());
+      archivos.add(foto.archivo);
+    }
+  }
+  assert.deepEqual(new Set(fotos.index.map(f=>f.archivo)), archivos);
+  assert.equal(fotos.index.length,archivos.size);
+});
+
+test("La llamada principal y la alternativa se distinguen en la portada, el error y cada ficha", async () => {
+  for (const ruta of ["index.html","404.html",...paginas.filter(p=>p.startsWith("servicios/"))]) {
+    const acciones = (await leer(ruta)).split("<!--llamada:principal-->")[1].split("<!--/llamada-->")[0];
+    assert.match(acciones,/href="tel:\+34603326111"><span><small>Llamar ahora<\/small>603 326 111/,ruta);
+    assert.match(acciones,/href="tel:\+34603331984"><span><small>Segunda línea<\/small>603 331 984/,ruta);
+    assert.match(acciones,/https:\/\/wa.me\/34603326111\?text=/,ruta);
+  }
+});
 
 test("179 municipios únicos, búsquedas sin tildes y coincidencias inequívocas", async ()=>{
   const lista=(await leer("cobertura.html")).match(/<ul id="municipios">([\s\S]*?)<\/ul>/)[1];
@@ -52,6 +90,8 @@ test("La entrega estática adapta el dominio sin arrastrar archivos internos",as
     assert.doesNotMatch(await contenido("privacidad.html"),/GitHub Pages/);
     for(const ruta of paginas){
       const html=await contenido(ruta);
+      assert.doesNotMatch(html,/editor-galeria|Aún no hay fotos|type="file"/,ruta);
+      assert.equal(html.includes("galerias.js"), html.includes("data-galeria="),ruta);
       assert.doesNotMatch(html,/keyd10\.github\.io|\/Nexo24\//i,ruta);
       assert.ok(html.includes('rel="canonical" href="'+base+(ruta==="index.html"?"":ruta)+'"'));
     }
