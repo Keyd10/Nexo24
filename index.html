@@ -8,12 +8,13 @@
   <meta name="application-name" content="H&amp;D GLOBAL SERVICES S.L.">
   <meta property="og:site_name" content="H&amp;D GLOBAL SERVICES S.L.">
   <title>Urgencias 24 horas en la Comunidad de Madrid · H&amp;D GLOBAL SERVICES S.L.</title>
-  <link rel="icon" type="image/png" href="media/logo-hd.png">
+  <link rel="icon" type="image/svg+xml" href="media/icono-hd.svg">
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="servicios/servicios.css?v=oficios-11">
-  <script defer src="app.js?v=hd-24a"></script>
-  <link rel="stylesheet" href="asistencia.css?v=hd-24a">
-  <script defer src="asistencia.js?v=hd-24a"></script>
+  <script defer src="buscador.js?v=hd-25"></script>
+  <script defer src="app.js?v=hd-25"></script>
+  <link rel="stylesheet" href="asistencia.css?v=hd-25">
+  <script defer src="asistencia.js?v=hd-25"></script>
   <!--seo-web-->
   <link rel="canonical" href="https://keyd10.github.io/Nexo24/">
   <meta property="og:type" content="website">
@@ -26,7 +27,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://keyd10.github.io/Nexo24/#empresa","name":"H&D GLOBAL SERVICES S.L.","url":"https://keyd10.github.io/Nexo24/","logo":"https://keyd10.github.io/Nexo24/media/logo-hd.png","telephone":["+34603326111","+34603331984"],"email":"hyd.globalservice@gmail.com"}</script>
   <!--/seo-web-->
   <!--seo-local-->
-  <script defer src="galerias.js?v=hd-24a"></script>
+  <script defer src="galerias.js?v=hd-25"></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -45,7 +46,7 @@
       <div class="hero-copy">
         <p class="availability"><i aria-hidden="true"></i> Urgencias 24 h en Madrid</p>
         <h1>Una urgencia.<br><em>Una llamada.</em></h1>
-        <p class="intro">Cuéntanos qué ha pasado en tu vivienda, comunidad o negocio. Con una sola llamada coordinamos a los técnicos cualificados que necesites, desde la apertura de la puerta hasta la reparación y los acabados.</p>
+        <p class="intro">Cuéntanos qué ha pasado. Coordinamos a los profesionales que necesita tu vivienda, comunidad o negocio, desde la apertura de la puerta hasta la reparación y los acabados.</p>
         <div class="actions"><!--llamada:principal--><a class="llamar" aria-label="Llamar al 603 326 111" href="tel:+34603326111">603 326 111</a><a class="llamar" aria-label="Llamar al 603 331 984" href="tel:+34603331984">603 331 984</a><!--/llamada--><a class="quiet" href="#servicios">Buscar mi urgencia <span aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="blueprint">
@@ -71,10 +72,15 @@
   </section>
   <aside class="confianza"><div class="wrap"><span>Un solo interlocutor</span><span>Gremios coordinados</span><span>Condiciones acordadas antes de actuar</span><a href="cobertura.html">Consultar cobertura →</a></div></aside>
   <section id="servicios" class="section wrap">
-    <div class="section-heading"><div><p class="eyebrow"><i></i> Especialidades</p><h2>Nuestros servicios<span>.</span></h2></div><p>Puedes buscar por lo que te ocurre o llamar directamente para que te orientemos.</p></div>
-    <div id="buscador" class="buscador" hidden>
+    <div class="section-heading"><div><p class="eyebrow"><i></i> Especialidades</p><h2>Nuestros servicios<span>.</span></h2></div><p>Describe la avería o elige un ejemplo. Si intervienen varios oficios, los coordinamos en una sola llamada.</p></div>
+    <div id="buscador" class="buscador" role="search" aria-label="Buscar servicios" hidden>
       <label for="buscar-incidencia">¿Qué te ocurre?</label>
-      <input type="search" id="buscar-incidencia" placeholder="Ej. fuga de agua, sin luz, puerta cerrada" aria-controls="oficios">
+      <div class="campo-busqueda">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="buscar-incidencia" placeholder="Ej. agua por el techo" aria-controls="oficios" autocomplete="off" maxlength="160">
+        <button type="button" class="limpiar" hidden>Limpiar</button>
+      </div>
+      <div class="sugerencias" role="group" aria-label="Ejemplos de averías"></div>
       <p role="status" id="coincidencias"></p>
     </div>
     <div class="service-grid" id="oficios">
@@ -161,7 +167,7 @@
         <p>Contamos con <strong>más de 10 especialidades y oficios</strong>, trabajando con una amplia red de técnicos y profesionales autónomos altamente cualificados y especializados en diferentes sectores.</p>
         <p>Nuestra filosofía se basa en la profesionalidad, la confianza, la calidad y el compromiso con cada cliente. Coordinamos diferentes servicios y especialidades para ofrecer soluciones completas, eficientes y adaptadas a cada necesidad.</p>
         <p>En H&amp;D GLOBAL SERVICES S.L. trabajamos con un objetivo claro: facilitar el día a día de nuestros clientes, ofreciendo un servicio profesional, cercano y de confianza.</p>
-        <a class="enlace-seccion" href="#servicios">Consultar nuestras especialidades <span aria-hidden="true">↑</span></a>
+        <a class="enlace-seccion" href="#preguntas">Preguntas frecuentes <span aria-hidden="true">↓</span></a>
       </div>
       <div class="reel">
         <div class="reel-marco">
@@ -174,6 +180,34 @@
         <a class="reel-link" href="https://www.instagram.com/reel/DhFutAEAgsY/?jplx=MXFzZXF3bXZ5Ynp6cQ%3D%3D" target="_blank" rel="noopener noreferrer">Abrir en Instagram <span aria-hidden="true">↗</span></a>
         <p id="aviso-instagram">Al abrir el vídeo, Instagram recibe datos de tu conexión y puede usar cookies.</p>
       </div>
+    </div>
+  </section>
+  <section class="section wrap preguntas" id="preguntas" aria-labelledby="titulo-preguntas">
+    <div>
+      <p class="eyebrow"><i aria-hidden="true"></i> Antes de llamar</p>
+      <h2 id="titulo-preguntas">Preguntas frecuentes<span>.</span></h2>
+      <p>Si necesitas ayuda ahora, llama directamente. Te orientamos en la primera llamada.</p>
+      <a class="enlace-seccion" href="#aviso">Ver opciones de contacto <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="respuestas">
+      <details><summary>¿Y si no sé qué profesional necesito?</summary>
+        <p>Cuéntanos qué ves o qué ha dejado de funcionar. Por ejemplo, si sale agua por el techo y el cuarto de contadores está cerrado, podemos coordinar a un fontanero y a un cerrajero.</p>
+      </details>
+      <details><summary>¿Qué datos me pedirán al llamar?</summary>
+        <p>Indica el municipio, si es una vivienda, una comunidad o un negocio, qué ha ocurrido y cómo acceder al lugar. Ten a mano un teléfono de contacto.</p>
+      </details>
+      <details><summary>¿Atendéis mi zona de Madrid?</summary>
+        <p>Al llamar, dinos en qué municipio se encuentra el inmueble. Confirmaremos la disponibilidad de los profesionales necesarios antes de acordar el desplazamiento. <a href="cobertura.html">Consultar cobertura</a>.</p>
+      </details>
+      <details><summary>¿Cuánto tardará en llegar el técnico?</summary>
+        <p>Depende de la ubicación, del tipo de avería y de los técnicos disponibles. Pide una estimación al coordinador cuando llames.</p>
+      </details>
+      <details><summary>¿Cómo se acuerda el precio?</summary>
+        <p>Antes de actuar acordamos las condiciones contigo. Pregunta por el desplazamiento, la mano de obra, los materiales y los posibles suplementos según el horario.</p>
+      </details>
+      <details><summary>¿Tengo que llamar a varias empresas?</summary>
+        <p>Una sola llamada basta. Coordinamos los oficios y el orden de los trabajos, incluso si hay que volver para terminar los acabados. <a href="casos-de-intervencion.html">Ver ejemplos de intervenciones</a>.</p>
+      </details>
     </div>
   </section>
   <section class="notice" id="aviso"><div class="wrap notice-grid">

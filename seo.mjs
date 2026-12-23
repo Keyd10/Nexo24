@@ -61,6 +61,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const html = await readFile(ruta,"utf8");
     await writeFile(ruta,metadatos(html,base,ruta,empresa));
   }
+  const error404 = await readFile("404.html","utf8");
+  await writeFile("404.html", error404.replace(/<base href="[^"]+">/, () => '<base href="'+escapar(base.pathname)+'">'));
   await writeFile("sitemap.xml",mapa(base));
   await writeFile("robots.txt",robots(base));
 }

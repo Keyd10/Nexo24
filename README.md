@@ -16,6 +16,29 @@ node servidor.mjs
 
 Abre `http://localhost:8080`. Ejecuta las pruebas con `npm test`. Las entregas de prueba utilizan un receptor local, sin contactar con un negocio.
 
+## Guía de mantenimiento
+
+| Cambio | Dónde hacerlo | Comprobación |
+|---|---|---|
+| Añadir un ejemplo de avería | Lista `ejemplos` de `buscador.js` | Escribe la frase en portada y comprueba los oficios que se muestran. |
+| Asociar varios profesionales | Función `orientar` de `buscador.js` | Añade un caso en `pruebas/navegacion.test.mjs` y ejecuta `npm test`. |
+| Modificar una respuesta | Bloque `id="preguntas"` en `index.html` | Abre y cierra la pregunta con el teclado. |
+| Actualizar la presentación de un oficio | Ficha en `servicios/` y tarjeta de portada | Revisa la descripción de la página y ejecuta `npm run seo`. |
+| Cambiar las fotografías | Sigue el apartado de galerías | Comprueba la portada, la miniatura, el visor y el texto alternativo. |
+| Renovar un teléfono o el correo | Revisa todos los HTML, incluida la página 404, y `empresa.ejemplo.json` | Actualiza los datos de las pruebas, el manual y la configuración privada del servidor si está en uso. |
+
+Para cambiar un teléfono en Visual Studio Code, usa Ctrl+Mayús+H y busca las dos variantes, por ejemplo `603 326 111` y `34603326111`. Revisa las coincidencias antes de sustituirlas. Conserva el prefijo `tel:+34` en los enlaces españoles y actualiza también sus etiquetas accesibles. Después regenera los metadatos con `npm run seo` y revisa los cambios con `git diff`. El primer número se destaca en la barra fija.
+
+El buscador combina palabras clave y reglas locales. Si no encuentra una coincidencia, ofrece la llamada directa. Las galerías se abren al pulsar una foto. Las flechas permiten avanzar y retroceder, Inicio y Fin saltan a los extremos y Escape cierra la vista ampliada. En móvil también se puede deslizar.
+
+### Comprobaciones antes de publicar
+
+1. Ejecuta `npm test`. Revisa la navegación en móvil y escritorio, los dos enlaces de teléfono, el correo y la recuperación de una dirección inexistente.
+2. Usa `git status` para comprobar los archivos que se van a subir. Deja fuera las credenciales, configuraciones privadas y fotos sin autorización.
+3. Antes de una entrega, crea una copia del último commit con `git archive --format=zip -o ../hd-web.zip HEAD`. Guarda la configuración privada por separado.
+4. Revisa las pruebas de GitHub Actions en el pull request y, tras la publicación, comprueba los cambios en el sitio público.
+5. Antes de anunciar cobertura, horarios por oficio o precios, pide confirmación a la empresa. Para poner en servicio el formulario, prueba la recepción con datos ficticios y confirma el tratamiento de los datos.
+
 ## Activar la recepción
 
 1. Copia `empresa.ejemplo.json` a `empresa.local.json`. Introduce la identidad del operador, los teléfonos en formato internacional, el origen HTTPS y los datos de privacidad que correspondan a los proveedores y al CRM reales. Para cada municipio verificado, añade un objeto con `nombre` y `detalle` a `zonas`. Ejemplo de estructura: `[{"nombre":"NOMBRE CONFIRMADO","detalle":"CONDICIONES REALES"}]`. Cada registro genera una página en `/zonas/`. Completa `respuesta`, `seguroRC` y `registro` únicamente con datos comprobados. Los cuatro casos son ejemplos. No se han incorporado reseñas atribuidas a clientes.
@@ -33,7 +56,9 @@ El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de co
 
 ## Medición y privacidad
 
-Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en la salida estándar con solo día y tipo del evento: `telefono`, `whatsapp` y `aviso_recibido`. El último se registra al confirmar el webhook. Los clics miden intención de contacto; una conversación o llamada atendida se comprueba en el canal correspondiente. La web no instala cookies propias. Instagram solo se carga si el visitante abre el vídeo. La ubicación es opcional, solo se solicita mediante un botón en el formulario operativo y puede retirarse antes del envío. Revisa también los registros y las políticas propios del proveedor de alojamiento, WhatsApp y el receptor.
+Con `analitica: true` y la empresa activada, el proceso escribe eventos JSON en la salida estándar con solo día y tipo del evento: `telefono`, `correo`, `whatsapp` y `aviso_recibido`. El último se registra al confirmar el webhook. Los clics miden intención de contacto; una conversación o llamada atendida se comprueba en el canal correspondiente. La web no instala cookies propias. Instagram solo se carga si el visitante abre el vídeo. La ubicación es opcional, solo se solicita mediante un botón en el formulario operativo y puede retirarse antes del envío. Revisa también los registros y las políticas propios del proveedor de alojamiento, WhatsApp y el receptor.
+
+La integración opcional de GA4 permanece inactiva. No hay identificador de medición ni se carga la etiqueta de Google. El adaptador de `asistencia.js` requiere medición activa, `window.hdConsentimientoAnalitica === true` y una función `gtag` instalada por la integración de consentimiento. Los nombres de los eventos son `click_telefono`, `click_correo`, `click_whatsapp` y `generate_lead`. La última señal requiere confirmación del receptor. Antes de activarla revisa las políticas de privacidad y cookies y prueba también el rechazo.
 
 ## Actualizar el mapa del sitio y los enlaces compartidos
 

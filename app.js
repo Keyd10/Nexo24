@@ -1,43 +1,5 @@
 "use strict";
 
-// Se puede buscar por el síntoma aunque el visitante desconozca el oficio.
-const buscador = document.querySelector("#buscador");
-if (buscador) {
-  const entrada = buscador.querySelector("input");
-  const estado = buscador.querySelector("[role=status]");
-  const sintomas = {
-    pipe: "agua inundación goteo grifo desagüe tubería rota pierde escape charco",
-    wall: "desperfecto muro roto grieta pared tabique techo ladrillo azulejo caído",
-    bolt: "sin luz apagón enchufe chispas cortocircuito diferencial saltan los plomos corriente",
-    key: "puerta cerrada llaves dentro he perdido las llaves bombín bloqueo persiana atascada robo cerradura rota puerta forzada",
-    drain: "pocero atasco arqueta atascada alcantarilla saneamiento desagüe desborda mal olor tubería atascada",
-    wood: "carpintero carpinteros ventana rota marco hinchado puerta descolgada cierra",
-    door: "instalar montaje puerta blindada acorazada anti okupas antiokupa seguridad cambio",
-    panel: "pladur yeso escayola gotera techo roto humedad tabique agujero",
-    pool: "piscina pierde agua fuga depuradora funciona rota averiada bomba filtro filtración",
-    garden: "jardín jardines jardinero jardineros riego automático roto aspersor goteo césped poda podar setos arbustos rama caída ramas caídas árbol mantenimiento viento temporal tormenta valla",
-    clean: "limpiar casas viviendas okupas ocupas okupación desalojadas desalojo vaciado basura suciedad enseres residuos síndrome diógenes pozos inundados inundación garajes trasteros barro lodo"
-  };
-  const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  const tarjetas = Array.from(document.querySelectorAll("#oficios .service-unit"), elemento => ({
-    elemento,
-    texto: normalizar(elemento.textContent + " " + sintomas[elemento.querySelector("[data-icon]").dataset.icon])
-  }));
-  const comunes = new Set(["que","con","del","por","una","los","las","hay","tengo","esta","sin","necesito","urgente","urgencia","para","quiero"]);
-  buscador.hidden = false;
-  entrada.addEventListener("input", () => {
-    const palabras = (normalizar(entrada.value).match(/[a-z0-9]+/g) || []).filter(p => p.length > 2 && !comunes.has(p));
-    const coincidencias = tarjetas.map(tarjeta => palabras.filter(p => tarjeta.texto.includes(p)).length);
-    const maximo = Math.max(0, ...coincidencias);
-    let total = 0;
-    for (const [indice, tarjeta] of tarjetas.entries()) {
-      tarjeta.elemento.hidden = palabras.length > 0 && (!maximo || coincidencias[indice] < maximo);
-      if (!tarjeta.elemento.hidden) total++;
-    }
-    estado.textContent = !palabras.length ? "" : total ? "Servicios relacionados: " + total : "No encontramos esa avería. Puedes explicarla por teléfono.";
-  });
-}
-
 // Los casos siguen siendo legibles como artículos si JavaScript está desactivado.
 const enlacesCasos = [...document.querySelectorAll("[data-case]")];
 const casos = [...document.querySelectorAll(".case-panel")];
@@ -82,16 +44,12 @@ const pictogramas = {
   key: "M13 12A5.5 5.5 0 1 1 18 14L11 21H7V17L13 12ZM17.5 7.5A1 1 0 1 0 19.5 7.5A1 1 0 1 0 17.5 7.5"
 };
 for (const elemento of document.querySelectorAll("[data-icon]")) {
-  const lienzo = document.createElement("canvas");
-  lienzo.width = lienzo.height = 72;
-  const ctx = lienzo.getContext("2d");
-  if (!ctx) continue;
-  ctx.scale(3, 3);
-  ctx.strokeStyle = "#244844";
-  ctx.lineWidth = 1.5;
-  ctx.lineJoin = ctx.lineCap = "round";
-  ctx.stroke(new Path2D(pictogramas[elemento.dataset.icon]));
-  elemento.append(lienzo);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  const trazo = document.createElementNS(svg.namespaceURI, "path");
+  trazo.setAttribute("d", pictogramas[elemento.dataset.icon]);
+  svg.append(trazo);
+  elemento.append(svg);
 }
 
 // Dibujo axonométrico. X e Y recorren la planta y Z indica la altura.
