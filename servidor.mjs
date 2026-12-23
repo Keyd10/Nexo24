@@ -5,9 +5,9 @@ import {pathToFileURL} from "node:url";
 import {cargarEmpresa, oficios, renderizar} from "./empresa.mjs";
 
 const raiz = new URL("./",import.meta.url);
-const tipos = {xml:"application/xml; charset=utf-8",txt:"text/plain; charset=utf-8",html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",avif:"image/avif"};
+const tipos = {svg:"image/svg+xml",xml:"application/xml; charset=utf-8",txt:"text/plain; charset=utf-8",html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",avif:"image/avif"};
 const publicos = new Set(["sitemap.xml","robots.txt","index.html","como-trabajamos.html","casos-de-intervencion.html","aviso-legal.html",
-  "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js","galerias.js","media/logo-hd.png",
+  "privacidad.html","cookies.html","cobertura.html","servicios/servicios.css","estilos.css","asistencia.css","asistencia.js","app.js","galerias.js","media/logo-hd.png","media/icono-hd.svg","buscador.js",
   ...Object.keys(oficios).map(s=>"servicios/"+s+".html")]);
 const maxFoto = 2*1024*1024;
 const minuto = 60000;
@@ -88,7 +88,7 @@ export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.HD_GL
           let evento;
           const cuerpo=await leerCuerpo(req,150);
           try{evento=JSON.parse(cuerpo).evento;}catch{throw fallo(400,"Evento inválido.");}
-          if(!["telefono","whatsapp"].includes(evento)) throw fallo(422,"Evento inválido.");
+          if(!["telefono","whatsapp","correo"].includes(evento)) throw fallo(422,"Evento inválido.");
           registrar(JSON.stringify({dia:new Date().toISOString().slice(0,10),evento}));
           return responder(res,200,{ok:true});
         }
@@ -118,7 +118,16 @@ export function crearServidor({empresa=cargarEmpresa(),webhook=process.env.HD_GL
       const zona=empresa.activa && empresa.zonas.find(z=>ruta==="/zonas/"+z.slug+".html");
       const nombre=zona?"cobertura.html":ruta==="/"?"index.html":ruta.slice(1);
       const fotoPublica = /^media\/fotos\/[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png|webp|avif)$/.test(nombre);
-      if(!publicos.has(nombre) && !fotoPublica) throw fallo(404,"Página no encontrada.");
+      if(!publicos.has(nombre) && !fotoPublica) {
+        if (nombre === "404.html" || req.headers.accept?.includes("text/html")) {
+          const plantilla = await readFile(new URL("404.html",raiz),"utf8");
+          const pagina = plantilla.replace(/<base href="[^"]+">/, '<base href="/">');
+          const cuerpo = Buffer.from(renderizar(pagina,"/404.html",empresa));
+          res.writeHead(404,{"Content-Type":tipos.html,"Cache-Control":"no-store","Content-Length":cuerpo.length});
+          return res.end(req.method==="HEAD" ? undefined : cuerpo);
+        }
+        throw fallo(404,"Página no encontrada.");
+      }
       const ext=nombre.split(".").pop();
       let contenido=await readFile(new URL(nombre,raiz)).catch(error => {
         if(error.code === "ENOENT") throw fallo(404,"Recurso inexistente.");

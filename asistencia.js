@@ -52,7 +52,24 @@ if (pieFijo && "ResizeObserver" in window) {
   observador.observe(barra);
 }
 
-for (const enlace of document.querySelectorAll("[data-canal]")) {
+// El adaptador solo actúa en la versión con medición configurada.
+// La web no descarga etiquetas externas ni envía el texto de la consulta.
+function registrarConversion(canal) {
+  if (!configuracion.medicion) return;
+  const eventos = {telefono:"click_telefono", correo:"click_correo", whatsapp:"click_whatsapp", aviso_recibido:"generate_lead"};
+  if (!Object.hasOwn(eventos, canal)) return;
+  if (canal !== "aviso_recibido") {
+    fetch("/api/eventos", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({evento:canal}), keepalive:true}).catch(() => {});
+  }
+  // La integración futura debe indicar el consentimiento antes de utilizar gtag.
+  if (window.hdConsentimientoAnalitica === true && typeof window.gtag === "function") {
+    try { window.gtag("event", eventos[canal]); }
+    catch { /* Una incidencia en analítica no debe afectar al aviso. */ }
+  }
+}
+
+for (const enlace of document.querySelectorAll('[data-canal], a[href^="mailto:"], a[href^="tel:"]')) {
   enlace.addEventListener("click", () => {
     if (enlace.dataset.canal === "whatsapp" && aviso) {
       const datos = new FormData(aviso);
@@ -62,10 +79,7 @@ for (const enlace of document.querySelectorAll("[data-canal]")) {
       url.searchParams.set("text", texto);
       enlace.href = url.href;
     }
-    if (configuracion.medicion) {
-      fetch("/api/eventos", {method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({evento:enlace.dataset.canal}), keepalive:true}).catch(() => {});
-    }
+    registrarConversion(enlace.dataset.canal || (enlace.protocol === "mailto:" ? "correo" : "telefono"));
   });
 }
 
@@ -150,6 +164,7 @@ function iniciarFormulario(formulario) {
         throw new Error(recibo.error || "No se ha podido confirmar la recepción. Puedes reintentar o contactar por teléfono.");
       }
       informar("Aviso recibido. Tu referencia es " + recibo.referencia + ". El equipo revisará la solicitud.");
+      registrarConversion("aviso_recibido");
       formulario.reset();
       ubicacion = null;
       referencia = null;

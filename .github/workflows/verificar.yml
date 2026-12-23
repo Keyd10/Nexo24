@@ -1,0 +1,19 @@
+name: Verificar la web
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validar JavaScript del navegador
+        run: |
+          for archivo in *.js; do node --check "$archivo"; done
+      - name: Probar navegación, SEO, galerías y avisos locales
+        run: npm test

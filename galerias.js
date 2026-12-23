@@ -103,6 +103,46 @@ function iniciarGaleria(galeria) {
   miniaturas.setAttribute("aria-label", "Elegir una fotografía");
   controles.after(miniaturas);
   let actual = 0;
+  const ampliar = document.createElement("button");
+  ampliar.type = "button";
+  ampliar.className = "ampliar";
+  ampliar.innerHTML = "<span>Ampliar foto</span>";
+  ampliar.setAttribute("aria-haspopup", "dialog");
+  const visor = document.createElement("dialog");
+  visor.className = "visor";
+  visor.setAttribute("aria-label", "Fotografía ampliada");
+  visor.innerHTML = `
+    <div class="visor-barra">
+      <output aria-live="polite"></output>
+      <button type="button" class="cerrar" autofocus>Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+    <img alt="">
+    <div class="visor-pie">
+      <button type="button" aria-label="Foto anterior">←</button>
+      <p></p>
+      <button type="button" aria-label="Foto siguiente">→</button>
+    </div>`;
+  const grande = visor.querySelector("img");
+  const [atras, adelante] = visor.querySelectorAll(".visor-pie button");
+  const actualizarVisor = () => {
+    grande.alt = fotos[actual].descripcion;
+    grande.src = fotos[actual].src;
+    visor.querySelector("p").textContent = grande.alt;
+    visor.querySelector("output").textContent = cuenta.textContent;
+    atras.disabled = adelante.disabled = fotos.length < 2;
+  };
+  if (typeof visor.showModal === "function") {
+    marco.insertBefore(ampliar, pie);
+    galeria.append(visor);
+    ampliar.addEventListener("click", () => {
+      actualizarVisor();
+      visor.showModal();
+    });
+    atras.addEventListener("click", () => mostrar(actual - 1));
+    adelante.addEventListener("click", () => mostrar(actual + 1));
+    visor.querySelector(".cerrar").addEventListener("click", () => visor.close());
+    visor.addEventListener("close", () => ampliar.focus({preventScroll:true}));
+  }
 
   function prepararMiniaturas() {
     siguiente.hidden = fotos.length < 2;
@@ -151,9 +191,12 @@ function iniciarGaleria(galeria) {
     pie.textContent = foto.descripcion;
     cuenta.textContent = (actual + 1) + " de " + fotos.length;
     controles.hidden = fotos.length < 2;
+    ampliar.hidden = false;
+    if (visor.open) actualizarVisor();
   }
   imagen.addEventListener("error", () => {
     imagen.hidden = true;
+    ampliar.hidden = true;
     pie.textContent = "Foto no disponible. " + fotos[actual].descripcion;
   });
   galeria.querySelector("[data-anterior]").addEventListener("click", () => mostrar(actual - 1));
@@ -164,15 +207,19 @@ function iniciarGaleria(galeria) {
     mostrar(evento.key === "Home" ? 0 : evento.key === "End" ? fotos.length - 1 : actual + (evento.key === "ArrowRight" ? 1 : -1));
     if (miniaturas.contains(evento.target)) miniaturas.children[actual].focus({preventScroll:true});
   });
-  let inicio;
-  marco.addEventListener("touchstart", evento => { inicio = evento.touches[0]; }, {passive:true});
-  marco.addEventListener("touchend", evento => {
-    if (!inicio || fotos.length < 2) return;
-    const fin = evento.changedTouches[0];
-    const dx = fin.clientX - inicio.clientX;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(fin.clientY - inicio.clientY)) mostrar(actual + (dx < 0 ? 1 : -1));
-    inicio = null;
-  }, {passive:true});
+  for (const superficie of [marco, grande]) {
+    let inicio;
+    superficie.addEventListener("touchstart", evento => {
+      inicio = evento.touches.length === 1 ? evento.touches[0] : null;
+    }, {passive:true});
+    superficie.addEventListener("touchend", evento => {
+      if (!inicio || fotos.length < 2) return;
+      const fin = evento.changedTouches[0];
+      const dx = fin.clientX - inicio.clientX;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(fin.clientY - inicio.clientY)) mostrar(actual + (dx < 0 ? 1 : -1));
+      inicio = null;
+    }, {passive:true});
+  }
   // En vista de edición se pueden probar imágenes locales antes de publicarlas.
   if (new URLSearchParams(location.search).has("editar")) {
     galeria.hidden = false;
