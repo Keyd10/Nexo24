@@ -20,10 +20,10 @@ export const escapar = valor => String(valor ?? "").replace(/[&<>"']/g, c =>
 const jsonHTML = valor => JSON.stringify(valor).replaceAll("<","\\u003c");
 
 export function cargarEmpresa(env = process.env) {
-  const archivo = env.NEXO_EMPRESA || new URL("./empresa.ejemplo.json", import.meta.url);
+  const archivo = env.HD_GLOBAL_EMPRESA || new URL("./empresa.ejemplo.json", import.meta.url);
   const e = JSON.parse(readFileSync(archivo, "utf8"));
-  e.activa = env.NEXO_ACTIVA === "1";
-  e.envio = e.activa && Boolean(env.NEXO_WEBHOOK);
+  e.activa = env.HD_GLOBAL_ACTIVA === "1";
+  e.envio = e.activa && Boolean(env.HD_GLOBAL_WEBHOOK);
   e.medicion = e.activa && e.analitica === true;
   if (!e.activa) return {...e, zonas:[], telefono:"", telefono2:"", whatsapp:""};
   for (const campo of ["titular","nif","domicilio","correo","dominio","destinatarios","conservacion","transferencias"]) {
@@ -35,7 +35,7 @@ export function cargarEmpresa(env = process.env) {
   const url = new URL(e.dominio);
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash || url.pathname !== "/") throw Error("Se requiere el origen HTTPS del sitio");
   e.dominio = url.origin;
-  if (e.envio && new URL(env.NEXO_WEBHOOK).protocol !== "https:") throw Error("El webhook requiere HTTPS");
+  if (e.envio && new URL(env.HD_GLOBAL_WEBHOOK).protocol !== "https:") throw Error("El webhook requiere HTTPS");
   if (!Array.isArray(e.zonas) || !e.zonas.length) throw Error("Se requiere cobertura confirmada");
   const nombres = new Set();
   for (const z of e.zonas) {
