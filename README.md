@@ -1,10 +1,12 @@
-# H&D GLOBAL SERVICES S.L.
+# H&D Global Services
+
+La marca comercial figura en títulos y navegación. La titular es H&D 2025 GLOBAL SERVICES S.L. (sociedad unipersonal). La identidad pública se define en `empresa.ejemplo.json`. Ejecuta `npm run seo` tras actualizar titular, unipersonalidad, NIF, domicilio o inscripción y comprueba la entrega con `npm test`. Mantén fuera del repositorio los documentos fiscales y los identificadores personales.
 
 Web de asistencia urgente para fontanería, electricidad, albañilería, cerrajería, pocería, carpintería, instalación de puertas, pladur, piscinas, jardinería y limpieza especializada. La web publicada en GitHub Pages ofrece llamadas, WhatsApp y correo. Se atienden las 11 especialidades las 24 horas en toda la Comunidad de Madrid.
 
 ## Abrir el proyecto
 
-Las dos líneas de H&D GLOBAL SERVICES S.L. son **603 326 111** y **603 331 984**. Todas las páginas incluyen enlaces de llamada. Al activar el servidor se configuran mediante los campos `telefono` y `telefono2` del archivo de empresa.
+Las dos líneas de H&D Global Services son **603 326 111** y **603 331 984**. Todas las páginas incluyen enlaces de llamada. Al activar el servidor se configuran mediante los campos `telefono` y `telefono2` del archivo de empresa.
 
 WhatsApp abre el **603 326 111**. Cada especialidad prepara un saludo específico y el cliente decide si envía el mensaje y añade fotos. La web estática no pide datos de contacto ni muestra el formulario. La llegada se estima en 30 minutos, sujeta al tráfico, la ubicación y la disponibilidad. El seguro de responsabilidad civil se indica sin cuantía.
 
@@ -60,7 +62,7 @@ El proyecto incluye un Dockerfile para alojamientos con contenedores. Configura 
 
 El servidor transmite un POST JSON con `referencia`, `inmueble`, `prioridad`, `telefono`, `zona`, `incidencia`, `fotos` y, si el visitante lo solicita, `ubicacion`. Cada foto viaja como `{tipo,nombre,base64}` (hasta dos imágenes JPG o PNG de 2 MiB cada una). El teléfono y el token del receptor no se usan como etiquetas de medición. El navegador no recibe el destino ni el secreto del webhook.
 
-El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de contestar 2xx. Debe deduplicar usando `Idempotency-Key` y aceptar reintentos de la misma referencia, incluso después de reinicios. Devuelve error si la entrega falla. H&D GLOBAL SERVICES S.L. espera hasta 12 segundos por los encabezados de respuesta. Una respuesta incierta permite reintentar sin cambiar la referencia mientras no se edite el formulario. La caché local de recibos dura 24 horas y es por proceso. El receptor gestiona la conservación permanente, el acceso a adjuntos, el envío a correo/CRM y su política de eliminación. Evita registrar cuerpos o tokens en el proxy y en el receptor. En instalaciones detrás de un proxy compartido aplica allí los límites por cliente.
+El receptor debe guardar el aviso o encolarlo de manera duradera **antes** de contestar 2xx. Debe deduplicar usando `Idempotency-Key` y aceptar reintentos de la misma referencia, incluso después de reinicios. Devuelve error si la entrega falla. H&D Global Services espera hasta 12 segundos por los encabezados de respuesta. Una respuesta incierta permite reintentar sin cambiar la referencia mientras no se edite el formulario. La caché local de recibos dura 24 horas y es por proceso. El receptor gestiona la conservación permanente, el acceso a adjuntos, el envío a correo/CRM y su política de eliminación. Evita registrar cuerpos o tokens en el proxy y en el receptor. En instalaciones detrás de un proxy compartido aplica allí los límites por cliente.
 
 ## Medición y privacidad
 

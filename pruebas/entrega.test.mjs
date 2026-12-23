@@ -7,8 +7,49 @@ import {tmpdir} from "node:os";
 import {preparar} from "../preparar.mjs";
 import {paginas} from "../seo.mjs";
 import {oficios} from "../oficios.mjs";
+import {renderizar} from "../empresa.mjs";
 
 const leer = nombre => readFile(new URL("../"+nombre,import.meta.url),"utf8");
+
+test("La marca y la titular unipersonal se identifican en todas las páginas públicas", async () => {
+  const e=JSON.parse(await leer("empresa.ejemplo.json"));
+  const titular="H&amp;D 2025 GLOBAL SERVICES S.L. (sociedad unipersonal)";
+  for (const ruta of paginas) {
+    const html=await leer(ruta);
+    const pie=html.split("<!--contacto-pie-->")[1].split("<!--/contacto-pie-->")[0];
+    for (const dato of [titular,e.domicilio,e.nif]) assert.ok(pie.includes(dato),ruta);
+    assert.doesNotMatch(html,/\b\d{8}[A-Z]\b|logo-hd\.png|H(?:&amp;|&)D GLOBAL SERVICES S\.L\./i,ruta);
+    if (ruta==="index.html" || ruta.startsWith("servicios/")) {
+      const datos=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      const entidad=datos.provider || datos;
+      assert.equal(entidad.name,"H&D Global Services");
+      assert.equal(entidad.legalName,"H&D 2025 GLOBAL SERVICES S.L.");
+      assert.equal(entidad.taxID,"B21804851");
+    }
+  }
+  for (const ruta of ["aviso-legal.html","privacidad.html","cookies.html"]) {
+    const html=await leer(ruta);
+    const texto=html.split("</article>")[0];
+    assert.ok(texto.includes(titular),ruta);
+    assert.ok(texto.includes(e.domicilio),ruta);
+    if (ruta==="aviso-legal.html") {
+      assert.match(texto,/sección 8\.ª, hoja M-853116, inscripción 1\.ª/);
+      assert.ok(texto.includes(e.borme));
+    }
+  }
+});
+
+test("El servidor reemplaza la ficha legal y omite identificadores privados de configuración", async () => {
+  const e={...JSON.parse(await leer("empresa.ejemplo.json")), dominio:"https://example.invalid", activa:true,
+    titular:"Entidad de prueba",unipersonal:false,nif:"PRUEBA",registro:"Inscripción de prueba",borme:"",
+    representante:"dato-privado-de-prueba",dni:"identificador-privado-de-prueba"};
+  for (const ruta of ["aviso-legal.html","privacidad.html","cookies.html","index.html"]) {
+    const html=renderizar(await leer(ruta),"/"+ruta,e);
+    assert.match(html,/Entidad de prueba/);
+    assert.doesNotMatch(html,/privado-de-prueba|B21804851|sociedad unipersonal|M-853116|2025 GLOBAL SERVICES/);
+    if (ruta==="aviso-legal.html") assert.match(html,/Inscripción de prueba/);
+  }
+});
 
 test("La portada agrupa las fotos por oficio y conserva un catálogo accesible", async () => {
   const fotos = runInNewContext(await leer("galerias.js") + "\n;fotosPorPagina", {
@@ -84,7 +125,7 @@ test("La entrega estática adapta el dominio sin arrastrar archivos internos",as
     const contenido=ruta=>readFile(join(carpeta,ruta),"utf8");
     assert.equal(archivos.filter(r=>r.endsWith(".html")).length,paginas.length+1);
     assert.ok(archivos.includes("municipios.js"));
-    assert.ok(!archivos.some(r=>/\.json$|\.mjs$|\.md$|\.env|\.git|\.inc$|pruebas/.test(r)));
+    assert.ok(!archivos.some(r=>/\.pdf$|\.json$|\.mjs$|\.md$|\.env|\.git|\.inc$|pruebas/i.test(r)));
     assert.ok((await contenido("404.html")).includes('<base href="'+prefijo+'">'));
     assert.ok((await contenido("robots.txt")).includes(base+"sitemap.xml"));
     assert.doesNotMatch(await contenido("privacidad.html"),/GitHub Pages/);

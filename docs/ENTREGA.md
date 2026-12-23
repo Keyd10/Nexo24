@@ -1,4 +1,4 @@
-# H&D GLOBAL SERVICES S.L.
+# H&D Global Services
 
 ## Revisión de la web de urgencias 24 h
 
@@ -15,7 +15,7 @@ La web permite pedir asistencia sin tener que elegir al profesional. Quien atien
 ### Comprobaciones con la empresa
 
 - [ ] Acordar una prueba de recepción en el 603 326 111, la segunda línea 603 331 984, el WhatsApp del primer número y el correo hyd.globalservice@gmail.com.
-- [ ] Comprobar la denominación, el NIF B21804851 y el domicilio con la documentación fiscal. Facilitar los datos de inscripción en el Registro Mercantil que correspondan a ese NIF.
+- [x] Identificación de H&D 2025 GLOBAL SERVICES S.L. (sociedad unipersonal), NIF B21804851 y domicilio social y fiscal contrastados con la tarjeta fiscal. Inscripción inicial en el Registro Mercantil de Madrid, sección 8.ª, hoja M-853116, inscripción 1.ª. [BORME de 13 de mayo de 2025, anuncio 214603](https://www.boe.es/borme/dias/2025/05/13/pdfs/BORME-A-2025-89-28.pdf#page=35).
 - [ ] Revisar el permiso de publicación de las imágenes y el enlace al vídeo de Instagram.
 - [ ] Confirmar quién atiende las solicitudes de privacidad, qué proveedores intervienen y cómo se eliminan mensajes y fotos en los dispositivos y cuentas del equipo al dejar de ser necesarios. Revisar los textos legales con la asesoría.
 
